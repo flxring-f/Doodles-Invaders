@@ -96,7 +96,7 @@ class MainMenu implements Screen{
     @Override
     public void show() {
         batch = new SpriteBatch();
-        mainTexture = new Texture("ui//sudo image.jpg");
+        mainTexture = new Texture("maps//menu.JPG");
     
 }
 
