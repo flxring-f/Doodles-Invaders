@@ -8,12 +8,10 @@ import com.MyGames.DoodleInvaders.Main;
 public class Lwjgl3Launcher {
     public static void main(String[] args) {
         Lwjgl3ApplicationConfiguration config = new Lwjgl3ApplicationConfiguration();
-        
-        // ปรับความละเอียดหน้าต่างให้เท่ากับขนาดภาพ 1920x1080
-        config.setWindowedMode(1920, 1080);
-        
-        // แถม: ตั้งชื่อ Title บนหัวหน้าต่าง
+
+        config.setFullscreenMode(Lwjgl3ApplicationConfiguration.getDisplayMode());
         config.setTitle("Doodle Invaders"); 
+        
 
         new Lwjgl3Application(new Main(), config);
     }
