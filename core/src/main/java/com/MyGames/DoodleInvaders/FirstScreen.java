@@ -15,7 +15,7 @@ public class FirstScreen implements Screen {
     private int[] frameOrder = {1,1,1,2,3,4,5,3,2,1,2,3,4,5,3,2,1,2,3,4,5,3,2,1,1,1,0,1,0,1};
     private float stateTime = 0; 
     private float frameDuration = 0.08f; // ความเร็วของ Animation (0.08 วินาทีต่อเฟรม)
-    private SpriteBatch lift;
+    private SpriteBatch batch;
     private OrthographicCamera camera;
     private FitViewport viewport;
  
@@ -39,24 +39,24 @@ public class FirstScreen implements Screen {
         }
 
         camera.update();
-        lift.setProjectionMatrix(camera.combined); 
+        batch.setProjectionMatrix(camera.combined); 
 
-        lift.begin();
+        batch.begin();
         int currentFrame = frameOrder[index];
         Texture tex = frames[currentFrame];
 
         float x = (viewport.getWorldWidth() - tex.getWidth()) / 2f;
         float y = (viewport.getWorldHeight() - tex.getHeight()) / 2f;
 
-        lift.draw(tex, x, y); 
-        lift.end();
+        batch.draw(tex, x, y); 
+        batch.end();
     }
 
     @Override
     public void show() {
         camera = new OrthographicCamera();
         viewport = new FitViewport(1920, 1080, camera);
-        lift = new SpriteBatch();
+        batch = new SpriteBatch();
         frames = new Texture[6];
 
         for (int i = 0; i < 6; i++) {
@@ -71,7 +71,7 @@ public class FirstScreen implements Screen {
 
     @Override
     public void dispose() {
-        lift.dispose();
+        batch.dispose();
         for (Texture tex : frames) {
             if (tex != null) tex.dispose();
         }
