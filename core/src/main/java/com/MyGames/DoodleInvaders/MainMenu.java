@@ -62,8 +62,11 @@ public class MainMenu implements Screen, InputProcessor {
 
     @Override public void pause() {}
     @Override public void resume() {}
-    @Override public void hide() {
-
+    @Override 
+    public void hide() {
+        if (backgroundMusic != null) {
+        backgroundMusic.stop();
+        }
     }
 
     @Override
@@ -75,8 +78,7 @@ public class MainMenu implements Screen, InputProcessor {
 
     @Override
     public boolean keyDown(int keycode) {
-        if (keycode == Input.Keys.SPACE) {
-            backgroundMusic.stop();
+        if (keycode == Input.Keys.T) {
             back(); 
             return true;
         }

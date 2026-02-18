@@ -1,6 +1,8 @@
 package com.MyGames.DoodleInvaders;
 
 import com.badlogic.gdx.Gdx;
+import com.badlogic.gdx.Input;
+import com.badlogic.gdx.InputProcessor;
 import com.badlogic.gdx.Screen;
 import com.badlogic.gdx.audio.Music;
 import com.badlogic.gdx.graphics.GL20;
@@ -9,7 +11,7 @@ import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.utils.viewport.FitViewport;
 
-public class game_play implements Screen {
+public class game_play implements Screen, InputProcessor {
     private final Main game;
     private SpriteBatch batch;
     private Texture mainTexture;
@@ -23,10 +25,12 @@ public class game_play implements Screen {
 
     @Override
     public void show() {
+        Gdx.input.setInputProcessor(this);
         backgroundMusic = Gdx.audio.newMusic(Gdx.files.internal("sound/Main_Theme.mp3"));
         backgroundMusic.setLooping(true);
         backgroundMusic.setVolume(0.6f);
         backgroundMusic.play();
+
         batch = new SpriteBatch();
         camera = new OrthographicCamera();
         viewport = new FitViewport(1280, 720, camera); 
@@ -53,11 +57,36 @@ public class game_play implements Screen {
 
     @Override public void pause() {}
     @Override public void resume() {}
-    @Override public void hide() {}
+
+    @Override public void hide() {
+        if (backgroundMusic != null) {
+        backgroundMusic.stop();
+    }
+    }
 
     @Override
     public void dispose() {
         if (batch != null) batch.dispose();
         if (mainTexture != null) mainTexture.dispose();
+        if (backgroundMusic != null) backgroundMusic.dispose();
     }
+    
+    @Override
+    public boolean keyDown(int keycode) {
+        if (keycode == Input.Keys.ESCAPE) {
+            return true;
+        }
+        return true; 
+    }
+
+    // เมธอดเหล่านี้ต้องมีให้ครบเพื่อให้โปรแกรมคอมไพล์ผ่าน
+    @Override public boolean keyUp(int keycode) { return false; }
+    @Override public boolean keyTyped(char character) { return false; }
+    @Override public boolean touchDown(int screenX, int screenY, int pointer, int button) { return false; }
+    @Override public boolean touchUp(int screenX, int screenY, int pointer, int button) { return false; }
+    @Override public boolean touchCancelled(int screenX, int screenY, int pointer, int button) { return false; }
+    @Override public boolean touchDragged(int screenX, int screenY, int pointer) { return false; }
+    @Override public boolean mouseMoved(int screenX, int screenY) { return false; }
+    @Override public boolean scrolled(float amountX, float amountY) { return false; }
+} // ปิดคลาส
 }
