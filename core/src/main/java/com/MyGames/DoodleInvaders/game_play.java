@@ -18,6 +18,7 @@ public class game_play implements Screen, InputProcessor {
     private FitViewport viewport;
     private OrthographicCamera camera; 
     private Music backgroundMusic;
+    private player_character player;
 
     public game_play(Main game) {
         this.game = game;
@@ -31,6 +32,9 @@ public class game_play implements Screen, InputProcessor {
         backgroundMusic.setVolume(0.6f);
         backgroundMusic.play();
 
+        player = new player_character();
+
+
         batch = new SpriteBatch();
         camera = new OrthographicCamera();
         viewport = new FitViewport(1280, 720, camera); 
@@ -41,11 +45,13 @@ public class game_play implements Screen, InputProcessor {
     public void render(float delta) {
         Gdx.gl.glClearColor(1,1,1,1);
         Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT);
+        player.update(delta);
 
         camera.update();
         batch.setProjectionMatrix(camera.combined); 
         batch.begin();
         batch.draw(mainTexture, 0, 0, viewport.getWorldWidth(), viewport.getWorldHeight());
+        player.draw(batch);
         batch.end();
     }
 
@@ -88,5 +94,5 @@ public class game_play implements Screen, InputProcessor {
     @Override public boolean touchDragged(int screenX, int screenY, int pointer) { return false; }
     @Override public boolean mouseMoved(int screenX, int screenY) { return false; }
     @Override public boolean scrolled(float amountX, float amountY) { return false; }
-} // ปิดคลาส
-}
+} 
+

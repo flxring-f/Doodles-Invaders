@@ -78,7 +78,7 @@ public class MainMenu implements Screen, InputProcessor {
 
     @Override
     public boolean keyDown(int keycode) {
-        if (keycode == Input.Keys.T) {
+        if (keycode == Input.Keys.SPACE) {
             back(); 
             return true;
         }
