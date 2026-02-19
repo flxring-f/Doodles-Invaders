@@ -6,16 +6,9 @@
             "name": "Lwjgl3Launcher",
             "request": "launch",
             "mainClass": "com.MyGames.DoodleInvaders.lwjgl3.Lwjgl3Launcher",
-            "projectName": "lwjgl3"
-        },
-        {
-            "type": "java",
-            "name": "LibGDX: Desktop",
-            "request": "launch",
-            "mainClass": "com.mygame.lwjgl3.Lwjgl3Launcher",
             "projectName": "lwjgl3",
             "vmArgs": "-XstartOnFirstThread",
             "workingDirectory": "${workspaceFolder}/assets"
-        }
+        },
     ]
 }
