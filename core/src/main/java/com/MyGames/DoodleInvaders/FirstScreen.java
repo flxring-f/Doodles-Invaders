@@ -8,24 +8,22 @@ import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.utils.viewport.FitViewport;
 
-
 public class FirstScreen implements Screen {
+
     private final Main game;
     private Texture[] frames;
-    private int[] frameOrder = {1,1,1,2,3,4,5,3,2,1,2,3,4,5,3,2,1,2,3,4,5,3,2,1,1,1,0,1,0,1};
-    private float stateTime = 0; 
+    private int[] frameOrder = {1, 1, 1, 2, 3, 4, 5, 3, 2, 1, 2, 3, 4, 5, 3, 2, 1, 2, 3, 4, 5, 3, 2, 1, 1, 1, 0, 1, 0, 1};
+    private float stateTime = 0;
     private float frameDuration = 0.08f; // ความเร็วของ Animation (0.08 วินาทีต่อเฟรม)
     private SpriteBatch batch;
     private OrthographicCamera camera;
     private FitViewport viewport;
- 
-    
 
     public FirstScreen(Main game) {
         this.game = game;
     }
 
-   @Override
+    @Override
     public void render(float delta) {
         Gdx.gl.glClearColor(0.2f, 0.207f, 0.25f, 1f);
         Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT);
@@ -39,7 +37,7 @@ public class FirstScreen implements Screen {
         }
 
         camera.update();
-        batch.setProjectionMatrix(camera.combined); 
+        batch.setProjectionMatrix(camera.combined);
 
         batch.begin();
         int currentFrame = frameOrder[index];
@@ -48,7 +46,7 @@ public class FirstScreen implements Screen {
         float x = (viewport.getWorldWidth() - tex.getWidth()) / 2f;
         float y = (viewport.getWorldHeight() - tex.getHeight()) / 2f;
 
-        batch.draw(tex, x, y); 
+        batch.draw(tex, x, y);
         batch.end();
     }
 
@@ -66,23 +64,33 @@ public class FirstScreen implements Screen {
 
     @Override
     public void hide() {
-        dispose(); 
+        dispose();
     }
 
     @Override
     public void dispose() {
         batch.dispose();
         for (Texture tex : frames) {
-            if (tex != null) tex.dispose();
+            if (tex != null) {
+                tex.dispose();
+            }
         }
     }
-    @Override public void resize(int width, int height) {
+
+    @Override
+    public void resize(int width, int height) {
         viewport.update(width, height, true);
     }
-    @Override public void pause() {}
-    @Override public void resume() {}
 
-    public void back(){
+    @Override
+    public void pause() {
+    }
+
+    @Override
+    public void resume() {
+    }
+
+    public void back() {
         game.setScreen(new MainMenu(game));
     }
 }

@@ -6,17 +6,18 @@ import com.badlogic.gdx.InputProcessor;
 import com.badlogic.gdx.Screen;
 import com.badlogic.gdx.audio.Music;
 import com.badlogic.gdx.graphics.GL20;
-import com.badlogic.gdx.graphics.OrthographicCamera; 
+import com.badlogic.gdx.graphics.OrthographicCamera;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.utils.viewport.FitViewport;
 
 public class game_play implements Screen, InputProcessor {
+
     private final Main game;
     private SpriteBatch batch;
     private Texture mainTexture;
     private FitViewport viewport;
-    private OrthographicCamera camera; 
+    private OrthographicCamera camera;
     private Music backgroundMusic;
     private player_character player;
 
@@ -34,65 +35,105 @@ public class game_play implements Screen, InputProcessor {
 
         player = new player_character();
 
-
         batch = new SpriteBatch();
         camera = new OrthographicCamera();
-        viewport = new FitViewport(1280, 720, camera); 
+        viewport = new FitViewport(1280, 720, camera);
         mainTexture = new Texture("maps/battle_area.JPG");
     }
 
     @Override
     public void render(float delta) {
-        Gdx.gl.glClearColor(1,1,1,1);
+        Gdx.gl.glClearColor(1, 1, 1, 1);
         Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT);
         player.update(delta);
 
         camera.update();
-        batch.setProjectionMatrix(camera.combined); 
+        batch.setProjectionMatrix(camera.combined);
         batch.begin();
         batch.draw(mainTexture, 0, 0, viewport.getWorldWidth(), viewport.getWorldHeight());
         player.draw(batch);
         batch.end();
     }
 
-   
-    @Override 
+    @Override
     public void resize(int width, int height) {
         viewport.update(width, height, true);
     }
 
-    @Override public void pause() {}
-    @Override public void resume() {}
-
-    @Override public void hide() {
-        if (backgroundMusic != null) {
-        backgroundMusic.stop();
+    @Override
+    public void pause() {
     }
+
+    @Override
+    public void resume() {
+    }
+
+    @Override
+    public void hide() {
+        if (backgroundMusic != null) {
+            backgroundMusic.stop();
+        }
     }
 
     @Override
     public void dispose() {
-        if (batch != null) batch.dispose();
-        if (mainTexture != null) mainTexture.dispose();
-        if (backgroundMusic != null) backgroundMusic.dispose();
+        if (batch != null) {
+            batch.dispose();
+        }
+        if (mainTexture != null) {
+            mainTexture.dispose();
+        }
+        if (backgroundMusic != null) {
+            backgroundMusic.dispose();
+        }
     }
-    
+
     @Override
     public boolean keyDown(int keycode) {
         if (keycode == Input.Keys.ESCAPE) {
             return true;
         }
-        return true; 
+        return true;
     }
 
     // เมธอดเหล่านี้ต้องมีให้ครบเพื่อให้โปรแกรมคอมไพล์ผ่าน
-    @Override public boolean keyUp(int keycode) { return false; }
-    @Override public boolean keyTyped(char character) { return false; }
-    @Override public boolean touchDown(int screenX, int screenY, int pointer, int button) { return false; }
-    @Override public boolean touchUp(int screenX, int screenY, int pointer, int button) { return false; }
-    @Override public boolean touchCancelled(int screenX, int screenY, int pointer, int button) { return false; }
-    @Override public boolean touchDragged(int screenX, int screenY, int pointer) { return false; }
-    @Override public boolean mouseMoved(int screenX, int screenY) { return false; }
-    @Override public boolean scrolled(float amountX, float amountY) { return false; }
-} 
+    @Override
+    public boolean keyUp(int keycode) {
+        return false;
+    }
 
+    @Override
+    public boolean keyTyped(char character) {
+        return false;
+    }
+
+    @Override
+    public boolean touchDown(int screenX, int screenY, int pointer, int button) {
+        return false;
+    }
+
+    @Override
+    public boolean touchUp(int screenX, int screenY, int pointer, int button) {
+        return false;
+    }
+
+    @Override
+    public boolean touchCancelled(int screenX, int screenY, int pointer, int button) {
+        return false;
+    }
+
+    @Override
+    public boolean touchDragged(int screenX, int screenY, int pointer) {
+        return false;
+    }
+
+    @Override
+    public boolean mouseMoved(int screenX, int screenY) {
+        return false;
+    }
+
+    @Override
+    public boolean scrolled(float amountX, float amountY) {
+        return false;
+    }
+}
