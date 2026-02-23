@@ -11,7 +11,7 @@ import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.utils.viewport.FitViewport;
 
-public class game_play implements Screen, InputProcessor {
+public class GamePlay implements Screen, InputProcessor {
 
     private final Main game;
     private SpriteBatch batch;
@@ -19,9 +19,9 @@ public class game_play implements Screen, InputProcessor {
     private FitViewport viewport;
     private OrthographicCamera camera;
     private Music backgroundMusic;
-    private player_character player;
+    private PlayerCharacter player;
 
-    public game_play(Main game) {
+    public GamePlay(Main game) {
         this.game = game;
     }
 
@@ -33,7 +33,7 @@ public class game_play implements Screen, InputProcessor {
         backgroundMusic.setVolume(0.6f);
         backgroundMusic.play();
 
-        player = new player_character();
+        player = new PlayerCharacter();
 
         batch = new SpriteBatch();
         camera = new OrthographicCamera();

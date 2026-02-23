@@ -58,7 +58,7 @@ public class MainMenu implements Screen, InputProcessor {
     }
 
     public void back() {
-        game.setScreen(new game_play(game));
+        game.setScreen(new GamePlay(game));
     }
 
     @Override
