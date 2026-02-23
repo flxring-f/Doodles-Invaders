@@ -8,15 +8,14 @@ import com.badlogic.gdx.backends.lwjgl3.Lwjgl3ApplicationConfiguration;
 public class Lwjgl3Launcher {
     public static void main(String[] args) {
         Lwjgl3ApplicationConfiguration config = new Lwjgl3ApplicationConfiguration();
-        
-        // ปรับความละเอียดหน้าต่างให้เท่ากับขนาดภาพ 1920x1080
-        config.setWindowedMode(1920, 1080);
-        
-        // แถม: ตั้งชื่อ Title บนหัวหน้าต่าง
+
+        config.setFullscreenMode(Lwjgl3ApplicationConfiguration.getDisplayMode());
         config.setTitle("Doodle Invaders"); 
+        
 
         new Lwjgl3Application(new Main(), config);
     }
+
 
     private static Lwjgl3Application createApplication() {
         return new Lwjgl3Application(new Main(), getDefaultConfiguration());
@@ -24,7 +23,7 @@ public class Lwjgl3Launcher {
 
     private static Lwjgl3ApplicationConfiguration getDefaultConfiguration() {
         Lwjgl3ApplicationConfiguration configuration = new Lwjgl3ApplicationConfiguration();
-        configuration.setTitle("ยพนproject-Quality-Doodles");
+        configuration.setTitle("project-Quality-Doodles");
         //// Vsync limits the frames per second to what your hardware can display, and helps eliminate
         //// screen tearing. This setting doesn't always work on Linux, so the line after is a safeguard.
         configuration.useVsync(true);
