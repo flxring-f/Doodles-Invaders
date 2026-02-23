@@ -7,7 +7,7 @@
             "request": "launch",
             "mainClass": "com.MyGames.DoodleInvaders.lwjgl3.Lwjgl3Launcher",
             "projectName": "lwjgl3",
-            "vmArgs": "-XstartOnFirstThread",
+            "vmArgs": "",
             "workingDirectory": "${workspaceFolder}/assets"
         },
     ]

@@ -11,7 +11,7 @@ import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.utils.viewport.FitViewport;
 
-public class game_play implements Screen, InputProcessor {
+public class GamePlay implements Screen, InputProcessor {
 
     private final Main game;
     private SpriteBatch batch;
@@ -21,7 +21,7 @@ public class game_play implements Screen, InputProcessor {
     private Music backgroundMusic;
     private player_character player;
 
-    public game_play(Main game) {
+    public GamePlay(Main game) {
         this.game = game;
     }
 
@@ -96,7 +96,7 @@ public class game_play implements Screen, InputProcessor {
         return true;
     }
 
-    // เมธอดเหล่านี้ต้องมีให้ครบเพื่อให้โปรแกรมคอมไพล์ผ่าน
+    // ไม่เกี่ยวเอามาเเค่รันผ่าน
     @Override
     public boolean keyUp(int keycode) {
         return false;

@@ -8,37 +8,64 @@ import com.badlogic.gdx.math.Vector2;
 
 public class player_character {
 
-    private Texture img;
+    private Texture[] frames_walk_atk = new Texture[3];
+    private Texture[] frames_walk = new Texture[3];
+    private Texture stop_walk = new Texture("player/OC_stop.png");
+    private Texture stop_walk_atk = new Texture("player/OC_stop_atk.png");
+    private int[] walkOrder = {0, 1, 2}; // ลำดับเฟรมทุกอันที่ มี index = 3
+    private float stateTime = 0;
+    private float frameDuration = 0.12f;
     private Vector2 position;
-    private float speed = 5000f;
+    private float speed = 500f;
     private final float SCALE = 0.15f;
+    private boolean isMoving = false;
+    private boolean isAutofire = false;
 
     public player_character() {
-        img = new Texture("player/Oc_stop.png");
-        position = new Vector2(1280 / 2f - (img.getWidth() * SCALE) / 2f, 50);
+        for (int i = 0; i < 3; i++) {
+            frames_walk[i] = new Texture("player/OC_walk" + (i + 1) + ".png");
+            frames_walk_atk[i] = new Texture("player/OC_walk-atk" + (i + 1) + ".png");
+        }
+
+        position = new Vector2(1280 / 2f, 50);
     }
 
     public void update(float delta) {
-        // การเดิน
+        isMoving = false; // รีเซ็ตสถานะในทุกเฟรม
+
+        // ตรวจสอบการกดปุ่ม
         if (Gdx.input.isKeyPressed(Input.Keys.UP)) {
             position.y += speed * delta;
+            isMoving = true;
         }
         if (Gdx.input.isKeyPressed(Input.Keys.DOWN)) {
             position.y -= speed * delta;
+            isMoving = true;
         }
         if (Gdx.input.isKeyPressed(Input.Keys.RIGHT)) {
             position.x += speed * delta;
+            isMoving = true;
         }
         if (Gdx.input.isKeyPressed(Input.Keys.LEFT)) {
             position.x -= speed * delta;
+            isMoving = true;
+        }
+        if (Gdx.input.isKeyJustPressed(Input.Keys.T)) {
+            if (isAutofire == false) {
+                isAutofire = true;
+            } else if (isAutofire == true) {
+                isAutofire = false;
+            }
         }
 
-        //char scale
-        float drawnWidth = img.getWidth() * SCALE;
+        // อัปเดตเวลา Animation เฉพาะตอนที่เคลื่อนที่เท่านั้น
+        if (isMoving) {
+            stateTime += delta;
+        } else {
+            stateTime = 0;
+        }
 
-        System.out.println(position.x + " " + position.y);
-        // ขอบ
-
+        float drawnWidth = frames_walk[0].getWidth() * SCALE;
         //เเกน y
         if (position.y < 0) {
             position.y = 0;
@@ -47,28 +74,45 @@ public class player_character {
             position.y = 450 - drawnWidth + (drawnWidth / 2f);
 
         }
-
         //เเกน x
-        position.x = drawnWidth;
-        // if (position.x < 0) {
-        //     position.x = 0;
-
-        // }
-        // if (position.x > 1280 - drawnWidth + (drawnWidth / 4f)) {
-        //     position.x = 1280 - drawnWidth + (drawnWidth / 4f);
-        // }
+        position.x = 150;
     }
 
     public void draw(SpriteBatch batch) {
-        float width = img.getWidth() * SCALE;
-        float height = img.getHeight() * SCALE;
+        Texture currentTexture;
 
-        batch.draw(img, position.x, position.y, width, height);
+        if (isMoving) {
+            if (Gdx.input.isButtonPressed(Input.Buttons.LEFT) || isAutofire == true) {
+                int index = (int) (stateTime / frameDuration) % walkOrder.length;
+                currentTexture = frames_walk_atk[walkOrder[index]];
+            } else {
+                int index = (int) (stateTime / frameDuration) % walkOrder.length;
+                currentTexture = frames_walk[walkOrder[index]];
+            }
+        } else {
+            if (Gdx.input.isButtonPressed(Input.Buttons.LEFT) || isAutofire == true) {
+                currentTexture = stop_walk_atk;
+            } else {
+                currentTexture = stop_walk;
+            }
+        }
+
+        float width = currentTexture.getWidth() * SCALE;
+        float height = currentTexture.getHeight() * SCALE;
+
+        batch.draw(currentTexture, position.x, position.y, width, height);
     }
 
     public void dispose() {
-        if (img != null) {
-            img.dispose();
+        for (int i = 0; i < 3; i++) {
+            if (frames_walk_atk != null) {
+                frames_walk_atk[i].dispose();
+            }
+            if (frames_walk != null) {
+                frames_walk[i].dispose();
+            }
         }
+        stop_walk_atk.dispose();
+        stop_walk.dispose();
     }
 }

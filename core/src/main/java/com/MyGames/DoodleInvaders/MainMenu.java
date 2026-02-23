@@ -58,7 +58,7 @@ public class MainMenu implements Screen, InputProcessor {
     }
 
     public void back() {
-        game.setScreen(new game_play(game));
+        game.setScreen(new GamePlay(game));
     }
 
     @Override
@@ -91,7 +91,8 @@ public class MainMenu implements Screen, InputProcessor {
 
     @Override
     public boolean keyDown(int keycode) {
-        if (keycode == Input.Keys.SPACE) {
+        if (keycode == Input.Keys.T) {
+            System.out.println("Switching to GamePlay...");
             back();
             return true;
         }
