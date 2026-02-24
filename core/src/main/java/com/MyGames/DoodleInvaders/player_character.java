@@ -20,7 +20,14 @@ public class player_character {
     private final float SCALE = 0.15f;
     private boolean isMoving = false;
     private boolean isAutofire = false;
+    /*status variable
+    ===========================================================
 
+
+
+
+    ===========================================================
+    */
     public player_character() {
         for (int i = 0; i < 3; i++) {
             frames_walk[i] = new Texture("player/OC_walk" + (i + 1) + ".png");
