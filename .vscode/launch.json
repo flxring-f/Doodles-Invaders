@@ -9,7 +9,7 @@
             "projectName": "lwjgl3",
             "vmArgs": "",
             "osx": {
-                "vmArgs": "-XstartOnFirstThread" // บน Mac จะใส่ Flag นี้ให้อัตโนมัติ
+                "vmArgs": "-XstartOnFirstThread"
             },
             "workingDirectory": "${workspaceFolder}/assets"
         },
