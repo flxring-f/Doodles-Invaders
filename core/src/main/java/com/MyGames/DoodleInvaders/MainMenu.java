@@ -27,6 +27,7 @@ public class MainMenu implements Screen {
     private FitViewport viewport;
     private OrthographicCamera camera;
     private Music backgroundMusic;
+    private Music bottoMusic;
     private Stage stage;
     private Texture play, setting, exit;
     private float bottomUp = 1.2f;
@@ -55,7 +56,7 @@ public class MainMenu implements Screen {
         table.left().bottom().pad(50);
 
         table.padLeft(120).padBottom(40);
-        // table.setDebug(true);
+        table.setDebug(false);
 
         ImageButton play = create("ui/F_play_bottom.png");
         addHoverEffect(play);
@@ -89,7 +90,7 @@ public class MainMenu implements Screen {
         table.add(setting).size(450 * bottomUp, 120 * bottomUp).left().padTop(0).padLeft(-180);
         table.row();
         table.add(exit).size(380 * bottomUp, 110 * bottomUp).left().padTop(5).padLeft(-140);
-        table.setDebug(false); //สำหรับเช็กพิกัดปุ่ม
+        table.setDebug(false);
         stage.addActor(table);
 
     }
@@ -120,15 +121,26 @@ public class MainMenu implements Screen {
     }
 
     private void addHoverEffect(final ImageButton button) {
+        final Music hoverSound = Gdx.audio.newMusic(Gdx.files.internal("sound/bottom_pass.mp3"));
+        hoverSound.setVolume(0.4f);
         button.addListener(new InputListener() {
             @Override
             public void enter(InputEvent event, float x, float y, int pointer, Actor fromActor) {
-                button.addAction(com.badlogic.gdx.scenes.scene2d.actions.Actions.scaleTo(0.9f, 0.9f, 0.1f));
+                if (pointer == -1) {
+                    if (hoverSound.isPlaying()) {
+                        hoverSound.stop();
+                    }
+                    hoverSound.play();
+
+                    button.addAction(com.badlogic.gdx.scenes.scene2d.actions.Actions.scaleTo(0.9f, 0.9f, 0.1f));
+                }
             }
 
             @Override
             public void exit(InputEvent event, float x, float y, int pointer, Actor toActor) {
-                button.addAction(com.badlogic.gdx.scenes.scene2d.actions.Actions.scaleTo(1.0f, 1.0f, 0.1f));
+                if (pointer == -1) {
+                    button.addAction(com.badlogic.gdx.scenes.scene2d.actions.Actions.scaleTo(1.0f, 1.0f, 0.1f));
+                }
             }
         });
     }
