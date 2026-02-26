@@ -82,7 +82,7 @@ public class MainMenu implements Screen{
         table.add(play).size(450,140).left().padLeft(20); table.row();
         table.add(setting).size(450,120).left().padTop(0).padLeft(80); table.row();
         table.add(exit).size(380,110).left().padTop(5).padLeft(70);
-        table.setDebug(true);
+        table.setDebug(false); //สำหรับเช็กพิกัดปุ่ม
         stage.addActor(table);
 
     }
@@ -116,13 +116,13 @@ public class MainMenu implements Screen{
         ScreenUtils.clear(0,0,0,1);
 
         stage.act(delta);
-        
+        stage.draw();
         camera.update();
         batch.setProjectionMatrix(camera.combined);
         batch.begin();
         batch.draw(mainTexture, 0, 0, viewport.getWorldWidth(), viewport.getWorldHeight());
         batch.end();
-        stage.draw();
+        
     }
 
     @Override
