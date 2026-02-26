@@ -6,7 +6,7 @@ import com.badlogic.gdx.graphics.g2d.Sprite;
 import com.badlogic.gdx.math.Vector2;
 
 public class Player {
-    int LV,Speed,Base_DMG,XP,Max_XP,Gate_Skill,Max_Gate;
+    int LV,Speed,Base_DMG,XP,Max_XP,Gate_Skill,Max_Gate,Boost_XP,Boost_Gate;
     float FireRate;
 
     int Boost_Damage,Weakness,StunChance,Burn,Knockback,Slow,Boost_Firerate;
@@ -26,6 +26,8 @@ public class Player {
         Max_Gate = 100;
         Boost_Firerate = 0;
         Boost_Damage = 0;
+        Boost_XP = 0; //as percentage
+        Boost_Gate = 0;
         ActivatedElectric = false;
         ActivatedFlame = false;
         ActivatedFrost = false;
@@ -58,18 +60,24 @@ public class Player {
     }
 
     public void setMP(){
-        Gate_Skill += 20;
+        Gate_Skill += 5*(Boost_Gate/100);
         if (Gate_Skill > 100){
             Gate_Skill = 100;
         }
     }
 
-    public void setHP(){
-        town.Health += 10;
-        if (town.Health > 100){
-            town.Health = 100;
-        }
+    public void setBoostXP(){
+        Boost_XP += 5;
     }
+
+    public void setBoostGate(){
+        Boost_Gate += 5;
+    }
+
+    public void setMaxHP(){
+        town.MaxHealth += 10;
+    }
+    
     public void Poison(){
         if (!ActivatedPoison){
             ActivatedPoison = true;
@@ -96,6 +104,48 @@ public class Player {
         }
     }
 
+    public void Common(String x){
+        if(x.equals("SpeedBoost")){
+            setSpeed();
+        }
+        else if(x.equals("FirerateUp")){
+            setFirerate();
+        }
+        else{
+            setDamage();
+        }
+    }
+
+    public void Rare(String x){
+        if(x.equals("TowerHealth")){
+            setMaxHP();
+        }
+        else if(x.equals("ExpBoost")){
+            setBoostXP();
+        }
+        else{
+            setBoostGate();
+        }
+    }
+
+    public void Epic(String x){
+        if(x.equals("Poison")){
+            Poison();
+        }
+        else if(x.equals("Frost")){
+            Frost();
+        }
+        else if(x.equals("Flame")){
+            Burn();
+        }
+        else if(x.equals("Wind")){
+            Wind();
+        }
+        else{
+            Electric();
+        }
+    }
+
     public void Legendary(String x){
         if (x.equals("Thunderball")){
             Base_DMG = 15;
@@ -112,6 +162,10 @@ public class Player {
 
     public void changeGate(String gate){
         this.Name_Gate = gate;
+    }
+
+    public void UseSkill(){
+        
     }
 }
 

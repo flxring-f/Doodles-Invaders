@@ -1,11 +1,38 @@
 package com.MyGames.DoodleInvaders.entity;
 
 public class SkillCard {
+    public final String[]Common = {"SpeedBoost","FirerateUp","DamageUp"};
+    public final String[]CommonGate = {"MinigunSpell","SpearSpell","BaseRegen"};
+    public final String[]Rare = {"TowerHealth","ExpBoost","GateSkillBoost"};
+    public final String[]RareGate = {"ShockWave","AdrenalineRush","BaseShield"};
+    public final String[]Epic = {"Poison","Frost","Flame","Wind","Electric"};
+    public final String[]EpicGate = {"PoisonGas","Blizzard","RingofFire","Tornado","ThunderStorm"};
+    public final String[]Legendary = {"ThunderBall","PiercingLaser","Explosion"};
+    public final String[]LegendaryGate = {"AcornNuke","Hyperbeam","LightningBeam"};
     // String[] Common,Rare,Epic,Legendary;
-    public SkillCard(){
-        String[]Common = {"Speed Boost","Firerate Up","Damage Up","Minigun Spell","Spear Spell","Base Regen"};
-        String[]Rare = {"Tower Health","Exp Boost","Gate Skill Boost","Shock Wave","Adrenaline Rush","Base Shield"};
-        String[]Epic = {"Poison","Frost","Flame","Wind","Electric","PoisonGas","Blizzard","Flamewall","Tornado","ThunderStorm"};
-        String[]Legendary = {"ThunderBall","Laser","Explosion","Acorn Nuke","Hyperbeam","LightingBeam"};
+    public String[] getCommonSkill(){
+        return Common;
+    }
+    public String[] getRareSkill(){
+        return Rare;
+    }
+    public String[] getEpicSkill(){
+        return Epic;
+    }
+    public String[] getLegendarySkill(){
+        return Legendary;
+    }
+
+    public String[] getCommonGate(){
+        return CommonGate;
+    }
+    public String[] getRareGate(){
+        return RareGate;
+    }
+    public String[] getEpicGate(){
+        return EpicGate;
+    }
+    public String[] getLegendaryGate(){
+        return LegendaryGate;
     }
 }
