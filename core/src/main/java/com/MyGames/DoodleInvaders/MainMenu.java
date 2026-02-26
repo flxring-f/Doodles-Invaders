@@ -59,13 +59,13 @@ public class MainMenu implements Screen {
         table.setDebug(false);
 
         ImageButton play = create("ui/F_play_bottom.png");
-        addHoverEffect(play);
+        addBottomEffect(play);
 
         ImageButton setting = create("ui/F_setting_bottom.png");
-        addHoverEffect(setting);
+        addBottomEffect(setting);
 
         ImageButton exit = create("ui/F_exit_bottom.png");
-        addHoverEffect(exit);
+        addBottomEffect(exit);
         play.addListener(new ChangeListener() {
             @Override
             public void changed(ChangeEvent event, Actor actor) {
@@ -120,7 +120,7 @@ public class MainMenu implements Screen {
         Gdx.app.exit();
     }
 
-    private void addHoverEffect(final ImageButton button) {
+    private void addBottomEffect(final ImageButton button) {
         final Music hoverSound = Gdx.audio.newMusic(Gdx.files.internal("sound/bottom_pass.mp3"));
         hoverSound.setVolume(0.4f);
         button.addListener(new InputListener() {
