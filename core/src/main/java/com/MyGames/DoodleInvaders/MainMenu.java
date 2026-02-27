@@ -90,7 +90,7 @@ public class MainMenu implements Screen {
         table.add(setting).size(450 * bottomUp, 120 * bottomUp).left().padTop(0).padLeft(-180);
         table.row();
         table.add(exit).size(380 * bottomUp, 110 * bottomUp).left().padTop(5).padLeft(-140);
-        table.setDebug(false);
+        // table.setDebug(true);
         stage.addActor(table);
 
     }
