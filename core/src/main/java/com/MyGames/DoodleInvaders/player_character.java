@@ -50,14 +50,14 @@ public class player_character {
             position.y -= speed * delta;
             isMoving = true;
         }
-        if (Gdx.input.isKeyPressed(Input.Keys.RIGHT)) {
-            position.x += speed * delta;
-            isMoving = true;
-        }
-        if (Gdx.input.isKeyPressed(Input.Keys.LEFT)) {
-            position.x -= speed * delta;
-            isMoving = true;
-        }
+        // if (Gdx.input.isKeyPressed(Input.Keys.RIGHT)) {
+        //     position.x += speed * delta;
+        //     isMoving = true;
+        // }
+        // if (Gdx.input.isKeyPressed(Input.Keys.LEFT)) {
+        //     position.x -= speed * delta;
+        //     isMoving = true;
+        // }
         if (Gdx.input.isKeyJustPressed(Input.Keys.T)) {
             if (isAutofire == false) {
                 isAutofire = true;
