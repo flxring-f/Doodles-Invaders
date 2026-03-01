@@ -80,7 +80,6 @@ public class player_character {
         }
         if (position.y > 450 - drawnWidth + (drawnWidth / 2f)) {
             position.y = 450 - drawnWidth + (drawnWidth / 2f);
-
         }
         //เเกน x
         position.x = 150;

@@ -35,7 +35,7 @@ public class Player {
         ActivatedWind = false;
     }
 
-    private float Damage(){
+    public float Damage(){
         return Base_DMG * ((100 + Boost_Damage)/100);
     }
 
