@@ -2,7 +2,7 @@ package com.MyGames.DoodleInvaders.entity;
 
 public class Entity {
 
-    int HP = 50, DMG = 10, Def_Speed = 10, Weakness = 0, burn, Speed, XP = 10;
+    int HP = 50, DMG = 10, Def_Speed = 10, Weakness = 0, burn, Speed, XP = 25;
 
     public Entity(int hp, int dmg, int spd, int xp) {
         this.HP += hp;
@@ -26,35 +26,35 @@ class Slime extends Entity {
 class BigSlime extends Slime {
 
     public BigSlime() {
-        super(50, 10, 0, 15);
+        super(50, 10, 0, 25);
     }
 }
 
 class Fly extends Entity {
 
     public Fly() {
-        super(-20, 0, 5, 5);
+        super(-20, 0, 5, 0);
     }
 }
 
 class Mosquito extends Entity {
 
     public Mosquito() {
-        super(-40, 10, 20, 10);
+        super(-40, 10, 20, 25);
     }
 }
 
 class Snail extends Entity {
 
     public Snail() {
-        super(30, 0, -5, 10);
+        super(30, 0, -5, 0);
     }
 }
 
 class Amardilo extends Entity {
 
     public Amardilo() {
-        super(30, 10, 0, 15);
+        super(30, 10, 0, 50);
     }
 }
 

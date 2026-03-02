@@ -22,10 +22,10 @@ public class Wave {
             Runnable spawn = new Runnable() {
                 public void run(){
                     float position_y = rng.LaneRNG();
-                    //เรียก monster
+                    //entityAnimate summon = new entityAnimate(game.atlas, MonsterList[i], position_y);
                 }
             };
-            cd.startTimer(5, spawn);
+            cd.startTimer(2, spawn);
         }
     }
 
