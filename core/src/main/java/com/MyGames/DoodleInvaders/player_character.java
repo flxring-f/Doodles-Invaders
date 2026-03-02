@@ -24,15 +24,14 @@ public class player_character {
     private boolean isAutofire = false;
 
     //status variable
-
-    int LV,Speed,Base_DMG,XP,Max_XP,Gate_Skill,Max_Gate,Boost_XP,Boost_Gate;
+    int LV, Speed, Base_DMG, XP, Max_XP, Gate_Skill, Max_Gate, Boost_XP, Boost_Gate;
     float FireRate;
 
-    int Boost_Damage,Weakness,StunChance,Burn,Knockback,Slow,Boost_Firerate;
+    int Boost_Damage, Weakness, StunChance, Burn, Knockback, Slow, Boost_Firerate;
     String BulletType;
     String Name_Gate;
     String[] SkillData;
-    boolean ActivatedPoison,ActivatedFrost,ActivatedFlame,ActivatedWind,ActivatedElectric;
+    boolean ActivatedPoison, ActivatedFrost, ActivatedFlame, ActivatedWind, ActivatedElectric;
     float shootTimer = 0f;
     Tower town;
     Array<Bullet> bulletArray;
@@ -65,7 +64,19 @@ public class player_character {
         this.bulletArray = bulletArr;
     }
 
-    public void update(float delta,boolean waveActive) {
+    public Vector2 getPositionY() {
+        return position.Y;
+    }
+
+    public Vector2 getPositionX() {
+        return position.X;
+    }
+
+    public Vector2 getPosition() {
+        return position;
+    }
+
+    public void update(float delta, boolean waveActive) {
         isMoving = false; // รีเซ็ตสถานะในทุกเฟรม
 
         // ตรวจสอบการกดปุ่ม
@@ -88,7 +99,7 @@ public class player_character {
         if (waveActive) {
             shootTimer += delta;
 
-            if (shootTimer >= FireRate){
+            if (shootTimer >= FireRate) {
                 shoot();
                 shootTimer = 0;
             }
@@ -151,135 +162,130 @@ public class player_character {
         stop_walk.dispose();
     }
 
-    private void shoot(){
-        bulletArray.add(new Bullet(position.x + frames_walk_atk[0].getWidth()/2,position.y + frames_walk_atk[0].getHeight(),Damage()));
-    }
-    public float Damage(){
-        return Base_DMG * ((100 + Boost_Damage)/100);
+    private void shoot() {
+        bulletArray.add(new Bullet(position.x + frames_walk_atk[0].getWidth() / 2, position.y + frames_walk_atk[0].getHeight(), Damage()));
     }
 
-    public void setSpeed(){
+    public float Damage() {
+        return Base_DMG * ((100 + Boost_Damage) / 100);
+    }
+
+    public void setSpeed() {
         Speed += 5;
     }
 
-    public void setDamage(){
+    public void setDamage() {
         Boost_Damage += 5;
     }
 
-    public void setFirerate(){
+    public void setFirerate() {
         Boost_Firerate -= 0.1f;
     }
 
-    public void setXP(){
+    public void setXP() {
         XP += 20;
-        if (XP > 100){
+        if (XP > 100) {
             XP -= 100;
             LV += 1;
         }
     }
 
-    public void setMP(){
-        Gate_Skill += 5*(Boost_Gate/100);
-        if (Gate_Skill > 100){
+    public void setMP() {
+        Gate_Skill += 5 * (Boost_Gate / 100);
+        if (Gate_Skill > 100) {
             Gate_Skill = 100;
         }
     }
 
-    public void setBoostXP(){
+    public void setBoostXP() {
         Boost_XP += 5;
     }
 
-    public void setBoostGate(){
+    public void setBoostGate() {
         Boost_Gate += 5;
     }
 
-    public void setMaxHP(){
+    public void setMaxHP() {
         town.MaxHealth += 10;
     }
-    
-    public void Poison(){
-        if (!ActivatedPoison){
+
+    public void Poison() {
+        if (!ActivatedPoison) {
             ActivatedPoison = true;
         }
     }
-    public void Burn(){
-        if (!ActivatedFlame){
+
+    public void Burn() {
+        if (!ActivatedFlame) {
             ActivatedFlame = true;
         }
     }
-    public void Frost(){
-        if (!ActivatedFrost){
+
+    public void Frost() {
+        if (!ActivatedFrost) {
             ActivatedFrost = true;
         }
     }
-    public void Electric(){
-        if (!ActivatedElectric){
+
+    public void Electric() {
+        if (!ActivatedElectric) {
             ActivatedElectric = true;
         }
     }
-    public void Wind(){
-        if (!ActivatedWind){
+
+    public void Wind() {
+        if (!ActivatedWind) {
             ActivatedWind = true;
         }
     }
 
-    public void Common(String x){
-        if(x.equals("SpeedBoost")){
+    public void Common(String x) {
+        if (x.equals("SpeedBoost")) {
             setSpeed();
-        }
-        else if(x.equals("FirerateUp")){
+        } else if (x.equals("FirerateUp")) {
             setFirerate();
-        }
-        else{
+        } else {
             setDamage();
         }
     }
 
-    public void Rare(String x){
-        if(x.equals("TowerHealth")){
+    public void Rare(String x) {
+        if (x.equals("TowerHealth")) {
             setMaxHP();
-        }
-        else if(x.equals("ExpBoost")){
+        } else if (x.equals("ExpBoost")) {
             setBoostXP();
-        }
-        else{
+        } else {
             setBoostGate();
         }
     }
 
-    public void Epic(String x){
-        if(x.equals("Poison")){
+    public void Epic(String x) {
+        if (x.equals("Poison")) {
             Poison();
-        }
-        else if(x.equals("Frost")){
+        } else if (x.equals("Frost")) {
             Frost();
-        }
-        else if(x.equals("Flame")){
+        } else if (x.equals("Flame")) {
             Burn();
-        }
-        else if(x.equals("Wind")){
+        } else if (x.equals("Wind")) {
             Wind();
-        }
-        else{
+        } else {
             Electric();
         }
     }
 
-    public void Legendary(String x){
-        if (x.equals("Thunderball")){
+    public void Legendary(String x) {
+        if (x.equals("Thunderball")) {
             Base_DMG = 15;
-        }
-        else if(x.equals("Laser")){
+        } else if (x.equals("Laser")) {
             Base_DMG = 5;
             FireRate = 0.5f;
-        }
-        else{
+        } else {
             Base_DMG = 30;
             FireRate = 1.5f;
         }
     }
 
-    public void changeGate(String gate){
+    public void changeGate(String gate) {
         this.Name_Gate = gate;
     }
 }

@@ -1,6 +1,5 @@
 package com.MyGames.DoodleInvaders;
 
-import com.MyGames.DoodleInvaders.entity.monsters.ShowArmadillo;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Input;
 import com.badlogic.gdx.InputProcessor;
@@ -10,6 +9,8 @@ import com.badlogic.gdx.graphics.GL20;
 import com.badlogic.gdx.graphics.OrthographicCamera;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
+import com.badlogic.gdx.graphics.g2d.TextureAtlas;
+import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.utils.Array;
 import com.badlogic.gdx.utils.viewport.FitViewport;
 
@@ -24,17 +25,36 @@ public class GamePlay implements Screen, InputProcessor {
 
     private player_character player;
     private Array<Bullet> bulletArray;
-
-    private ShowArmadillo monster;
     private boolean checkWave;
+
+    private Array<entityAnimate> monsters;
+    private float[] lanes = {62f, 150f, 250f, 350f};
+    private String[] monsterTypes = {"Slime", "Fly", "Mosquito", "Armadillo", "Snail"};
+
+    private Array<Object> renderOrder;
 
     public GamePlay(Main game) {
         this.game = game;
     }
 
+    private float getRandomLane() {
+        return lanes[MathUtils.random(lanes.length - 1)];
+    }
+
+    private String getRandomMonsterType() {
+        return monsterTypes[MathUtils.random(monsterTypes.length - 1)];
+    }
+
     @Override
     public void show() {
         Gdx.input.setInputProcessor(this);
+//Atlas Debug
+//==========================================================================
+        for (TextureAtlas.AtlasRegion r : game.atlas.getRegions()) {
+            System.out.println(r.name);
+        }
+//==========================================================================
+        renderOrder = new Array<>();
 
         backgroundMusic = Gdx.audio.newMusic(Gdx.files.internal("sound/Main_Theme.mp3"));
         backgroundMusic.setLooping(true);
@@ -44,9 +64,14 @@ public class GamePlay implements Screen, InputProcessor {
         bulletArray = new Array<>();
         player = new player_character(bulletArray);
 
-        monster = new ShowArmadillo(62.55f);
+        monsters = new Array<>();
 
-        batch = new SpriteBatch();
+        for (int i = 0; i < 5; i++) {
+            monsters.add(new entityAnimate(game.atlas, getRandomMonsterType(), getRandomLane()));
+        }
+
+        batch = game.batch;
+
         camera = new OrthographicCamera();
         viewport = new FitViewport(1280, 720, camera);
 
@@ -59,16 +84,46 @@ public class GamePlay implements Screen, InputProcessor {
         Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT);
 
         player.update(delta, checkWave);
-        monster.update(delta);
+        for (entityAnimate m : monsters) {
+            m.update(delta);
+        }
 
         camera.update();
         batch.setProjectionMatrix(camera.combined);
 
         batch.begin();
+
         batch.draw(mainTexture, 0, 0, viewport.getWorldWidth(), viewport.getWorldHeight());
 
-        player.draw(batch);
-        monster.draw(batch);
+// รวมทุกอย่างที่จะต้อง sort
+        renderOrder.clear();
+
+        renderOrder.add(player);
+        for (entityAnimate m : monsters) {
+            renderOrder.add(m);
+        }
+
+// sort ตาม Y (ใคร Y มาก วาดก่อน)
+        renderOrder.sort((a, b) -> {
+            float y1 = (a instanceof player_character)
+                    ? ((player_character) a).getPosition().y
+                    : ((entityAnimate) a).getPosition().y;
+
+            float y2 = (b instanceof player_character)
+                    ? ((player_character) b).getPosition().y
+                    : ((entityAnimate) b).getPosition().y;
+
+            return Float.compare(y2, y1);
+        });
+
+// วาดตามลำดับใหม่
+        for (Object obj : renderOrder) {
+            if (obj instanceof player_character) {
+                ((player_character) obj).draw(batch);
+            } else {
+                ((entityAnimate) obj).draw(batch);
+            }
+        }
 
         batch.end();
     }
@@ -95,19 +150,10 @@ public class GamePlay implements Screen, InputProcessor {
 
     @Override
     public void dispose() {
-        if (batch != null) {
-            batch.dispose();
-        }
-        if (mainTexture != null) {
-            mainTexture.dispose();
-        }
-        if (backgroundMusic != null) {
-            backgroundMusic.dispose();
-        }
-
-        if (monster != null) {
-            monster.dispose();
-
+        if (monsters != null) {
+            for (entityAnimate m : monsters) {
+                m.dispose();
+            }
         }
     }
 

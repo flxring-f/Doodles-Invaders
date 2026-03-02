@@ -1,50 +1,65 @@
 package com.MyGames.DoodleInvaders.entity.monsters;
 
-import com.badlogic.gdx.graphics.Texture;
+import com.badlogic.gdx.graphics.g2d.Animation;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
+import com.badlogic.gdx.graphics.g2d.TextureAtlas;
+import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import com.badlogic.gdx.math.Vector2;
+import com.badlogic.gdx.utils.Array;
 
-public class ShowMosquito {
+public class ShowMosquito extends Monster {
 
-    private Texture[] framesWalk;
+    private Animation<TextureRegion> walkAnimation;
+
     private float stateTime = 0f;
-    private float frameDuration = 0.12f;
-    private Vector2 position;
     private final float SCALE = 0.15f;
     private float speed = 200f;
 
-    public ShowMosquito(float lane) {
-        framesWalk = new Texture[3];
-        for (int i = 0; i < 3; i++) {
-            framesWalk[i] = new Texture("monster/Mosquito" + (i + 1) + ".png");
-        }
+    private Vector2 position;
+
+    public ShowMosquito(TextureAtlas atlas, float lane) {
+
+        Array<TextureAtlas.AtlasRegion> frames = atlas.findRegions("Mosquitoe_walk");
+
+        walkAnimation = new Animation<>(0.12f, frames, Animation.PlayMode.LOOP);
+
         position = new Vector2(1280, lane);
     }
 
+    @Override
     public void update(float delta) {
         stateTime += delta;
-        // System.out.println("Monster position: " + position.x + ", " + position.y);
-        if (position.x < -framesWalk[0].getWidth() * SCALE) {
-            dispose();
-            // position.x = 1280;
+
+        TextureRegion currentFrame
+                = walkAnimation.getKeyFrame(stateTime);
+
+        float width = currentFrame.getRegionWidth() * SCALE;
+
+        if (position.x < -width) {
+            position.x = 1280;
         } else {
             position.x -= speed * delta;
         }
     }
 
+    @Override
     public void draw(SpriteBatch batch) {
-        int frameIndex = (int) (stateTime / frameDuration) % framesWalk.length;
-        Texture current = framesWalk[frameIndex];
 
-        float width = current.getWidth() * SCALE;
-        float height = current.getHeight() * SCALE;
+        TextureRegion currentFrame
+                = walkAnimation.getKeyFrame(stateTime);
 
-        batch.draw(current, position.x, position.y, width, height);
+        float width = currentFrame.getRegionWidth() * SCALE;
+        float height = currentFrame.getRegionHeight() * SCALE;
+
+        batch.draw(currentFrame, position.x, position.y, width, height);
     }
 
+    @Override
     public void dispose() {
-        for (Texture tex : framesWalk) {
-            tex.dispose();
-        }
+    }
+
+    @Override
+    public Vector2 getPosition() {
+        return position;
     }
 }
