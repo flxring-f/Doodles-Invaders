@@ -1,13 +1,25 @@
 package com.MyGames.DoodleInvaders;
 
+import com.badlogic.gdx.Gdx;
+import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.math.Vector2;
 
 public class Bullet {
     public Vector2 position = new Vector2();
     public float FireRate;
+    public float speed = 500f;
     public float damage;
+    public Texture ammo;
+    public boolean active = true;
     public Bullet(float x,float y,float dmg){
+        ammo = new Texture("ui/sudo image.png");
         this.position.set(x,y);
         this.damage = dmg;
+    }
+    public void update(float delta){
+        position.y += speed *delta;
+        if (position.y > Gdx.graphics.getHeight()){
+            active = false;
+        }
     }
 }

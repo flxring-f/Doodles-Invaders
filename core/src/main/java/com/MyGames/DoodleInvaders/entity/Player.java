@@ -1,5 +1,6 @@
 package com.MyGames.DoodleInvaders.entity;
 
+import com.MyGames.DoodleInvaders.Bullet;
 import com.MyGames.DoodleInvaders.Cooldown;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.Texture;
