@@ -105,7 +105,8 @@ public class RNG {
         return MonsterNumList;
     }
 
-    public int LaneRNG(){
-        return rand.nextInt(3);
+    public float LaneRNG(){
+        int lane = rand.nextInt(3)*2 + 1;
+        return 64.55f*(float)lane;
     }
 }

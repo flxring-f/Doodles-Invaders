@@ -50,14 +50,14 @@ public class player_character {
             position.y -= speed * delta;
             isMoving = true;
         }
-        if (Gdx.input.isKeyPressed(Input.Keys.RIGHT)) {
-            position.x += speed * delta;
-            isMoving = true;
-        }
-        if (Gdx.input.isKeyPressed(Input.Keys.LEFT)) {
-            position.x -= speed * delta;
-            isMoving = true;
-        }
+        // if (Gdx.input.isKeyPressed(Input.Keys.RIGHT)) {
+        //     position.x += speed * delta;
+        //     isMoving = true;
+        // }
+        // if (Gdx.input.isKeyPressed(Input.Keys.LEFT)) {
+        //     position.x -= speed * delta;
+        //     isMoving = true;
+        // }
         if (Gdx.input.isKeyJustPressed(Input.Keys.T)) {
             if (isAutofire == false) {
                 isAutofire = true;
@@ -80,7 +80,6 @@ public class player_character {
         }
         if (position.y > 450 - drawnWidth + (drawnWidth / 2f)) {
             position.y = 450 - drawnWidth + (drawnWidth / 2f);
-
         }
         //เเกน x
         position.x = 150;
