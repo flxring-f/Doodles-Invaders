@@ -25,7 +25,7 @@ public class Player {
         Base_DMG = 10;
         FireRate = 1.0f;
         XP = 0;
-        Max_XP = 10;
+        Max_XP = 100;
         Gate_Skill = 0;
         Max_Gate = 100;
         Boost_Firerate = 0;
@@ -57,9 +57,11 @@ public class Player {
 
     public void setXP(){
         XP += 20;
-        if (XP > 100){
+        if (XP > Max_XP){
             XP -= 100;
+            Max_XP += 10;
             LV += 1;
+            //Trigger SkillCardScreen;
         }
     }
 

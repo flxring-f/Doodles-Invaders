@@ -41,4 +41,7 @@ public class Wave {
         //รอเรียก wave ใหม่
     }
 
+    public void startBossWave(){
+        
+    }
 }
