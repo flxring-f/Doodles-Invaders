@@ -1,5 +1,6 @@
 package com.MyGames.DoodleInvaders;
 
+import com.MyGames.DoodleInvaders.entity.monsters.ShowArmadillo;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Input;
 import com.badlogic.gdx.InputProcessor;
@@ -24,7 +25,7 @@ public class GamePlay implements Screen, InputProcessor {
     private player_character player;
     private Array<Bullet> bulletArray;
 
-    private MonsterTest monster;
+    private ShowArmadillo monster;
     private boolean checkWave;
 
     public GamePlay(Main game) {
@@ -43,7 +44,7 @@ public class GamePlay implements Screen, InputProcessor {
         bulletArray = new Array<>();
         player = new player_character(bulletArray);
 
-        monster = new MonsterTest(62.55f);
+        monster = new ShowArmadillo(62.55f);
 
         batch = new SpriteBatch();
         camera = new OrthographicCamera();
