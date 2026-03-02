@@ -41,7 +41,6 @@ public class entityAnimate {
                 for (int i = 0; i < 4; i++) {
                     frames_walk[i] = new Texture("monster/Normal_Slime_walk" + (i + 1) + ".png");
             }
-                box = new Hitbox();
                 break;
             case "Fly":
                 walkOrder = new int[4];
@@ -59,7 +58,7 @@ public class entityAnimate {
                 }
                 for (int i = 0; i < 3; i++) {
                     frames_walk[i] = new Texture("monster/Mosquitoe_walk" + (i + 1) + ".png");
-        }
+            }
                 break;
             case "Armadillo":
                 walkOrder = new int[4];
@@ -68,7 +67,7 @@ public class entityAnimate {
                 }
                 for (int i = 0; i < 4; i++) {
                     frames_walk[i] = new Texture("monster/Armadillo_walk" + (i + 1) + ".png");
-        }
+            }
                 break;
             case "Snail":
                 walkOrder = new int[9];
@@ -77,7 +76,7 @@ public class entityAnimate {
                 }
                 for (int i = 0; i < 9; i++) {
                     frames_walk[i] = new Texture("monster/Snail_walk" + (i + 1) + ".png");
-        }
+            }
                 break;
             default:
                 walkOrder = new int[4];
@@ -86,11 +85,11 @@ public class entityAnimate {
                 }
                 for (int i = 0; i < 4; i++) {
                     frames_walk[i] = new Texture("monster/Normal_Slime_walk" + (i + 1) + ".png");
-        }
+            }
                 break;
         }
-
-        position = new Vector2(1280 / 2f, 50);
+        box = new Hitbox(position.x, position.y, frames_walk[0].getWidth(), frames_walk[0].getHeight()); //ไปแก้ให้ตรงเอาเองทุกเฟรมนะ
+        position = new Vector2(1280+frames_walk[0].getWidth(), 50);
     }
 
     public void update(float delta) {

@@ -4,6 +4,7 @@ import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.Sprite;
 import com.badlogic.gdx.math.Vector2;
+import com.badlogic.gdx.utils.Array;
 
 public class Player {
     int LV,Speed,Base_DMG,XP,Max_XP,Gate_Skill,Max_Gate,Boost_XP,Boost_Gate;
@@ -15,6 +16,7 @@ public class Player {
     String[] SkillData;
     boolean ActivatedPoison,ActivatedFrost,ActivatedFlame,ActivatedWind,ActivatedElectric;
     Tower town;
+    Array<Bullet> bulletArray;
     public Player(){
         LV = 1;
         Speed = 10;
@@ -48,7 +50,7 @@ public class Player {
     }
 
     public void setFirerate(){
-        Boost_Firerate += 0.5f;
+        Boost_Firerate -= 0.1f;
     }
 
     public void setXP(){
@@ -152,11 +154,11 @@ public class Player {
         }
         else if(x.equals("Laser")){
             Base_DMG = 5;
-            FireRate = 2.5f;
+            FireRate = 0.5f;
         }
         else{
             Base_DMG = 30;
-            FireRate = 0.5f;
+            FireRate = 1.5f;
         }
     }
 
@@ -167,19 +169,4 @@ public class Player {
     public void UseSkill(){
         
     }
-}
-
-
-
-
-class Bullet{
-
-}
-
-class Hitbox{
-
-}
-
-class Effect{
-
 }

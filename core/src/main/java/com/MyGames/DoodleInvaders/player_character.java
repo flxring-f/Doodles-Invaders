@@ -1,10 +1,12 @@
 package com.MyGames.DoodleInvaders;
 
+import com.MyGames.DoodleInvaders.entity.Tower;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Input;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.math.Vector2;
+import com.badlogic.gdx.utils.Array;
 
 public class player_character {
 
@@ -21,24 +23,49 @@ public class player_character {
     private boolean isMoving = false;
     private boolean isAutofire = false;
 
-    /*status variable
-    ===========================================================
+    //status variable
 
+    int LV,Speed,Base_DMG,XP,Max_XP,Gate_Skill,Max_Gate,Boost_XP,Boost_Gate;
+    float FireRate;
 
+    int Boost_Damage,Weakness,StunChance,Burn,Knockback,Slow,Boost_Firerate;
+    String BulletType;
+    String Name_Gate;
+    String[] SkillData;
+    boolean ActivatedPoison,ActivatedFrost,ActivatedFlame,ActivatedWind,ActivatedElectric;
+    float shootTimer = 0f;
+    Tower town;
+    Array<Bullet> bulletArray;
 
-
-    ===========================================================
-     */
-    public player_character() {
+    public player_character(Array<Bullet> bulletArr) {
         for (int i = 0; i < 3; i++) {
             frames_walk[i] = new Texture("player/OC_walk" + (i + 1) + ".png");
             frames_walk_atk[i] = new Texture("player/OC_walk-atk" + (i + 1) + ".png");
         }
-        
+
         position = new Vector2(1280 / 2f, 50);
+
+        LV = 1;
+        Speed = 10;
+        Base_DMG = 10;
+        FireRate = 1.0f;
+        XP = 0;
+        Max_XP = 10;
+        Gate_Skill = 0;
+        Max_Gate = 100;
+        Boost_Firerate = 0;
+        Boost_Damage = 0;
+        Boost_XP = 0; //as percentage
+        Boost_Gate = 0;
+        ActivatedElectric = false;
+        ActivatedFlame = false;
+        ActivatedFrost = false;
+        ActivatedPoison = false;
+        ActivatedWind = false;
+        this.bulletArray = bulletArr;
     }
 
-    public void update(float delta) {
+    public void update(float delta,boolean waveActive) {
         isMoving = false; // รีเซ็ตสถานะในทุกเฟรม
 
         // ตรวจสอบการกดปุ่ม
@@ -58,11 +85,12 @@ public class player_character {
         //     position.x -= speed * delta;
         //     isMoving = true;
         // }
-        if (Gdx.input.isKeyJustPressed(Input.Keys.T)) {
-            if (isAutofire == false) {
-                isAutofire = true;
-            } else if (isAutofire == true) {
-                isAutofire = false;
+        if (waveActive) {
+            shootTimer += delta;
+
+            if (shootTimer >= FireRate){
+                shoot();
+                shootTimer = 0;
             }
         }
 
@@ -121,5 +149,137 @@ public class player_character {
         }
         stop_walk_atk.dispose();
         stop_walk.dispose();
+    }
+
+    private void shoot(){
+        bulletArray.add(new Bullet(position.x + frames_walk_atk[0].getWidth()/2,position.y + frames_walk_atk[0].getHeight(),this.Base_DMG));
+    }
+    public float Damage(){
+        return Base_DMG * ((100 + Boost_Damage)/100);
+    }
+
+    public void setSpeed(){
+        Speed += 5;
+    }
+
+    public void setDamage(){
+        Boost_Damage += 5;
+    }
+
+    public void setFirerate(){
+        Boost_Firerate -= 0.1f;
+    }
+
+    public void setXP(){
+        XP += 20;
+        if (XP > 100){
+            XP -= 100;
+            LV += 1;
+        }
+    }
+
+    public void setMP(){
+        Gate_Skill += 5*(Boost_Gate/100);
+        if (Gate_Skill > 100){
+            Gate_Skill = 100;
+        }
+    }
+
+    public void setBoostXP(){
+        Boost_XP += 5;
+    }
+
+    public void setBoostGate(){
+        Boost_Gate += 5;
+    }
+
+    public void setMaxHP(){
+        town.MaxHealth += 10;
+    }
+    
+    public void Poison(){
+        if (!ActivatedPoison){
+            ActivatedPoison = true;
+        }
+    }
+    public void Burn(){
+        if (!ActivatedFlame){
+            ActivatedFlame = true;
+        }
+    }
+    public void Frost(){
+        if (!ActivatedFrost){
+            ActivatedFrost = true;
+        }
+    }
+    public void Electric(){
+        if (!ActivatedElectric){
+            ActivatedElectric = true;
+        }
+    }
+    public void Wind(){
+        if (!ActivatedWind){
+            ActivatedWind = true;
+        }
+    }
+
+    public void Common(String x){
+        if(x.equals("SpeedBoost")){
+            setSpeed();
+        }
+        else if(x.equals("FirerateUp")){
+            setFirerate();
+        }
+        else{
+            setDamage();
+        }
+    }
+
+    public void Rare(String x){
+        if(x.equals("TowerHealth")){
+            setMaxHP();
+        }
+        else if(x.equals("ExpBoost")){
+            setBoostXP();
+        }
+        else{
+            setBoostGate();
+        }
+    }
+
+    public void Epic(String x){
+        if(x.equals("Poison")){
+            Poison();
+        }
+        else if(x.equals("Frost")){
+            Frost();
+        }
+        else if(x.equals("Flame")){
+            Burn();
+        }
+        else if(x.equals("Wind")){
+            Wind();
+        }
+        else{
+            Electric();
+        }
+    }
+
+    public void Legendary(String x){
+        if (x.equals("Thunderball")){
+            Base_DMG = 15;
+        }
+        else if(x.equals("Laser")){
+            Base_DMG = 5;
+            FireRate = 0.5f;
+        }
+        else{
+            Base_DMG = 30;
+            FireRate = 1.5f;
+        }
+    }
+
+    public void changeGate(String gate){
+        this.Name_Gate = gate;
     }
 }

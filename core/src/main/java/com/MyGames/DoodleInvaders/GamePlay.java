@@ -9,6 +9,7 @@ import com.badlogic.gdx.graphics.GL20;
 import com.badlogic.gdx.graphics.OrthographicCamera;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
+import com.badlogic.gdx.utils.Array;
 import com.badlogic.gdx.utils.viewport.FitViewport;
 
 public class GamePlay implements Screen, InputProcessor {
@@ -20,6 +21,8 @@ public class GamePlay implements Screen, InputProcessor {
     private OrthographicCamera camera;
     private Music backgroundMusic;
     private player_character player;
+    private Array<Bullet> bulletArray;
+    private boolean checkWave;
 
     public GamePlay(Main game) {
         this.game = game;
@@ -32,8 +35,8 @@ public class GamePlay implements Screen, InputProcessor {
         backgroundMusic.setLooping(true);
         backgroundMusic.setVolume(0.6f);
         backgroundMusic.play();
-
-        player = new player_character();
+        bulletArray = new Array<>();
+        player = new player_character(bulletArray);
 
         batch = new SpriteBatch();
         camera = new OrthographicCamera();
@@ -45,7 +48,7 @@ public class GamePlay implements Screen, InputProcessor {
     public void render(float delta) {
         Gdx.gl.glClearColor(1, 1, 1, 1);
         Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT);
-        player.update(delta);
+        player.update(delta,checkWave);
         camera.update();
         batch.setProjectionMatrix(camera.combined);
         batch.begin();
