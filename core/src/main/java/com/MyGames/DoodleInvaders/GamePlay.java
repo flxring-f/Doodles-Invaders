@@ -43,7 +43,7 @@ public class GamePlay implements Screen, InputProcessor {
         bulletArray = new Array<>();
         player = new player_character(bulletArray);
 
-        monster = new MonsterTest();
+        monster = new MonsterTest(62.55f);
 
         batch = new SpriteBatch();
         camera = new OrthographicCamera();

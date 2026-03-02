@@ -13,12 +13,12 @@ public class MonsterTest {
     private final float SCALE = 0.15f;
     private float speed = 200f;
 
-    public MonsterTest() {
+    public MonsterTest(float lane) {
         framesWalk = new Texture[3];
         for (int i = 0; i < 3; i++) {
             framesWalk[i] = new Texture("monster/Armadillo" + (i + 1) + ".png");
         }
-        position = new Vector2(1280, 360);
+        position = new Vector2(1280, lane);
     }
 
     public void update(float delta) {
