@@ -6,6 +6,7 @@ import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Input;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
+import com.badlogic.gdx.math.Rectangle;
 import com.badlogic.gdx.math.Vector2;
 
 public class entityAnimate {
@@ -20,6 +21,7 @@ public class entityAnimate {
     private float speed = 500f;
     private final float SCALE = 0.15f;
     private boolean isMoving = false;
+    private Hitbox box;
 
     /*status variable
     ===========================================================
@@ -39,6 +41,7 @@ public class entityAnimate {
                 for (int i = 0; i < 4; i++) {
                     frames_walk[i] = new Texture("monster/Normal_Slime_walk" + (i + 1) + ".png");
             }
+                box = new Hitbox();
                 break;
             case "Fly":
                 walkOrder = new int[4];

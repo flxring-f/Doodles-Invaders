@@ -34,7 +34,7 @@ public class player_character {
             frames_walk[i] = new Texture("player/OC_walk" + (i + 1) + ".png");
             frames_walk_atk[i] = new Texture("player/OC_walk-atk" + (i + 1) + ".png");
         }
-
+        
         position = new Vector2(1280 / 2f, 50);
     }
 
