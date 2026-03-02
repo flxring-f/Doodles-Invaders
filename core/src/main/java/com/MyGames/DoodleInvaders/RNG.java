@@ -51,7 +51,7 @@ public class RNG {
         return Card[card_idx];
     }
 
-    public String[] MonsterRNG(int Slime_n,int Fly_n,int Mosq_n,int Snail_n,int Arma_n,int Big_Slime_n){
+    public String[] MonsterRNG(int Slime_n,int Fly_n,int Snail_n,int Mosq_n,int Big_Slime_n,int Arma_n){
         int N = Slime_n+Fly_n+Mosq_n+Snail_n+Arma_n+Big_Slime_n;
         String[] MonsterNumList = new String[N];
         int i = 0;
@@ -73,30 +73,30 @@ public class RNG {
                     }
                     break;
                 case 2:
-                    if(Mosq_n != 0){
-                        Mosq_n--;
-                        MonsterNumList[i] = "Mosquito";
-                        i++;
-                    }
-                    break;
-                case 3:
                     if(Snail_n != 0){
                         Snail_n--;
                         MonsterNumList[i] = "Snail";
                         i++;
                     }
                     break;
+                case 3:
+                    if(Mosq_n != 0){
+                        Mosq_n--;
+                        MonsterNumList[i] = "Mosquito";
+                        i++;
+                    }
+                    break;
                 case 4:
-                    if(Arma_n != 0){
-                        Arma_n--;
-                        MonsterNumList[i] = "Armadillo";
+                    if(Big_Slime_n != 0){
+                        Big_Slime_n--;
+                        MonsterNumList[i] = "Big_Slime";
                         i++;
                     }
                     break;
                 default:
-                    if(Big_Slime_n != 0){
-                        Big_Slime_n--;
-                        MonsterNumList[i] = "Big_Slime";
+                    if(Arma_n != 0){
+                        Arma_n--;
+                        MonsterNumList[i] = "Armadillo";
                         i++;
                     }
                     break;
