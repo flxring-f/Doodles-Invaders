@@ -18,14 +18,15 @@ public class MonsterTest {
         for (int i = 0; i < 3; i++) {
             framesWalk[i] = new Texture("monster/Armadillo" + (i + 1) + ".png");
         }
-        position = new Vector2(640, 360);
+        position = new Vector2(1280, 360);
     }
 
     public void update(float delta) {
         stateTime += delta;
         System.out.println("Monster position: " + position.x + ", " + position.y);
         if (position.x < -framesWalk[0].getWidth() * SCALE) {
-            position.x = 1280;
+            dispose();
+            // position.x = 1280;
         } else {
             position.x -= speed * delta;
         }

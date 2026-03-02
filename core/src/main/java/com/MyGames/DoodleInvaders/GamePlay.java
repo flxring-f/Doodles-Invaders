@@ -24,7 +24,7 @@ public class GamePlay implements Screen, InputProcessor {
     private player_character player;
     private Array<Bullet> bulletArray;
 
-    private MonsterTest monster;   // 🔥 เพิ่มตรงนี้
+    private MonsterTest monster;
     private boolean checkWave;
 
     public GamePlay(Main game) {
@@ -43,7 +43,7 @@ public class GamePlay implements Screen, InputProcessor {
         bulletArray = new Array<>();
         player = new player_character(bulletArray);
 
-        monster = new MonsterTest();   // 🔥 สร้างมอนสเตอร์ตรงนี้
+        monster = new MonsterTest();
 
         batch = new SpriteBatch();
         camera = new OrthographicCamera();
@@ -57,7 +57,6 @@ public class GamePlay implements Screen, InputProcessor {
         Gdx.gl.glClearColor(1, 1, 1, 1);
         Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT);
 
-        // 🔥 update
         player.update(delta, checkWave);
         monster.update(delta);
 
@@ -68,7 +67,7 @@ public class GamePlay implements Screen, InputProcessor {
         batch.draw(mainTexture, 0, 0, viewport.getWorldWidth(), viewport.getWorldHeight());
 
         player.draw(batch);
-        monster.draw(batch);   // 🔥 วาดมอนสเตอร์
+        monster.draw(batch);
 
         batch.end();
     }
@@ -106,9 +105,10 @@ public class GamePlay implements Screen, InputProcessor {
         }
 
         if (monster != null) {
-            monster.dispose();   // 🔥 อย่าลืม
+            monster.dispose();
 
-            }}
+        }
+    }
 
     @Override
     public boolean keyDown(int keycode) {
