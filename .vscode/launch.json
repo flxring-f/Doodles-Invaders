@@ -6,12 +6,19 @@
             "name": "Lwjgl3Launcher",
             "request": "launch",
             "mainClass": "com.MyGames.DoodleInvaders.lwjgl3.Lwjgl3Launcher",
+            "projectName": "ยพนproject-Quality-Doodles-lwjgl3"
+        },
+        {
+            "type": "java",
+            "name": "Lwjgl3Launcher",
+            "request": "launch",
+            "mainClass": "com.MyGames.DoodleInvaders.lwjgl3.Lwjgl3Launcher",
             "projectName": "lwjgl3",
             "vmArgs": "",
             "osx": {
                 "vmArgs": "-XstartOnFirstThread"
             },
             "workingDirectory": "${workspaceFolder}/assets"
-        },
+        }
     ]
 }

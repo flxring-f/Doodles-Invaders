@@ -20,8 +20,11 @@ public class GamePlay implements Screen, InputProcessor {
     private FitViewport viewport;
     private OrthographicCamera camera;
     private Music backgroundMusic;
+
     private player_character player;
     private Array<Bullet> bulletArray;
+
+    private MonsterTest monster;   // 🔥 เพิ่มตรงนี้
     private boolean checkWave;
 
     public GamePlay(Main game) {
@@ -31,16 +34,21 @@ public class GamePlay implements Screen, InputProcessor {
     @Override
     public void show() {
         Gdx.input.setInputProcessor(this);
+
         backgroundMusic = Gdx.audio.newMusic(Gdx.files.internal("sound/Main_Theme.mp3"));
         backgroundMusic.setLooping(true);
         backgroundMusic.setVolume(0.6f);
         backgroundMusic.play();
+
         bulletArray = new Array<>();
         player = new player_character(bulletArray);
+
+        monster = new MonsterTest();   // 🔥 สร้างมอนสเตอร์ตรงนี้
 
         batch = new SpriteBatch();
         camera = new OrthographicCamera();
         viewport = new FitViewport(1280, 720, camera);
+
         mainTexture = new Texture("maps/battle_area.JPG");
     }
 
@@ -48,12 +56,20 @@ public class GamePlay implements Screen, InputProcessor {
     public void render(float delta) {
         Gdx.gl.glClearColor(1, 1, 1, 1);
         Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT);
-        player.update(delta,checkWave);
+
+        // 🔥 update
+        player.update(delta, checkWave);
+        monster.update(delta);
+
         camera.update();
         batch.setProjectionMatrix(camera.combined);
+
         batch.begin();
         batch.draw(mainTexture, 0, 0, viewport.getWorldWidth(), viewport.getWorldHeight());
+
         player.draw(batch);
+        monster.draw(batch);   // 🔥 วาดมอนสเตอร์
+
         batch.end();
     }
 
@@ -88,7 +104,11 @@ public class GamePlay implements Screen, InputProcessor {
         if (backgroundMusic != null) {
             backgroundMusic.dispose();
         }
-    }
+
+        if (monster != null) {
+            monster.dispose();   // 🔥 อย่าลืม
+
+            }}
 
     @Override
     public boolean keyDown(int keycode) {
@@ -98,7 +118,6 @@ public class GamePlay implements Screen, InputProcessor {
         return true;
     }
 
-    // ไม่เกี่ยวเอามาเเค่รันผ่าน
     @Override
     public boolean keyUp(int keycode) {
         return false;
