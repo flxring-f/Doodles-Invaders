@@ -10,11 +10,13 @@ public class Bullet {
     public float speed = 500f;
     public float damage;
     public Texture ammo;
+    public Hitbox ammobox;
     public boolean active = true;
     public Bullet(float x,float y,float dmg){
         ammo = new Texture("ui/sudo image.png");
         this.position.set(x,y);
         this.damage = dmg;
+        ammobox = new Hitbox(x, y, ammo.getWidth(), ammo.getHeight());
     }
     public void update(float delta){
         position.y += speed *delta;

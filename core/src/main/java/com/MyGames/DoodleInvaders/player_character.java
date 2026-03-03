@@ -163,7 +163,7 @@ public class player_character {
     }
 
     private void shoot() {
-        bulletArray.add(new Bullet(position.x + frames_walk_atk[0].getWidth() / 2, position.y + frames_walk_atk[0].getHeight(), Damage()));
+        bulletArray.add(new Bullet(position.x + frames_walk_atk[0].getWidth(), position.y + frames_walk_atk[0].getHeight()/2, Damage()));
     }
 
     public float Damage() {
