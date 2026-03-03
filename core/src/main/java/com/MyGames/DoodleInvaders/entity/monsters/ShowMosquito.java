@@ -13,9 +13,10 @@ public class ShowMosquito extends Monster {
 
     private float stateTime = 0f;
     private final float SCALE = 0.15f;
-    private float speed = 200f;
+    private float speed = 1000f;
 
     private Vector2 position;
+    private boolean isMoving = true;
 
     public ShowMosquito(TextureAtlas atlas, float lane) {
 
@@ -28,7 +29,9 @@ public class ShowMosquito extends Monster {
 
     @Override
     public void update(float delta) {
-        stateTime += delta;
+        if(isMoving){
+          stateTime += delta;  
+        }
 
         TextureRegion currentFrame
                 = walkAnimation.getKeyFrame(stateTime);
@@ -36,7 +39,7 @@ public class ShowMosquito extends Monster {
         float width = currentFrame.getRegionWidth() * SCALE;
 
         if (position.x < -width) {
-            position.x = 1280;
+            isMoving = false;
         } else {
             position.x -= speed * delta;
         }

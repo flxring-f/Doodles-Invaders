@@ -78,7 +78,7 @@ public class RNG {
                 case 3:
                     if (Mosq_n != 0) {
                         Mosq_n--;
-                        MonsterNumList[i] = "Mosquitoe";
+                        MonsterNumList[i] = "Mosquito";
                         i++;
                     }
                     break;
@@ -98,14 +98,15 @@ public class RNG {
                     break;
             }
         }
-        for (int j = 0; j < MonsterNumList.length; j++) {
-            System.out.println("Mnstercall: " + MonsterNumList[j]);
-        }
         return MonsterNumList;
     }
 
     public float LaneRNG() {
         int lane = rand.nextInt(3) * 2 + 1;
-        return 64.55f * (float) lane;
+        return 60f * (float) lane;
+    }
+
+    public float numRNG(){
+        return rand.nextFloat(450);
     }
 }

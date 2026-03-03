@@ -16,6 +16,7 @@ public class ShowSlime extends Monster {
     private float speed = 200f;
 
     private Vector2 position;
+    private boolean isMoving = true;
 
     public ShowSlime(TextureAtlas atlas, float lane) {
 
@@ -28,7 +29,9 @@ public class ShowSlime extends Monster {
 
     @Override
     public void update(float delta) {
-        stateTime += delta;
+        if(isMoving){
+          stateTime += delta;  
+        }
 
         TextureRegion currentFrame
                 = walkAnimation.getKeyFrame(stateTime);
@@ -36,7 +39,7 @@ public class ShowSlime extends Monster {
         float width = currentFrame.getRegionWidth() * SCALE;
 
         if (position.x < -width) {
-            position.x = 1280;
+            isMoving = false;
         } else {
             position.x -= speed * delta;
         }

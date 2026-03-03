@@ -25,8 +25,13 @@ public class GamePlay implements Screen, InputProcessor {
     private player_character player;
     private Array<Bullet> bulletArray;
     private boolean checkWave;
+    private RNG rng = new RNG();
 
     private Array<entityAnimate> monsters;
+    private float spawntimer = 0f;
+    private Wave wave = new Wave();
+    private int currentWave = 1;
+    private String MonsName = "";
 
     private Array<Object> renderOrder;
 
@@ -39,9 +44,9 @@ public class GamePlay implements Screen, InputProcessor {
         Gdx.input.setInputProcessor(this);
 //Atlas Debug
 //==========================================================================
-        for (TextureAtlas.AtlasRegion r : game.atlas.getRegions()) {
-            System.out.println(r.name);
-        }
+        // for (TextureAtlas.AtlasRegion r : game.atlas.getRegions()) {
+        //     System.out.println(r.name);
+        // }
 //==========================================================================
         renderOrder = new Array<>();
 
@@ -55,8 +60,7 @@ public class GamePlay implements Screen, InputProcessor {
 
         monsters = new Array<>();
 //==============================wave==============================================================
-        Wave wave1 = new Wave();
-        wave1.startWave(5, 2, 1, 1, 0, 1);
+
 //============================================================================================
 
         batch = game.batch;
@@ -84,6 +88,45 @@ public class GamePlay implements Screen, InputProcessor {
 
         batch.draw(mainTexture, 0, 0, viewport.getWorldWidth(), viewport.getWorldHeight());
 
+        for (entityAnimate m : monsters) {
+            m.draw(batch);
+            m.update(delta);
+        }
+
+        player.draw(batch);
+
+        if(wave.CheckRun() == false){
+            wave.WaveRun = true;
+            if(currentWave == 1){
+                wave.startWave(1,1, 1, 0, 0, 0);  
+            }
+            else if(currentWave == 2){
+                wave.startWave(10, 10, 10, 5, 5, 5);
+            }
+            else{
+                wave.startBossWave();
+            }
+        }
+
+        spawntimer += delta;
+        System.out.println(spawntimer);
+        if(spawntimer >= 1f && MonsName.equals("STOP") == false){
+            MonsName = wave.summon();
+            if(MonsName != "STOP"){
+                System.out.println(MonsName);
+                entityAnimate spwn = new entityAnimate(game.atlas, MonsName, rng.LaneRNG());
+                monsters.add(spwn);
+                spwn.draw(batch);
+                spawntimer = 0;
+            }
+        }
+        else if(spawntimer >= 5f){
+            currentWave += wave.endWave();
+            spawntimer = 0;
+            monsters.clear();
+            MonsName = "";
+        }
+        
 // รวมทุกอย่างที่จะต้อง sort
         renderOrder.clear();
         renderOrder.add(player);

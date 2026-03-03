@@ -16,6 +16,7 @@ public class ShowArmadillo extends Monster {
     private float speed = 200f;
 
     private Vector2 position;
+    private boolean isMoving = true;
 
     private boolean isAlive = true;
 
@@ -30,7 +31,9 @@ public class ShowArmadillo extends Monster {
 
     @Override
     public void update(float delta) {
-        stateTime += delta;
+        if(isMoving){
+          stateTime += delta;  
+        }
         if (isAlive == false) {
             return;
         }
@@ -40,7 +43,7 @@ public class ShowArmadillo extends Monster {
         float width = currentFrame.getRegionWidth() * SCALE;
 
         if (position.x < -width) {
-            position.x = 1280;
+            isMoving = false;
         } else {
             position.x -= speed * delta;
         }

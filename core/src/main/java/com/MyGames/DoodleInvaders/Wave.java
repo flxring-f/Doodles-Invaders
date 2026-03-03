@@ -5,13 +5,14 @@ import com.MyGames.DoodleInvaders.entityAnimate;
 import com.badlogic.gdx.Game;
 
 public class Wave {
-
+    public boolean WaveRun = false;
     private RNG rng = new RNG();
     private Cooldown cd = new Cooldown();
     private String[] MonsterList;
     private int Slime_n, Fly_n, Snail_n, Mosq_n, Big_Slime_n, Arma_n;
     private int mon_n;
     private int mon_left;
+    private int current;
 
     public void startWave(int sl, int fl, int sn, int mq, int bsl, int ar) {
         Slime_n = sl;
@@ -23,17 +24,7 @@ public class Wave {
         mon_n = sl + fl + sn + mq + bsl + ar;
         mon_left = mon_n;
         MonsterList = rng.MonsterRNG(sl, fl, sn, mq, bsl, ar);
-        for (int i = 0; i < mon_n; i++) {
-            int k = i;
-            Runnable spawn = new Runnable() {
-                public void run() {
-                    float position_y = rng.LaneRNG();
-                    entityAnimate summon = new entityAnimate(atlas, MonsterList[k], position_y);
-                }
-            };
-            cd.startTimer(2, spawn);
-        }
-
+        current = -1;
     }
 
     public void mon_died() {
@@ -43,12 +34,24 @@ public class Wave {
         }
     }
 
-    public void endWave() {
-        //หยุดยิง
-        //รอเรียก wave ใหม่
+    public String summon(){
+        if(current == mon_n-1){
+            return "STOP";
+        }
+        current++;
+        return MonsterList[current];
+    }
+
+    public int endWave() {
+        WaveRun = false;
+        return 1;
     }
 
     public void startBossWave() {
 
+    }
+
+    public boolean CheckRun(){
+        return WaveRun;
     }
 }
