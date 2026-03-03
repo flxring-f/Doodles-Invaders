@@ -128,7 +128,7 @@ public class player_character {
         Texture currentTexture;
 
         if (isMoving) {
-            if (Gdx.input.isButtonPressed(Input.Buttons.LEFT) || isAutofire == true) {
+            if (isAutofire == true) {
                 int index = (int) (stateTime / frameDuration) % walkOrder.length;
                 currentTexture = frames_walk_atk[walkOrder[index]];
             } else {
@@ -136,7 +136,7 @@ public class player_character {
                 currentTexture = frames_walk[walkOrder[index]];
             }
         } else {
-            if (Gdx.input.isButtonPressed(Input.Buttons.LEFT) || isAutofire == true) {
+            if (isAutofire == true) {
                 currentTexture = stop_walk_atk;
             } else {
                 currentTexture = stop_walk;
@@ -163,7 +163,7 @@ public class player_character {
     }
 
     private void shoot() {
-        bulletArray.add(new Bullet(position.x + frames_walk_atk[0].getWidth(), position.y + frames_walk_atk[0].getHeight()/2, Damage()));
+        bulletArray.add(new Bullet(position.x + frames_walk_atk[0].getWidth(), position.y + frames_walk_atk[0].getHeight() / 2, Damage()));
     }
 
     public float Damage() {

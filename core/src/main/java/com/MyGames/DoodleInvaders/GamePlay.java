@@ -10,7 +10,6 @@ import com.badlogic.gdx.graphics.OrthographicCamera;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.graphics.g2d.TextureAtlas;
-import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.utils.Array;
 import com.badlogic.gdx.utils.viewport.FitViewport;
 
@@ -28,21 +27,11 @@ public class GamePlay implements Screen, InputProcessor {
     private boolean checkWave;
 
     private Array<entityAnimate> monsters;
-    private float[] lanes = {62f, 150f, 250f, 350f};
-    private String[] monsterTypes = {"Slime", "Fly", "Mosquito", "Armadillo", "Snail"};
 
     private Array<Object> renderOrder;
 
     public GamePlay(Main game) {
         this.game = game;
-    }
-
-    private float getRandomLane() {
-        return lanes[MathUtils.random(lanes.length - 1)];
-    }
-
-    private String getRandomMonsterType() {
-        return monsterTypes[MathUtils.random(monsterTypes.length - 1)];
     }
 
     @Override
@@ -65,10 +54,10 @@ public class GamePlay implements Screen, InputProcessor {
         player = new player_character(bulletArray);
 
         monsters = new Array<>();
-
-        for (int i = 0; i < 5; i++) {
-            monsters.add(new entityAnimate(game.atlas, getRandomMonsterType(), getRandomLane()));
-        }
+//==============================wave==============================================================
+        Wave wave1 = new Wave();
+        wave1.startWave(5, 2, 1, 1, 0, 1);
+//============================================================================================
 
         batch = game.batch;
 
@@ -97,25 +86,20 @@ public class GamePlay implements Screen, InputProcessor {
 
 // รวมทุกอย่างที่จะต้อง sort
         renderOrder.clear();
-
         renderOrder.add(player);
         for (entityAnimate m : monsters) {
             renderOrder.add(m);
         }
-
 // sort ตาม Y (ใคร Y มาก วาดก่อน)
         renderOrder.sort((a, b) -> {
             float y1 = (a instanceof player_character)
                     ? ((player_character) a).getPosition().y
                     : ((entityAnimate) a).getPosition().y;
-
             float y2 = (b instanceof player_character)
                     ? ((player_character) b).getPosition().y
                     : ((entityAnimate) b).getPosition().y;
-
             return Float.compare(y2, y1);
         });
-
 // วาดตามลำดับใหม่
         for (Object obj : renderOrder) {
             if (obj instanceof player_character) {
@@ -124,7 +108,6 @@ public class GamePlay implements Screen, InputProcessor {
                 ((entityAnimate) obj).draw(batch);
             }
         }
-
         batch.end();
     }
 

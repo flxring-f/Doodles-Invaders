@@ -7,7 +7,7 @@ import com.badlogic.gdx.graphics.g2d.TextureAtlas;
 public class Main extends Game {
 
     public SpriteBatch batch;
-    public TextureAtlas atlas;
+    public static TextureAtlas atlas;
 
     @Override
     public void create() {

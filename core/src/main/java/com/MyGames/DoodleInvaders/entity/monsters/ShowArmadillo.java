@@ -17,6 +17,8 @@ public class ShowArmadillo extends Monster {
 
     private Vector2 position;
 
+    private boolean isAlive = true;
+
     public ShowArmadillo(TextureAtlas atlas, float lane) {
 
         Array<TextureAtlas.AtlasRegion> frames = atlas.findRegions("Armadillo_walk");
@@ -29,7 +31,9 @@ public class ShowArmadillo extends Monster {
     @Override
     public void update(float delta) {
         stateTime += delta;
-
+        if (isAlive == false) {
+            return;
+        }
         TextureRegion currentFrame
                 = walkAnimation.getKeyFrame(stateTime);
 
