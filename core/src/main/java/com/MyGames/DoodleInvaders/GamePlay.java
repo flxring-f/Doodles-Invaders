@@ -1,5 +1,6 @@
 package com.MyGames.DoodleInvaders;
 
+import com.MyGames.DoodleInvaders.entity.Tower;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Input;
 import com.badlogic.gdx.InputProcessor;
@@ -34,6 +35,8 @@ public class GamePlay implements Screen, InputProcessor {
     private String MonsName = "";
 
     private Array<Object> renderOrder;
+    private Tower town;
+    private boolean waveActive;
 
     public GamePlay(Main game) {
         this.game = game;
@@ -56,7 +59,8 @@ public class GamePlay implements Screen, InputProcessor {
         backgroundMusic.play();
 
         bulletArray = new Array<>();
-        player = new player_character(bulletArray);
+        town = new Tower();
+        player = new player_character(town);
 
         monsters = new Array<>();
 //==============================wave==============================================================
@@ -94,6 +98,14 @@ public class GamePlay implements Screen, InputProcessor {
         }
 
         player.draw(batch);
+        town.draw(batch);
+        if (waveActive){
+            bulletArray.add(player.shoot());
+        }
+        for (Bullet b: bulletArray){
+            b.draw(batch);
+            b.update(delta);
+        }
 
         if(wave.CheckRun() == false){
             wave.WaveRun = true;

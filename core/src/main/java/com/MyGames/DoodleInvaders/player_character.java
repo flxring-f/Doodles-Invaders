@@ -34,9 +34,8 @@ public class player_character {
     boolean ActivatedPoison, ActivatedFrost, ActivatedFlame, ActivatedWind, ActivatedElectric;
     float shootTimer = 0f;
     Tower town;
-    Array<Bullet> bulletArray;
 
-    public player_character(Array<Bullet> bulletArr) {
+    public player_character(Tower town) {
         for (int i = 0; i < 3; i++) {
             frames_walk[i] = new Texture("player/OC_walk" + (i + 1) + ".png");
             frames_walk_atk[i] = new Texture("player/OC_walk-atk" + (i + 1) + ".png");
@@ -61,7 +60,7 @@ public class player_character {
         ActivatedFrost = false;
         ActivatedPoison = false;
         ActivatedWind = false;
-        this.bulletArray = bulletArr;
+        this.town = town;
     }
 
     public Vector2 getPositionY() {
@@ -162,8 +161,8 @@ public class player_character {
         stop_walk.dispose();
     }
 
-    private void shoot() {
-        bulletArray.add(new Bullet(position.x + frames_walk_atk[0].getWidth(), position.y + frames_walk_atk[0].getHeight() / 2, Damage()));
+    public Bullet shoot() {
+        return new Bullet(position.x + frames_walk_atk[0].getWidth(), position.y + frames_walk_atk[0].getHeight() / 2, Damage());
     }
 
     public float Damage() {
@@ -206,8 +205,14 @@ public class player_character {
     }
 
     public void setMaxHP() {
-        town.MaxHealth += 10;
+        if (town.MaxHealth+10 > 100){
+            town.MaxHealth = 100;
+        }
+        else{
+            town.MaxHealth += 10;
+        }
     }
+        
 
     public void Poison() {
         if (!ActivatedPoison) {
@@ -288,4 +293,5 @@ public class player_character {
     public void changeGate(String gate) {
         this.Name_Gate = gate;
     }
+
 }
