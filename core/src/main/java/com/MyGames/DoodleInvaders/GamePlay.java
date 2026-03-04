@@ -1,7 +1,5 @@
 package com.MyGames.DoodleInvaders;
 
-import java.util.Iterator;
-
 import com.MyGames.DoodleInvaders.entity.Tower;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Input;
@@ -12,7 +10,6 @@ import com.badlogic.gdx.graphics.GL20;
 import com.badlogic.gdx.graphics.OrthographicCamera;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
-import com.badlogic.gdx.graphics.g2d.TextureAtlas;
 import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
 import com.badlogic.gdx.utils.Array;
 import com.badlogic.gdx.utils.viewport.FitViewport;
@@ -72,7 +69,6 @@ public class GamePlay implements Screen, InputProcessor {
 //==============================wave==============================================================
 
 //============================================================================================
-
         batch = game.batch;
         shapeRenderer = new ShapeRenderer();
         camera = new OrthographicCamera();
@@ -84,7 +80,7 @@ public class GamePlay implements Screen, InputProcessor {
     @Override
     public void render(float delta) {
         Gdx.gl.glClearColor(1, 1, 1, 1);
-        Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT);
+        Gdx.gl.glClear(GdalL20.GL_COLOR_BUFFER_BIT);
 
         player.update(delta, checkWave);
         for (entityAnimate m : monsters) {
@@ -104,59 +100,55 @@ public class GamePlay implements Screen, InputProcessor {
         }
 
         player.draw(batch);
-        town.draw(batch);
 
         System.out.println(bullettimer);
-        if(wave.CheckRun()){
+        if (wave.CheckRun()) {
             bullettimer += delta;
         }
 
-        if (bullettimer >= 1f){
+        if (bullettimer >= 0.0005f) {
             bulletArray.add(player.shoot());
             bullettimer = 0;
         }
 
-        for (Bullet b: bulletArray){
+        for (Bullet b : bulletArray) {
             b.draw(batch);
             b.update(delta);
         }
-        
-        if(wave.CheckRun() == false){
+
+        if (wave.CheckRun() == false) {
             wave.WaveRun = true;
-            if(currentWave == 1){
-                wave.startWave(1,1, 1, 0, 0, 0);  
-            }
-            else if(currentWave == 2){
+            if (currentWave == 1) {
+                wave.startWave(1, 1, 1, 0, 0, 0);
+            } else if (currentWave == 2) {
                 wave.startWave(10, 10, 10, 5, 5, 5);
-            }
-            else{
+            } else {
                 wave.startBossWave();
             }
         }
         if (showHitbox) {
             shapeRenderer.setProjectionMatrix(camera.combined);
             shapeRenderer.begin(ShapeRenderer.ShapeType.Line);
-        
+
             player.getHitbox().draw(shapeRenderer);
             shapeRenderer.end();
-    }
+        }
         spawntimer += delta;
-        if(spawntimer >= 1f && MonsName.equals("STOP") == false){
+        if (spawntimer >= 1f && MonsName.equals("STOP") == false) {
             MonsName = wave.summon();
-            if(MonsName != "STOP"){
+            if (MonsName != "STOP") {
                 entityAnimate spwn = new entityAnimate(game.atlas, MonsName, rng.LaneRNG());
                 monsters.add(spwn);
                 spwn.draw(batch);
                 spawntimer = 0;
             }
-        }
-        else if(spawntimer >= 5f){
+        } else if (spawntimer >= 5f) {
             currentWave += wave.endWave();
             spawntimer = 0;
             monsters.clear();
             MonsName = "";
         }
-        
+
 // รวมทุกอย่างที่จะต้อง sort
         renderOrder.clear();
         renderOrder.add(player);
@@ -181,6 +173,7 @@ public class GamePlay implements Screen, InputProcessor {
                 ((entityAnimate) obj).draw(batch);
             }
         }
+        town.draw(batch);
         batch.end();
     }
 
@@ -218,7 +211,7 @@ public class GamePlay implements Screen, InputProcessor {
         if (keycode == Input.Keys.ESCAPE) {
             return true;
         }
-        if (keycode == Input.Keys.D){
+        if (keycode == Input.Keys.D) {
             showHitbox = !showHitbox;
         }
         return true;

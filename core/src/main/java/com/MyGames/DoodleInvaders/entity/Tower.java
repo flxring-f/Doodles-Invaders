@@ -1,25 +1,28 @@
 package com.MyGames.DoodleInvaders.entity;
 
 import com.MyGames.DoodleInvaders.Hitbox;
-import com.badlogic.gdx.graphics.Texture;
+import com.MyGames.DoodleInvaders.Main;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
-import com.badlogic.gdx.math.Vector2;
+import com.badlogic.gdx.graphics.g2d.TextureRegion;
 
 public class Tower {
+
     int Health;
     public int MaxHealth = 100;
     boolean ShieldEnable;
-    Texture base;
+    TextureRegion base;
     public Hitbox dmgbox;
-    public Tower(){
-        base = new Texture("ui/CardEpic.png");
+    private float scale = 0.6f;
+
+    public Tower() {
+        base = Main.atlas.findRegion("HouseTower");
         Health = 100;
-        ShieldEnable = false; 
+        ShieldEnable = false;
         dmgbox = new Hitbox(0, 0, 30, 720);
     }
 
     public void draw(SpriteBatch batch) {
-        batch.draw(base, -75, (720 - (base.getHeight()*128/1280))/4f,128,128);
+        batch.draw(base, -325, 0, base.getRegionWidth() * scale, base.getRegionHeight() * scale);
     }
 
     public void dispose() {
