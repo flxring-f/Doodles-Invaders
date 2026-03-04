@@ -107,6 +107,7 @@ public class GamePlay implements Screen, InputProcessor {
         if (wave.CheckRun()){
             bulletArray.add(player.shoot());
         }
+
         for (Bullet b: bulletArray){
             b.draw(batch);
             b.update(delta);
