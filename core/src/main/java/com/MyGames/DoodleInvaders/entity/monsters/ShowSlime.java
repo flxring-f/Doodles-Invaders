@@ -1,5 +1,6 @@
 package com.MyGames.DoodleInvaders.entity.monsters;
 
+import com.MyGames.DoodleInvaders.entity.data.Slime;
 import com.badlogic.gdx.graphics.g2d.Animation;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.graphics.g2d.TextureAtlas;
@@ -18,6 +19,8 @@ public class ShowSlime extends Monster {
     private Vector2 position;
     private boolean isMoving = true;
 
+    private Slime data;
+
     public ShowSlime(TextureAtlas atlas, float lane) {
 
         Array<TextureAtlas.AtlasRegion> frames = atlas.findRegions("NormalSlime_Walk");
@@ -25,6 +28,7 @@ public class ShowSlime extends Monster {
         walkAnimation = new Animation<>(0.12f, frames, Animation.PlayMode.LOOP);
 
         position = new Vector2(1280, lane);
+        data = new Slime();
     }
 
     @Override

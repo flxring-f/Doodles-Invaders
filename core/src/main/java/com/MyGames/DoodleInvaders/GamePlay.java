@@ -1,5 +1,7 @@
 package com.MyGames.DoodleInvaders;
 
+import java.util.Iterator;
+
 import com.MyGames.DoodleInvaders.entity.Tower;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Input;
@@ -11,6 +13,7 @@ import com.badlogic.gdx.graphics.OrthographicCamera;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.graphics.g2d.TextureAtlas;
+import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
 import com.badlogic.gdx.utils.Array;
 import com.badlogic.gdx.utils.viewport.FitViewport;
 
@@ -37,6 +40,8 @@ public class GamePlay implements Screen, InputProcessor {
     private Array<Object> renderOrder;
     private Tower town;
     private boolean waveActive;
+    private boolean showHitbox = false;
+    private ShapeRenderer shapeRenderer;
 
     public GamePlay(Main game) {
         this.game = game;
@@ -68,7 +73,7 @@ public class GamePlay implements Screen, InputProcessor {
 //============================================================================================
 
         batch = game.batch;
-
+        shapeRenderer = new ShapeRenderer();
         camera = new OrthographicCamera();
         viewport = new FitViewport(1280, 720, camera);
 
@@ -99,14 +104,14 @@ public class GamePlay implements Screen, InputProcessor {
 
         player.draw(batch);
         town.draw(batch);
-        if (waveActive){
+        if (wave.CheckRun()){
             bulletArray.add(player.shoot());
         }
         for (Bullet b: bulletArray){
             b.draw(batch);
             b.update(delta);
         }
-
+        
         if(wave.CheckRun() == false){
             wave.WaveRun = true;
             if(currentWave == 1){
@@ -119,7 +124,13 @@ public class GamePlay implements Screen, InputProcessor {
                 wave.startBossWave();
             }
         }
-
+        if (showHitbox) {
+            shapeRenderer.setProjectionMatrix(camera.combined);
+            shapeRenderer.begin(ShapeRenderer.ShapeType.Line);
+        
+            player.getHitbox().draw(shapeRenderer);
+            shapeRenderer.end();
+    }
         spawntimer += delta;
         System.out.println(spawntimer);
         if(spawntimer >= 1f && MonsName.equals("STOP") == false){
@@ -138,7 +149,15 @@ public class GamePlay implements Screen, InputProcessor {
             monsters.clear();
             MonsName = "";
         }
-        
+        Iterator<Bullet> it = bulletArray.iterator();
+        while (it.hasNext()) {
+        Bullet b = it.next();
+        b.update(delta);
+
+        if (b.checkActive()) {
+            it.remove();
+        }
+    }
 // รวมทุกอย่างที่จะต้อง sort
         renderOrder.clear();
         renderOrder.add(player);
@@ -199,6 +218,9 @@ public class GamePlay implements Screen, InputProcessor {
     public boolean keyDown(int keycode) {
         if (keycode == Input.Keys.ESCAPE) {
             return true;
+        }
+        if (keycode == Input.Keys.D){
+            showHitbox = !showHitbox;
         }
         return true;
     }

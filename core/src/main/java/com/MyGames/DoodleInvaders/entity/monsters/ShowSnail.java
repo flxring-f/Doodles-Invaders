@@ -1,5 +1,6 @@
 package com.MyGames.DoodleInvaders.entity.monsters;
 
+import com.MyGames.DoodleInvaders.entity.data.Snail;
 import com.badlogic.gdx.graphics.g2d.Animation;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.graphics.g2d.TextureAtlas;
@@ -18,13 +19,16 @@ public class ShowSnail extends Monster {
     private Vector2 position;
     private boolean isMoving = true;
 
-    public ShowSnail(TextureAtlas atlas, float lane) {
+    private Snail data;
 
+    public ShowSnail(TextureAtlas atlas, float lane) {
+        
         Array<TextureAtlas.AtlasRegion> frames = atlas.findRegions("Snail_walk");
 
         walkAnimation = new Animation<>(0.12f, frames, Animation.PlayMode.LOOP);
 
         position = new Vector2(1280, lane);
+        data = new Snail();
     }
 
     @Override

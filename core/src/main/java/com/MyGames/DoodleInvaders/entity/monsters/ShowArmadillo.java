@@ -1,5 +1,6 @@
 package com.MyGames.DoodleInvaders.entity.monsters;
 
+import com.MyGames.DoodleInvaders.entity.data.Armadillo;
 import com.badlogic.gdx.graphics.g2d.Animation;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.graphics.g2d.TextureAtlas;
@@ -19,14 +20,15 @@ public class ShowArmadillo extends Monster {
     private boolean isMoving = true;
 
     private boolean isAlive = true;
+    private Armadillo data;
 
     public ShowArmadillo(TextureAtlas atlas, float lane) {
-
         Array<TextureAtlas.AtlasRegion> frames = atlas.findRegions("Armadillo_walk");
 
         walkAnimation = new Animation<>(0.12f, frames, Animation.PlayMode.LOOP);
 
         position = new Vector2(1280, lane);
+        data = new Armadillo();
     }
 
     @Override

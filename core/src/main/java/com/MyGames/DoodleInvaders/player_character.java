@@ -103,7 +103,7 @@ public class player_character {
                 shootTimer = 0;
             }
         }
-
+        
         // อัปเดตเวลา Animation เฉพาะตอนที่เคลื่อนที่เท่านั้น
         if (isMoving) {
             stateTime += delta;
@@ -159,6 +159,9 @@ public class player_character {
         }
         stop_walk_atk.dispose();
         stop_walk.dispose();
+    }
+    public Hitbox getHitbox(){
+        return town.dmgbox;
     }
 
     public Bullet shoot() {

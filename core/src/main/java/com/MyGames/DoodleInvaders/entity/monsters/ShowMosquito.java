@@ -1,5 +1,6 @@
 package com.MyGames.DoodleInvaders.entity.monsters;
 
+import com.MyGames.DoodleInvaders.entity.data.Mosquito;
 import com.badlogic.gdx.graphics.g2d.Animation;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.graphics.g2d.TextureAtlas;
@@ -18,6 +19,8 @@ public class ShowMosquito extends Monster {
     private Vector2 position;
     private boolean isMoving = true;
 
+    private Mosquito data;
+
     public ShowMosquito(TextureAtlas atlas, float lane) {
 
         Array<TextureAtlas.AtlasRegion> frames = atlas.findRegions("Mosquitoe_walk");
@@ -25,6 +28,7 @@ public class ShowMosquito extends Monster {
         walkAnimation = new Animation<>(0.12f, frames, Animation.PlayMode.LOOP);
 
         position = new Vector2(1280, lane);
+        data = new Mosquito();
     }
 
     @Override
