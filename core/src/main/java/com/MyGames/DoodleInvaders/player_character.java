@@ -165,7 +165,7 @@ public class player_character {
     }
 
     public Bullet shoot() {
-        return new Bullet(position.x + frames_walk_atk[0].getWidth(), position.y + frames_walk_atk[0].getHeight() / 2, Damage());
+        return new Bullet(200, position.y + 5, Damage());
     }
 
     public float Damage() {

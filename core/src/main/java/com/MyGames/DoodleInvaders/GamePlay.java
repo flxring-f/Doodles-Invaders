@@ -33,6 +33,7 @@ public class GamePlay implements Screen, InputProcessor {
 
     private Array<entityAnimate> monsters;
     private float spawntimer = 0f;
+    private float bullettimer = 0f;
     private Wave wave = new Wave();
     private int currentWave = 1;
     private String MonsName = "";
@@ -104,8 +105,15 @@ public class GamePlay implements Screen, InputProcessor {
 
         player.draw(batch);
         town.draw(batch);
-        if (wave.CheckRun()){
+
+        System.out.println(bullettimer);
+        if(wave.CheckRun()){
+            bullettimer += delta;
+        }
+
+        if (bullettimer >= 1f){
             bulletArray.add(player.shoot());
+            bullettimer = 0;
         }
 
         for (Bullet b: bulletArray){
@@ -133,11 +141,9 @@ public class GamePlay implements Screen, InputProcessor {
             shapeRenderer.end();
     }
         spawntimer += delta;
-        System.out.println(spawntimer);
         if(spawntimer >= 1f && MonsName.equals("STOP") == false){
             MonsName = wave.summon();
             if(MonsName != "STOP"){
-                System.out.println(MonsName);
                 entityAnimate spwn = new entityAnimate(game.atlas, MonsName, rng.LaneRNG());
                 monsters.add(spwn);
                 spwn.draw(batch);
@@ -150,15 +156,7 @@ public class GamePlay implements Screen, InputProcessor {
             monsters.clear();
             MonsName = "";
         }
-        Iterator<Bullet> it = bulletArray.iterator();
-        while (it.hasNext()) {
-        Bullet b = it.next();
-        b.update(delta);
-
-        if (b.checkActive()) {
-            it.remove();
-        }
-    }
+        
 // รวมทุกอย่างที่จะต้อง sort
         renderOrder.clear();
         renderOrder.add(player);
