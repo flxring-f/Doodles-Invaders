@@ -106,7 +106,7 @@ public class GamePlay implements Screen, InputProcessor {
             bullettimer += delta;
         }
 
-        if (bullettimer >= 0.0005f) {
+        if (bullettimer >= 1f) {
             bulletArray.add(player.shoot());
             bullettimer = 0;
         }
