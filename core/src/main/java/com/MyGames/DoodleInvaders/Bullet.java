@@ -20,7 +20,7 @@ public class Bullet {
         this.position.set(x, y);
 
         this.damage = dmg;
-        ammobox = new Hitbox(x, y, ammo.getRegionWidth(), ammo.getRegionHeight());
+        ammobox = new Hitbox(x, y, 50, 50);
     }
 
     public void draw(SpriteBatch batch) {
@@ -29,11 +29,14 @@ public class Bullet {
 
     public void update(float delta) {
         position.x += speed * delta;
+        ammobox.update(position.x,position.y);
         if (position.x > Gdx.graphics.getWidth()) {
             active = false;
         }
     }
-
+    public Hitbox getHitbox(){
+        return ammobox;
+    }
     public boolean checkActive() {
         return active;
     }

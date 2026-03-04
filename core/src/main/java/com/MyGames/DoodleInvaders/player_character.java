@@ -21,7 +21,7 @@ public class player_character {
     private float speed = 500f;
     private final float SCALE = 0.15f;
     private boolean isMoving = false;
-    private boolean isAutofire = false;
+    private boolean isAutofire = true;
 
     //status variable
     int LV, Speed, Base_DMG, XP, Max_XP, Gate_Skill, Max_Gate, Boost_XP, Boost_Gate;

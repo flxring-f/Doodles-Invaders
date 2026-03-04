@@ -80,7 +80,7 @@ public class GamePlay implements Screen, InputProcessor {
     @Override
     public void render(float delta) {
         Gdx.gl.glClearColor(1, 1, 1, 1);
-        Gdx.gl.glClear(GdalL20.GL_COLOR_BUFFER_BIT);
+        Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT);
 
         player.update(delta, checkWave);
         for (entityAnimate m : monsters) {
@@ -129,8 +129,10 @@ public class GamePlay implements Screen, InputProcessor {
         if (showHitbox) {
             shapeRenderer.setProjectionMatrix(camera.combined);
             shapeRenderer.begin(ShapeRenderer.ShapeType.Line);
-
             player.getHitbox().draw(shapeRenderer);
+            for (Bullet b:bulletArray){
+                b.getHitbox().draw(shapeRenderer);
+            }
             shapeRenderer.end();
         }
         spawntimer += delta;

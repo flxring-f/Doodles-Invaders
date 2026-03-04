@@ -18,7 +18,7 @@ public class Tower {
         base = Main.atlas.findRegion("HouseTower");
         Health = 100;
         ShieldEnable = false;
-        dmgbox = new Hitbox(0, 0, 30, 720);
+        dmgbox = new Hitbox(0, 0, 100, 720);
     }
 
     public void draw(SpriteBatch batch) {
