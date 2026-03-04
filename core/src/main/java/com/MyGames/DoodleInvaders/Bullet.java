@@ -21,11 +21,11 @@ public class Bullet{
     }
 
     public void draw(SpriteBatch batch){
-        batch.draw(ammo,position.x,position.y);
+        batch.draw(ammo,position.x,position.y,200,50);
     }
     public void update(float delta){
-        position.y += speed *delta;
-        if (position.y > Gdx.graphics.getHeight()){
+        position.x += speed *delta;
+        if (position.x > Gdx.graphics.getWidth()){
             active = false;
         }
     }
