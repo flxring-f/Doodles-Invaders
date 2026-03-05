@@ -124,7 +124,7 @@ public class GamePlay implements Screen, InputProcessor {
             } else if (currentWave == 2) {
                 wave.startWave(0, 0, 0, 0, 1, 0);
             } else {
-                game.setScreen(new EndGameScreen(true));
+                game.setScreen(new EndGameScreen(game,true));
             }
         }
         if (showHitbox) {
@@ -215,7 +215,7 @@ public class GamePlay implements Screen, InputProcessor {
                     town.Health -= m.monster.DMG;
                     System.out.println(town.Health);
                     if(town.Health <= 0){
-                        game.setScreen(new EndGameScreen(false));    
+                        game.setScreen(new EndGameScreen(game,false));    
                 }
             }
         }

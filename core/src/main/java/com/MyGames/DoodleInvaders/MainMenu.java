@@ -152,8 +152,6 @@ public class MainMenu implements Screen {
         Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT);
         ScreenUtils.clear(0, 0, 0, 1);
 
-        stage.act(delta);
-        stage.draw();
         camera.update();
         batch.setProjectionMatrix(camera.combined);
         batch.begin();
