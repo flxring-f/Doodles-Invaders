@@ -12,7 +12,7 @@ import com.badlogic.gdx.math.Vector2;
 
 public class entityAnimate {
 
-    private Monster monster;
+    Monster monster;
 
     public entityAnimate(TextureAtlas atlas, String monsterName, float lane) {
 

@@ -1,5 +1,6 @@
 package com.MyGames.DoodleInvaders.entity.monsters;
 
+import com.MyGames.DoodleInvaders.Hitbox;
 import com.MyGames.DoodleInvaders.entity.data.Armadillo;
 import com.badlogic.gdx.graphics.g2d.Animation;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
@@ -22,6 +23,9 @@ public class ShowArmadillo extends Monster {
     private boolean isAlive = true;
     private Armadillo data;
 
+    private Hitbox box;
+    
+
     public ShowArmadillo(TextureAtlas atlas, float lane) {
         Array<TextureAtlas.AtlasRegion> frames = atlas.findRegions("Armadillo_walk");
 
@@ -29,6 +33,7 @@ public class ShowArmadillo extends Monster {
 
         position = new Vector2(1280, lane);
         data = new Armadillo();
+        box = new Hitbox(position.x, position.y, frames.get(0).getRegionWidth(), frames.get(0).getRegionHeight());
     }
 
     @Override
@@ -49,6 +54,7 @@ public class ShowArmadillo extends Monster {
         } else {
             position.x -= speed * delta;
         }
+        box.update(position.x,position.y);
     }
 
     @Override
@@ -70,4 +76,10 @@ public class ShowArmadillo extends Monster {
     public Vector2 getPosition() {
         return position;
     }
+
+    @Override
+    public Hitbox getHitbox(){
+        return box;
+    }
+
 }

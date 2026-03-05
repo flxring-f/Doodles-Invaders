@@ -1,5 +1,6 @@
 package com.MyGames.DoodleInvaders.entity.monsters;
 
+import com.MyGames.DoodleInvaders.Hitbox;
 import com.MyGames.DoodleInvaders.entity.data.Slime;
 import com.badlogic.gdx.graphics.g2d.Animation;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
@@ -21,6 +22,8 @@ public class ShowSlime extends Monster {
 
     private Slime data;
 
+    private Hitbox box;
+
     public ShowSlime(TextureAtlas atlas, float lane) {
 
         Array<TextureAtlas.AtlasRegion> frames = atlas.findRegions("NormalSlime_Walk");
@@ -29,6 +32,7 @@ public class ShowSlime extends Monster {
 
         position = new Vector2(1280, lane);
         data = new Slime();
+        box = new Hitbox(position.x, position.y, frames.get(0).getRegionWidth(), frames.get(0).getRegionHeight());
     }
 
     @Override
@@ -47,6 +51,7 @@ public class ShowSlime extends Monster {
         } else {
             position.x -= speed * delta;
         }
+        box.update(position.x,position.y);
     }
 
     @Override
@@ -68,5 +73,10 @@ public class ShowSlime extends Monster {
     @Override
     public Vector2 getPosition() {
         return position;
+    }
+
+    @Override
+    public Hitbox getHitbox(){
+        return box;
     }
 }

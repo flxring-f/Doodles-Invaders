@@ -1,6 +1,7 @@
 package com.MyGames.DoodleInvaders;
 
 import com.MyGames.DoodleInvaders.entity.Tower;
+import com.MyGames.DoodleInvaders.entity.monsters.Monster;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Input;
 import com.badlogic.gdx.InputProcessor;
@@ -110,12 +111,12 @@ public class GamePlay implements Screen, InputProcessor {
             bulletArray.add(player.shoot());
             bullettimer = 0;
         }
-
+        town.draw(batch);
         for (Bullet b : bulletArray) {
             b.draw(batch);
             b.update(delta);
         }
-
+        
         if (wave.CheckRun() == false) {
             wave.WaveRun = true;
             if (currentWave == 1) {
@@ -126,15 +127,7 @@ public class GamePlay implements Screen, InputProcessor {
                 wave.startBossWave();
             }
         }
-        if (showHitbox) {
-            shapeRenderer.setProjectionMatrix(camera.combined);
-            shapeRenderer.begin(ShapeRenderer.ShapeType.Line);
-            player.getHitbox().draw(shapeRenderer);
-            for (Bullet b:bulletArray){
-                b.getHitbox().draw(shapeRenderer);
-            }
-            shapeRenderer.end();
-        }
+        
         spawntimer += delta;
         if (spawntimer >= 1f && MonsName.equals("STOP") == false) {
             MonsName = wave.summon();
@@ -175,7 +168,19 @@ public class GamePlay implements Screen, InputProcessor {
                 ((entityAnimate) obj).draw(batch);
             }
         }
-        town.draw(batch);
+        if (showHitbox) {
+            shapeRenderer.setProjectionMatrix(camera.combined);
+            shapeRenderer.begin(ShapeRenderer.ShapeType.Line);
+            player.getHitbox().draw(shapeRenderer);
+            for (Bullet b:bulletArray){
+                b.getHitbox().draw(shapeRenderer);
+            }
+            for (Object obj : renderOrder) {
+            if (obj instanceof entityAnimate) {
+                ((entityAnimate) obj).monster.getHitbox().draw(shapeRenderer);;
+            }
+        }
+        }
         batch.end();
     }
 
