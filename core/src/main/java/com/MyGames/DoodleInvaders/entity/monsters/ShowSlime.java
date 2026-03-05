@@ -14,24 +14,33 @@ public class ShowSlime extends Monster {
     private Animation<TextureRegion> walkAnimation;
 
     private float stateTime = 0f;
-    private final float SCALE = 0.15f;
+    private final float SCALE = 0.05f;
     private float speed = 200f;
 
     private Vector2 position;
-    private boolean isMoving = true;
 
-    private Slime data;
+    public boolean isAlive = true;
+    public Slime data;
 
     public Hitbox monBox;
 
     public ShowSlime(TextureAtlas atlas, float lane) {
-
         Array<TextureAtlas.AtlasRegion> frames = atlas.findRegions("NormalSlime_Walk");
+
+        HP = 40;
+        DMG = 10;
+        Def_Speed = 10;
+        Weakness = 0;
+        burn = 0;
+        speed = Def_Speed*5f;
+        XP = 25;
 
         walkAnimation = new Animation<>(0.12f, frames, Animation.PlayMode.LOOP);
 
         position = new Vector2(1280, lane);
         data = new Slime();
+
+        monBox = new Hitbox(position.x, position.y, frames.get(0).getRegionWidth() * SCALE, frames.get(0).getRegionHeight() * SCALE);
     }
 
     @Override
@@ -50,7 +59,7 @@ public class ShowSlime extends Monster {
         } else {
             position.x -= speed * delta;
         }
-        monBox = new Hitbox(position.x, position.y, currentFrame.getRegionWidth() * SCALE, currentFrame.getRegionHeight() * SCALE);
+        monBox.update(position.x,position.y);
 
     }
 
@@ -79,4 +88,5 @@ public class ShowSlime extends Monster {
     public Hitbox getHitbox() {
         return monBox;
     }
+
 }

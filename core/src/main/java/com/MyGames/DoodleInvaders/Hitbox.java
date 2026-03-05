@@ -6,7 +6,7 @@ import com.badlogic.gdx.InputProcessor;
 import com.badlogic.gdx.InputAdapter;
 
 public class Hitbox {
-    private Rectangle box;
+    public Rectangle box;
     public Hitbox(float x,float y,float w,float h){
         box = new Rectangle(x,y,w,h);
     }

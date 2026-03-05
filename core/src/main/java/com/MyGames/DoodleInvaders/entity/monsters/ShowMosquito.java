@@ -14,25 +14,32 @@ public class ShowMosquito extends Monster {
     private Animation<TextureRegion> walkAnimation;
 
     private float stateTime = 0f;
-    private final float SCALE = 0.15f;
+    private final float SCALE = 0.05f;
     private float speed = 1000f;
 
     private Vector2 position;
-    private boolean isMoving = true;
 
-    private Mosquito data;
+    public boolean isAlive = true;
+    public Mosquito data;
     public Hitbox monBox;
 
-    private Hitbox box;
-
     public ShowMosquito(TextureAtlas atlas, float lane) {
-
         Array<TextureAtlas.AtlasRegion> frames = atlas.findRegions("Mosquitoe_walk");
+
+        HP = 20;
+        DMG = 20;
+        Def_Speed = 50;
+        Weakness = 0;
+        burn = 0;
+        speed = Def_Speed*5f;
+        XP = 50;
 
         walkAnimation = new Animation<>(0.12f, frames, Animation.PlayMode.LOOP);
 
         position = new Vector2(1280, lane);
         data = new Mosquito();
+
+        monBox = new Hitbox(position.x, position.y, frames.get(0).getRegionWidth() * SCALE, frames.get(0).getRegionHeight() * SCALE);
     }
 
     @Override
@@ -51,7 +58,7 @@ public class ShowMosquito extends Monster {
         } else {
             position.x -= speed * delta;
         }
-        monBox = new Hitbox(position.x, position.y, currentFrame.getRegionWidth() * SCALE, currentFrame.getRegionHeight() * SCALE);
+        monBox.update(position.x,position.y);
 
     }
 
@@ -80,4 +87,5 @@ public class ShowMosquito extends Monster {
     public Hitbox getHitbox() {
         return monBox;
     }
+
 }

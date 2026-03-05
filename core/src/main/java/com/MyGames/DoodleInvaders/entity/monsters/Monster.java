@@ -6,6 +6,9 @@ import com.badlogic.gdx.math.Vector2;
 
 public abstract class Monster {
 
+    public int HP, DMG, Def_Speed, Weakness, burn, XP,freeze = 1;
+    public boolean isMoving = true;
+
     public abstract void update(float delta);
 
     public abstract void draw(SpriteBatch batch);
@@ -15,6 +18,5 @@ public abstract class Monster {
     public abstract Vector2 getPosition();
 
     public abstract Hitbox getHitbox();
-        
-    
+
 }

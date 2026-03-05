@@ -7,7 +7,7 @@ import com.badlogic.gdx.graphics.g2d.TextureRegion;
 
 public class Tower {
 
-    int Health;
+    public int Health;
     public int MaxHealth = 100;
     boolean ShieldEnable;
     TextureRegion base;

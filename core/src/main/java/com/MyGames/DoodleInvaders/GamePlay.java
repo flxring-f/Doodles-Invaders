@@ -14,6 +14,7 @@ import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
 import com.badlogic.gdx.utils.Array;
 import com.badlogic.gdx.utils.viewport.FitViewport;
+import com.MyGames.DoodleInvaders.entity.data.Entity;
 
 public class GamePlay implements Screen, InputProcessor {
 
@@ -28,17 +29,19 @@ public class GamePlay implements Screen, InputProcessor {
     private Array<Bullet> bulletArray;
     private boolean checkWave;
     private RNG rng = new RNG();
+    private Cooldown cd = new Cooldown();
 
     private Array<entityAnimate> monsters;
-    private float spawntimer = 0f;
+    private float spawntimer = 3f;
     private float bullettimer = 0f;
+    private float newwavetimer = 5f;
     private Wave wave = new Wave();
-    private int currentWave = 1;
+    private int currentWave = 0;
     private String MonsName = "";
 
     private Array<Object> renderOrder;
     private Tower town;
-    private boolean waveActive;
+    private boolean shootActive = true;
     private boolean showHitbox = false;
     private ShapeRenderer shapeRenderer;
 
@@ -102,11 +105,6 @@ public class GamePlay implements Screen, InputProcessor {
 
         player.draw(batch);
 
-        System.out.println(bullettimer);
-        if (wave.CheckRun()) {
-            bullettimer += delta;
-        }
-
         if (bullettimer >= 1f) {
             bulletArray.add(player.shoot());
             bullettimer = 0;
@@ -117,14 +115,16 @@ public class GamePlay implements Screen, InputProcessor {
             b.update(delta);
         }
         
-        if (wave.CheckRun() == false) {
+        if (wave.CheckRun() == false && newwavetimer >= 5f) {
+            currentWave++;
+            newwavetimer = 0;
             wave.WaveRun = true;
             if (currentWave == 1) {
-                wave.startWave(1, 1, 1, 0, 0, 0);
+                wave.startWave(0, 0, 0, 0, 0, 5);
             } else if (currentWave == 2) {
-                wave.startWave(10, 10, 10, 5, 5, 5);
+                wave.startWave(0, 0, 0, 0, 1, 0);
             } else {
-                wave.startBossWave();
+                game.setScreen(new EndGameScreen(true));
             }
         }
         if (showHitbox) {
@@ -139,8 +139,13 @@ public class GamePlay implements Screen, InputProcessor {
             }
             shapeRenderer.end();
         }
-        spawntimer += delta;
-        if (spawntimer >= 1f && MonsName.equals("STOP") == false) {
+
+        if(wave.CheckRun()){
+            bullettimer += delta;
+            spawntimer += delta;
+        }
+
+        if (spawntimer >= 3f && MonsName.equals("STOP") == false) {
             MonsName = wave.summon();
             if (MonsName != "STOP") {
                 entityAnimate spwn = new entityAnimate(game.atlas, MonsName, rng.LaneRNG());
@@ -148,11 +153,11 @@ public class GamePlay implements Screen, InputProcessor {
                 spwn.draw(batch);
                 spawntimer = 0;
             }
-        } else if (spawntimer >= 5f) {
-            currentWave += wave.endWave();
+        } else if (wave.CheckRun() == false) {
             spawntimer = 0;
             monsters.clear();
             MonsName = "";
+            newwavetimer += delta;
         }
 
 // รวมทุกอย่างที่จะต้อง sort
@@ -175,6 +180,51 @@ public class GamePlay implements Screen, InputProcessor {
                 ((entityAnimate) obj).draw(batch);
             }
         }
+
+        Array<Bullet> BulletToRemove = new Array<>();
+        Array<entityAnimate> MonsToRemove = new Array<>();
+        for(Bullet b: bulletArray){
+            for(entityAnimate m: monsters){
+                if(b.ammobox.box.overlaps(m.getHitbox().box)){
+                    BulletToRemove.add(b);
+                    player.setMP();
+                    m.monster.HP -= b.damage;
+                    // m.monster.getPosition().x += 80;
+                    // m.monster.isMoving = false;
+                    // m.monster.freeze = 0;
+                    // Runnable unfreeze = new Runnable() {
+                    //     public void run(){
+                    //         m.monster.freeze = 1;
+                    //         m.monster.isMoving = true;
+                    //     }
+                    // };
+                    // cd.startTimer(2, unfreeze);
+                    if(m.monster.HP <= 0){
+                        MonsToRemove.add(m);
+                        wave.mon_died();
+                        player.setXP(m.monster.XP);
+                    }
+                }
+            }
+        }
+
+        for(entityAnimate m : monsters){
+            if(m.getHitbox().box.overlaps(town.dmgbox.box)){
+                    MonsToRemove.add(m);
+                    wave.mon_died();
+                    town.Health -= m.monster.DMG;
+                    System.out.println(town.Health);
+                    if(town.Health <= 0){
+                        game.setScreen(new EndGameScreen(false));    
+                }
+            }
+        }
+
+        bulletArray.removeAll(BulletToRemove, true);
+        monsters.removeAll(MonsToRemove, true);
+
+        MonsToRemove.clear();
+        BulletToRemove.clear();
         batch.end();
     }
 

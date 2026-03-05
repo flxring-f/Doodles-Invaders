@@ -18,21 +18,25 @@ public class ShowArmadillo extends Monster {
     private float speed = 200f;
 
     private Vector2 position;
-    private boolean isMoving = true;
 
-    private boolean isAlive = true;
-    private Armadillo data;
+    public boolean isAlive = true;
+    public Armadillo data;
     public Hitbox monBox;
-
-    private Hitbox box;
-    
 
     public ShowArmadillo(TextureAtlas atlas, float lane) {
         Array<TextureAtlas.AtlasRegion> frames = atlas.findRegions("Armadillo_walk");
 
+        HP = 75;
+        DMG = 20;
+        Def_Speed = 20;
+        Weakness = 0;
+        burn = 0;
+        speed = Def_Speed*5f;
+        XP = 75;
+
         walkAnimation = new Animation<>(0.12f, frames, Animation.PlayMode.LOOP);
         position = new Vector2(1280, lane);
-        data = new Armadillo();
+        monBox = new Hitbox(position.x, position.y, frames.get(0).getRegionWidth() * SCALE, frames.get(0).getRegionHeight() * SCALE);
     }
 
     @Override
@@ -51,10 +55,10 @@ public class ShowArmadillo extends Monster {
         if (position.x < -width) {
             isMoving = false;
         } else {
-            position.x -= speed * delta;
+            position.x -= speed * delta * freeze;
         }
-        monBox = new Hitbox(position.x, position.y, currentFrame.getRegionWidth() * SCALE, currentFrame.getRegionHeight() * SCALE);
-    }
+        monBox.update(position.x,position.y);
+}
 
     @Override
     public void draw(SpriteBatch batch) {
@@ -79,5 +83,9 @@ public class ShowArmadillo extends Monster {
     @Override
     public Hitbox getHitbox() {
         return monBox;
+    }
+
+    public int getHP(){
+        return HP;
     }
 }

@@ -18,21 +18,27 @@ public class ShowSnail extends Monster {
     private float speed = 200f;
 
     private Vector2 position;
-    private boolean isMoving = true;
 
-    private Snail data;
+    public boolean isAlive = true;
+    public Snail data;
     public Hitbox monBox;
 
-    private Hitbox box;
-
     public ShowSnail(TextureAtlas atlas, float lane) {
-
         Array<TextureAtlas.AtlasRegion> frames = atlas.findRegions("Snail_walk");
+
+        HP = 50;
+        DMG = 10;
+        Def_Speed = 5;
+        Weakness = 0;
+        burn = 0;
+        speed = Def_Speed*5f;
+        XP = 25;
 
         walkAnimation = new Animation<>(0.12f, frames, Animation.PlayMode.LOOP);
 
         position = new Vector2(1280, lane);
-        data = new Snail();
+
+        monBox = new Hitbox(position.x, position.y, frames.get(0).getRegionWidth() * SCALE, frames.get(0).getRegionHeight() * SCALE);
     }
 
     @Override
@@ -51,7 +57,7 @@ public class ShowSnail extends Monster {
         } else {
             position.x -= speed * delta;
         }
-        monBox = new Hitbox(position.x, position.y, currentFrame.getRegionWidth() * SCALE, currentFrame.getRegionHeight() * SCALE);
+        monBox.update(position.x,position.y);
 
     }
 
@@ -80,4 +86,5 @@ public class ShowSnail extends Monster {
     public Hitbox getHitbox() {
         return monBox;
     }
+
 }

@@ -22,6 +22,7 @@ public class player_character {
     private final float SCALE = 0.15f;
     private boolean isMoving = false;
     private boolean isAutofire = true;
+    private boolean isGateActive = false;
 
     //status variable
     int LV, Speed, Base_DMG, XP, Max_XP, Gate_Skill, Max_Gate, Boost_XP, Boost_Gate;
@@ -45,10 +46,10 @@ public class player_character {
 
         LV = 1;
         Speed = 10;
-        Base_DMG = 10;
+        Base_DMG = 20;
         FireRate = 1.0f;
         XP = 0;
-        Max_XP = 10;
+        Max_XP = 100;
         Gate_Skill = 0;
         Max_Gate = 100;
         Boost_Firerate = 0;
@@ -165,7 +166,7 @@ public class player_character {
     }
 
     public Bullet shoot() {
-        return new Bullet(200, position.y + 5, Damage());
+        return new Bullet(275, position.y + 25, Damage());
     }
 
     public float Damage() {
@@ -184,16 +185,17 @@ public class player_character {
         Boost_Firerate -= 0.1f;
     }
 
-    public void setXP() {
-        XP += 20;
-        if (XP > 100) {
-            XP -= 100;
+    public void setXP(int xp) {
+        XP += xp;
+        if (XP >= Max_XP) {
+            XP -= Max_XP;
             LV += 1;
+            Max_XP += 10;
         }
     }
 
     public void setMP() {
-        Gate_Skill += 5 * (Boost_Gate / 100);
+        Gate_Skill += 10 * ((100 + Boost_Gate) / 100);
         if (Gate_Skill > 100) {
             Gate_Skill = 100;
         }
@@ -297,4 +299,96 @@ public class player_character {
         this.Name_Gate = gate;
     }
 
+    public void UseSkill(){
+        if(Gate_Skill == 100 && isGateActive == false){
+            isGateActive = true;
+            if(Name_Gate.equals("EnchantedMagic")){
+                Boost_Damage += 100;
+            }
+            if(Name_Gate.equals("MinigunSpell")){
+                
+            }
+            if(Name_Gate.equals("BaseRegen")){
+                
+            }
+            if(Name_Gate.equals("ShockWave")){
+                
+            }
+            if(Name_Gate.equals("AdrenalineRush")){
+                
+            }
+            if(Name_Gate.equals("BaseShield")){
+                
+            }
+            if(Name_Gate.equals("PoisonGas")){
+                
+            }
+            if(Name_Gate.equals("Blizzard")){
+                
+            }
+            if(Name_Gate.equals("RingofFire")){
+                
+            }
+            if(Name_Gate.equals("Tornado")){
+                
+            }
+            if(Name_Gate.equals("ThunderStorm")){
+                
+            }
+            if(Name_Gate.equals("AcornNuke")){
+                
+            }
+            if(Name_Gate.equals("Hyperbeam")){
+                
+            }
+            if(Name_Gate.equals("LightningBeam")){
+                
+            }
+        }
+    }
+
+    public void EndSkill(){
+        if(Name_Gate.equals("EnchantedMagic")){
+            Boost_Damage -= 100;
+        }
+        if(Name_Gate.equals("MinigunSpell")){
+            
+        }
+        if(Name_Gate.equals("BaseRegen")){
+                
+        }
+        if(Name_Gate.equals("ShockWave")){
+                
+        }
+        if(Name_Gate.equals("AdrenalineRush")){
+                
+        }
+        if(Name_Gate.equals("BaseShield")){
+                
+        }
+        if(Name_Gate.equals("PoisonGas")){
+                
+        }
+        if(Name_Gate.equals("Blizzard")){
+            
+        }
+        if(Name_Gate.equals("RingofFire")){       
+
+        }
+        if(Name_Gate.equals("Tornado")){
+                
+        }
+        if(Name_Gate.equals("ThunderStorm")){
+            
+        }
+        if(Name_Gate.equals("AcornNuke")){
+            
+        }
+        if(Name_Gate.equals("Hyperbeam")){
+            
+        }
+        if(Name_Gate.equals("LightningBeam")){
+            
+        }
+    }
 }

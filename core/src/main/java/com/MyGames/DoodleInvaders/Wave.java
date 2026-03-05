@@ -42,9 +42,8 @@ public class Wave {
         return MonsterList[current];
     }
 
-    public int endWave() {
+    public void endWave() {
         WaveRun = false;
-        return 1;
     }
 
     public void startBossWave() {

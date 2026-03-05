@@ -57,7 +57,7 @@ public class RNG {
                 case 0:
                     if (Slime_n != 0) {
                         Slime_n--;
-                        MonsterNumList[i] = "NormalSlime";
+                        MonsterNumList[i] = "Slime";
                         i++;
                     }
                     break;
@@ -85,7 +85,7 @@ public class RNG {
                 case 4:
                     if (Big_Slime_n != 0) {
                         Big_Slime_n--;
-                        MonsterNumList[i] = "Big_Slime";
+                        MonsterNumList[i] = "BigSlime";
                         i++;
                     }
                     break;

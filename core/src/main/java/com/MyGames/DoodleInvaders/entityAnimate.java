@@ -2,6 +2,7 @@ package com.MyGames.DoodleInvaders;
 
 import com.MyGames.DoodleInvaders.entity.monsters.Monster;
 import com.MyGames.DoodleInvaders.entity.monsters.ShowArmadillo;
+import com.MyGames.DoodleInvaders.entity.monsters.ShowBigSlime;
 import com.MyGames.DoodleInvaders.entity.monsters.ShowFly;
 import com.MyGames.DoodleInvaders.entity.monsters.ShowMosquito;
 import com.MyGames.DoodleInvaders.entity.monsters.ShowSlime;
@@ -38,7 +39,7 @@ public class entityAnimate {
                 break;
 
             default:
-                monster = new ShowSlime(atlas, lane);
+                monster = new ShowBigSlime(atlas, lane);
                 break;
         }
     }
