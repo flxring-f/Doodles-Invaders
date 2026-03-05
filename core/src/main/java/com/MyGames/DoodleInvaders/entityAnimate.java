@@ -43,6 +43,10 @@ public class entityAnimate {
         }
     }
 
+    public Hitbox getHitbox() {
+        return monster.getHitbox();
+    }
+
     public void update(float delta) {
         monster.update(delta);
     }
@@ -57,4 +61,5 @@ public class entityAnimate {
 
     public void dispose() {
     }
+
 }

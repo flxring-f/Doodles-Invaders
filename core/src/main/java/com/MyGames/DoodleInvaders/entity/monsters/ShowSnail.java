@@ -21,24 +21,24 @@ public class ShowSnail extends Monster {
     private boolean isMoving = true;
 
     private Snail data;
+    public Hitbox monBox;
 
     private Hitbox box;
 
     public ShowSnail(TextureAtlas atlas, float lane) {
-        
+
         Array<TextureAtlas.AtlasRegion> frames = atlas.findRegions("Snail_walk");
 
         walkAnimation = new Animation<>(0.12f, frames, Animation.PlayMode.LOOP);
 
         position = new Vector2(1280, lane);
         data = new Snail();
-        box = new Hitbox(position.x, position.y, frames.get(0).getRegionWidth(), frames.get(0).getRegionHeight());
     }
 
     @Override
     public void update(float delta) {
-        if(isMoving){
-          stateTime += delta;  
+        if (isMoving) {
+            stateTime += delta;
         }
 
         TextureRegion currentFrame
@@ -51,7 +51,8 @@ public class ShowSnail extends Monster {
         } else {
             position.x -= speed * delta;
         }
-        box.update(position.x,position.y);
+        monBox = new Hitbox(position.x, position.y, currentFrame.getRegionWidth() * SCALE, currentFrame.getRegionHeight() * SCALE);
+
     }
 
     @Override
@@ -76,7 +77,7 @@ public class ShowSnail extends Monster {
     }
 
     @Override
-    public Hitbox getHitbox(){
-        return box;
+    public Hitbox getHitbox() {
+        return monBox;
     }
 }

@@ -22,6 +22,7 @@ public class ShowArmadillo extends Monster {
 
     private boolean isAlive = true;
     private Armadillo data;
+    public Hitbox monBox;
 
     private Hitbox box;
     
@@ -30,16 +31,14 @@ public class ShowArmadillo extends Monster {
         Array<TextureAtlas.AtlasRegion> frames = atlas.findRegions("Armadillo_walk");
 
         walkAnimation = new Animation<>(0.12f, frames, Animation.PlayMode.LOOP);
-
         position = new Vector2(1280, lane);
         data = new Armadillo();
-        box = new Hitbox(position.x, position.y, frames.get(0).getRegionWidth(), frames.get(0).getRegionHeight());
     }
 
     @Override
     public void update(float delta) {
-        if(isMoving){
-          stateTime += delta;  
+        if (isMoving) {
+            stateTime += delta;
         }
         if (isAlive == false) {
             return;
@@ -54,7 +53,7 @@ public class ShowArmadillo extends Monster {
         } else {
             position.x -= speed * delta;
         }
-        box.update(position.x,position.y);
+        monBox = new Hitbox(position.x, position.y, currentFrame.getRegionWidth() * SCALE, currentFrame.getRegionHeight() * SCALE);
     }
 
     @Override
@@ -78,8 +77,7 @@ public class ShowArmadillo extends Monster {
     }
 
     @Override
-    public Hitbox getHitbox(){
-        return box;
+    public Hitbox getHitbox() {
+        return monBox;
     }
-
 }

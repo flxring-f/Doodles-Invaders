@@ -15,4 +15,6 @@ public abstract class Monster {
     public abstract Vector2 getPosition();
 
     public abstract Hitbox getHitbox();
+        
+    
 }

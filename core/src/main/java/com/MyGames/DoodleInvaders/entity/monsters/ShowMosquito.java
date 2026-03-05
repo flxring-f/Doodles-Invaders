@@ -21,6 +21,7 @@ public class ShowMosquito extends Monster {
     private boolean isMoving = true;
 
     private Mosquito data;
+    public Hitbox monBox;
 
     private Hitbox box;
 
@@ -32,13 +33,12 @@ public class ShowMosquito extends Monster {
 
         position = new Vector2(1280, lane);
         data = new Mosquito();
-        box = new Hitbox(position.x, position.y, frames.get(0).getRegionWidth(), frames.get(0).getRegionHeight());
     }
 
     @Override
     public void update(float delta) {
-        if(isMoving){
-          stateTime += delta;  
+        if (isMoving) {
+            stateTime += delta;
         }
 
         TextureRegion currentFrame
@@ -51,7 +51,8 @@ public class ShowMosquito extends Monster {
         } else {
             position.x -= speed * delta;
         }
-        box.update(position.x,position.y);
+        monBox = new Hitbox(position.x, position.y, currentFrame.getRegionWidth() * SCALE, currentFrame.getRegionHeight() * SCALE);
+
     }
 
     @Override
@@ -76,8 +77,7 @@ public class ShowMosquito extends Monster {
     }
 
     @Override
-    public Hitbox getHitbox(){
-        return box;
+    public Hitbox getHitbox() {
+        return monBox;
     }
-
 }

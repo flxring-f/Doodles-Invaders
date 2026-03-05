@@ -127,7 +127,18 @@ public class GamePlay implements Screen, InputProcessor {
                 wave.startBossWave();
             }
         }
-        
+        if (showHitbox) {
+            shapeRenderer.setProjectionMatrix(camera.combined);
+            shapeRenderer.begin(ShapeRenderer.ShapeType.Line);
+            player.getHitbox().draw(shapeRenderer);
+            for (Bullet b : bulletArray) {
+                b.getHitbox().draw(shapeRenderer);
+            }
+            for (entityAnimate m : monsters) {
+                m.getHitbox().draw(shapeRenderer);
+            }
+            shapeRenderer.end();
+        }
         spawntimer += delta;
         if (spawntimer >= 1f && MonsName.equals("STOP") == false) {
             MonsName = wave.summon();
@@ -152,12 +163,8 @@ public class GamePlay implements Screen, InputProcessor {
         }
 // sort ตาม Y (ใคร Y มาก วาดก่อน)
         renderOrder.sort((a, b) -> {
-            float y1 = (a instanceof player_character)
-                    ? ((player_character) a).getPosition().y
-                    : ((entityAnimate) a).getPosition().y;
-            float y2 = (b instanceof player_character)
-                    ? ((player_character) b).getPosition().y
-                    : ((entityAnimate) b).getPosition().y;
+            float y1 = (a instanceof player_character) ? ((player_character) a).getPosition().y : ((entityAnimate) a).getPosition().y;
+            float y2 = (b instanceof player_character) ? ((player_character) b).getPosition().y : ((entityAnimate) b).getPosition().y;
             return Float.compare(y2, y1);
         });
 // วาดตามลำดับใหม่
@@ -167,19 +174,6 @@ public class GamePlay implements Screen, InputProcessor {
             } else {
                 ((entityAnimate) obj).draw(batch);
             }
-        }
-        if (showHitbox) {
-            shapeRenderer.setProjectionMatrix(camera.combined);
-            shapeRenderer.begin(ShapeRenderer.ShapeType.Line);
-            player.getHitbox().draw(shapeRenderer);
-            for (Bullet b:bulletArray){
-                b.getHitbox().draw(shapeRenderer);
-            }
-            for (Object obj : renderOrder) {
-            if (obj instanceof entityAnimate) {
-                ((entityAnimate) obj).monster.getHitbox().draw(shapeRenderer);;
-            }
-        }
         }
         batch.end();
     }

@@ -22,7 +22,7 @@ public class ShowSlime extends Monster {
 
     private Slime data;
 
-    private Hitbox box;
+    public Hitbox monBox;
 
     public ShowSlime(TextureAtlas atlas, float lane) {
 
@@ -32,13 +32,12 @@ public class ShowSlime extends Monster {
 
         position = new Vector2(1280, lane);
         data = new Slime();
-        box = new Hitbox(position.x, position.y, frames.get(0).getRegionWidth(), frames.get(0).getRegionHeight());
     }
 
     @Override
     public void update(float delta) {
-        if(isMoving){
-          stateTime += delta;  
+        if (isMoving) {
+            stateTime += delta;
         }
 
         TextureRegion currentFrame
@@ -51,7 +50,8 @@ public class ShowSlime extends Monster {
         } else {
             position.x -= speed * delta;
         }
-        box.update(position.x,position.y);
+        monBox = new Hitbox(position.x, position.y, currentFrame.getRegionWidth() * SCALE, currentFrame.getRegionHeight() * SCALE);
+
     }
 
     @Override
@@ -76,7 +76,7 @@ public class ShowSlime extends Monster {
     }
 
     @Override
-    public Hitbox getHitbox(){
-        return box;
+    public Hitbox getHitbox() {
+        return monBox;
     }
 }
