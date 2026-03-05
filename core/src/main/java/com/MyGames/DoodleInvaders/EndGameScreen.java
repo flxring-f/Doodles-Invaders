@@ -87,9 +87,8 @@ public class EndGameScreen implements Screen { // classนี้จะเรี�
         table.setFillParent(true);
         table.center().padBottom(-50);
         table.setDebug(false);
-        table.add(Restart).size(300 * bottomUp, 120 * bottomUp);
-        table.row();
-        table.add(Menu).size(300 * bottomUp, 120 * bottomUp).padTop(30);
+        table.add(Restart).size(300 * bottomUp, 120 * bottomUp).padRight(200);
+        table.add(Menu).size(300 * bottomUp, 120 * bottomUp);
         stage.addActor(table);
     }
     @Override public void resize(int width, int height) {
