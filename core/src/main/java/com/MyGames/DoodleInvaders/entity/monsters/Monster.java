@@ -12,4 +12,8 @@ public abstract class Monster {
     public abstract void dispose();
 
     public abstract Vector2 getPosition();
+
+    public abstract Hitbox getHitbox();
+        
+    
 }

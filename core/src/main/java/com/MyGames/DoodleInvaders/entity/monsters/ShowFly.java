@@ -1,5 +1,6 @@
 package com.MyGames.DoodleInvaders.entity.monsters;
 
+import com.MyGames.DoodleInvaders.Hitbox;
 import com.MyGames.DoodleInvaders.entity.data.Fly;
 import com.badlogic.gdx.graphics.g2d.Animation;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
@@ -17,6 +18,7 @@ public class ShowFly extends Monster {
     private float speed = 200f;
     private Vector2 position;
     private boolean isMoving = true;
+    public Hitbox monBox;
 
     private Fly data;
 
@@ -32,8 +34,8 @@ public class ShowFly extends Monster {
 
     @Override
     public void update(float delta) {
-        if(isMoving){
-          stateTime += delta;  
+        if (isMoving) {
+            stateTime += delta;
         }
 
         TextureRegion currentFrame
@@ -46,6 +48,7 @@ public class ShowFly extends Monster {
         } else {
             position.x -= speed * delta;
         }
+        monBox = new Hitbox(position.x, position.y, currentFrame.getRegionWidth() * SCALE, currentFrame.getRegionHeight() * SCALE);
     }
 
     @Override
@@ -67,5 +70,10 @@ public class ShowFly extends Monster {
     @Override
     public Vector2 getPosition() {
         return position;
+    }
+
+    @Override
+    public Hitbox getHitbox() {
+        return monBox;
     }
 }

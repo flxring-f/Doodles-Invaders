@@ -130,8 +130,11 @@ public class GamePlay implements Screen, InputProcessor {
             shapeRenderer.setProjectionMatrix(camera.combined);
             shapeRenderer.begin(ShapeRenderer.ShapeType.Line);
             player.getHitbox().draw(shapeRenderer);
-            for (Bullet b:bulletArray){
+            for (Bullet b : bulletArray) {
                 b.getHitbox().draw(shapeRenderer);
+            }
+            for (entityAnimate m : monsters) {
+                m.getHitbox().draw(shapeRenderer);
             }
             shapeRenderer.end();
         }
@@ -159,12 +162,8 @@ public class GamePlay implements Screen, InputProcessor {
         }
 // sort ตาม Y (ใคร Y มาก วาดก่อน)
         renderOrder.sort((a, b) -> {
-            float y1 = (a instanceof player_character)
-                    ? ((player_character) a).getPosition().y
-                    : ((entityAnimate) a).getPosition().y;
-            float y2 = (b instanceof player_character)
-                    ? ((player_character) b).getPosition().y
-                    : ((entityAnimate) b).getPosition().y;
+            float y1 = (a instanceof player_character) ? ((player_character) a).getPosition().y : ((entityAnimate) a).getPosition().y;
+            float y2 = (b instanceof player_character) ? ((player_character) b).getPosition().y : ((entityAnimate) b).getPosition().y;
             return Float.compare(y2, y1);
         });
 // วาดตามลำดับใหม่

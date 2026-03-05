@@ -1,5 +1,6 @@
 package com.MyGames.DoodleInvaders.entity.monsters;
 
+import com.MyGames.DoodleInvaders.Hitbox;
 import com.MyGames.DoodleInvaders.entity.data.Mosquito;
 import com.badlogic.gdx.graphics.g2d.Animation;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
@@ -20,6 +21,7 @@ public class ShowMosquito extends Monster {
     private boolean isMoving = true;
 
     private Mosquito data;
+    public Hitbox monBox;
 
     public ShowMosquito(TextureAtlas atlas, float lane) {
 
@@ -33,8 +35,8 @@ public class ShowMosquito extends Monster {
 
     @Override
     public void update(float delta) {
-        if(isMoving){
-          stateTime += delta;  
+        if (isMoving) {
+            stateTime += delta;
         }
 
         TextureRegion currentFrame
@@ -47,6 +49,8 @@ public class ShowMosquito extends Monster {
         } else {
             position.x -= speed * delta;
         }
+        monBox = new Hitbox(position.x, position.y, currentFrame.getRegionWidth() * SCALE, currentFrame.getRegionHeight() * SCALE);
+
     }
 
     @Override
@@ -68,5 +72,10 @@ public class ShowMosquito extends Monster {
     @Override
     public Vector2 getPosition() {
         return position;
+    }
+
+    @Override
+    public Hitbox getHitbox() {
+        return monBox;
     }
 }
