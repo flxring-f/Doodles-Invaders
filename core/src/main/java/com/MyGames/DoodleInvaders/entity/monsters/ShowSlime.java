@@ -13,7 +13,7 @@ public class ShowSlime extends Monster {
 
     private Animation<TextureRegion> walkAnimation;
 
-    private float stateTime = 0f;
+    private float stateTime = 5f;
     private final float SCALE = 0.05f;
     private float speed = 200f;
 
@@ -32,7 +32,7 @@ public class ShowSlime extends Monster {
         Def_Speed = 10;
         Weakness = 0;
         burn = 0;
-        speed = Def_Speed*5f;
+        speed = Def_Speed * 5f;
         XP = 25;
 
         walkAnimation = new Animation<>(0.12f, frames, Animation.PlayMode.LOOP);
@@ -59,7 +59,7 @@ public class ShowSlime extends Monster {
         } else {
             position.x -= speed * delta;
         }
-        monBox.update(position.x,position.y);
+        monBox.update(position.x, position.y);
 
     }
 
