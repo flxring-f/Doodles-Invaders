@@ -1,6 +1,7 @@
 package com.MyGames.DoodleInvaders;
 
 import com.badlogic.gdx.Screen; //import Screen เพื่อให้ classนี้สามารถเป็นหน้าจอที่แสดงผลเมื่อจบเกมได้
+import com.badlogic.gdx.audio.Music;
 import com.badlogic.gdx.Game;
 import com.badlogic.gdx.Gdx; //import Gdx เพื่อใช้ในการล้างหน้าจอและวาดข้อความบนหน้าจอ
 import com.badlogic.gdx.graphics.GL20; //import GL20 เพื่อใช้ในการล้างหน้าจอและจัดการกับการแสดงผลของข้อความบนหน้าจอ
@@ -27,6 +28,7 @@ public class EndGameScreen implements Screen { // classนี้จะเรี�
     private Stage stage;
     private float bottomUp = 1.2f;
     private final Main game;
+    private Music backgroundMusic;
 
     public EndGameScreen(Main game,boolean isWin) { // constructor ที่รับค่า boolean เพื่อกำหนดสถานะว่าเราชนะหรือแพ้และสร้าง SpriteBatch และ BitmapFont เพื่อใช้ในการแสดงผลข้อความบนหน้าจอ
         this.isWin = isWin; // กำหนดสถานะว่าเราชนะหรือแพ้
@@ -61,7 +63,6 @@ public class EndGameScreen implements Screen { // classนี้จะเรี�
             background = new Texture("ui/EndScreenWinWT.png");
             Restart = create("ui/Restart_Win.png");
             Menu = create("ui/Menu_Win.png");
-
         } else {
             background = new Texture("ui/EndScreenLoseWT.png");
             Restart = create("ui/Restart_Lose.png");

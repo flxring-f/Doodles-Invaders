@@ -45,6 +45,7 @@ public class GamePlay implements Screen, InputProcessor {
 
     private StatusUi statusUi;
     private BitmapFont font;
+    public SkillHitbox Ult_Hitbox;
 
     public GamePlay(Main game) {
         this.game = game;
@@ -221,6 +222,18 @@ public class GamePlay implements Screen, InputProcessor {
                 }
             }
         }
+
+        if(player.gate_hitbox_made){
+            Ult_Hitbox = player.Ult_Hitbox;
+            for(entityAnimate m: monsters){
+                if(Ult_Hitbox.box.overlaps(m.getHitbox().box)){
+                    m.monster.HP -= Ult_Hitbox.dmg;
+                    m.monster.Weakness += Ult_Hitbox.weakness;
+                    m.monster.getPosition().x += Ult_Hitbox.knockback_pixel;
+                }
+            }
+        }
+
         if (player.isLevelUp){
             game.setScreen(new SelectSkill(game,this));
         }
