@@ -41,7 +41,6 @@ public class GamePlay implements Screen, InputProcessor {
 
     private Array<Object> renderOrder;
     private Tower town;
-    private boolean shootActive = true;
     private boolean showHitbox = false;
     private ShapeRenderer shapeRenderer;
 
