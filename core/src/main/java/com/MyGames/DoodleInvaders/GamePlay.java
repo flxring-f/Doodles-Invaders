@@ -1,7 +1,6 @@
 package com.MyGames.DoodleInvaders;
 
 import com.MyGames.DoodleInvaders.entity.Tower;
-import com.MyGames.DoodleInvaders.entity.monsters.Monster;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Input;
 import com.badlogic.gdx.InputProcessor;
@@ -10,11 +9,11 @@ import com.badlogic.gdx.audio.Music;
 import com.badlogic.gdx.graphics.GL20;
 import com.badlogic.gdx.graphics.OrthographicCamera;
 import com.badlogic.gdx.graphics.Texture;
+import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
 import com.badlogic.gdx.utils.Array;
 import com.badlogic.gdx.utils.viewport.FitViewport;
-import com.MyGames.DoodleInvaders.entity.data.Entity;
 
 public class GamePlay implements Screen, InputProcessor {
 
@@ -44,6 +43,9 @@ public class GamePlay implements Screen, InputProcessor {
     private boolean showHitbox = false;
     private ShapeRenderer shapeRenderer;
 
+    private StatusUi statusUi;
+    private BitmapFont font;
+
     public GamePlay(Main game) {
         this.game = game;
     }
@@ -58,6 +60,7 @@ public class GamePlay implements Screen, InputProcessor {
         // }
 //==========================================================================
         renderOrder = new Array<>();
+        statusUi = new StatusUi();
 
         backgroundMusic = Gdx.audio.newMusic(Gdx.files.internal("sound/Main_Theme.mp3"));
         backgroundMusic.setLooping(true);
@@ -113,7 +116,7 @@ public class GamePlay implements Screen, InputProcessor {
             b.draw(batch);
             b.update(delta);
         }
-        
+
         if (wave.CheckRun() == false && newwavetimer >= 5f) {
             currentWave++;
             newwavetimer = 0;
@@ -123,7 +126,7 @@ public class GamePlay implements Screen, InputProcessor {
             } else if (currentWave == 2) {
                 wave.startWave(0, 0, 0, 0, 1, 0);
             } else {
-                game.setScreen(new EndGameScreen(game,true));
+                game.setScreen(new EndGameScreen(game, true));
             }
         }
         if (showHitbox) {
@@ -139,7 +142,7 @@ public class GamePlay implements Screen, InputProcessor {
             shapeRenderer.end();
         }
 
-        if(wave.CheckRun()){
+        if (wave.CheckRun()) {
             bullettimer += delta;
             spawntimer += delta;
         }
@@ -182,9 +185,9 @@ public class GamePlay implements Screen, InputProcessor {
 
         Array<Bullet> BulletToRemove = new Array<>();
         Array<entityAnimate> MonsToRemove = new Array<>();
-        for(Bullet b: bulletArray){
-            for(entityAnimate m: monsters){
-                if(b.ammobox.box.overlaps(m.getHitbox().box)){
+        for (Bullet b : bulletArray) {
+            for (entityAnimate m : monsters) {
+                if (b.ammobox.box.overlaps(m.getHitbox().box)) {
                     BulletToRemove.add(b);
                     player.setMP();
                     m.monster.HP -= b.damage;
@@ -198,7 +201,7 @@ public class GamePlay implements Screen, InputProcessor {
                     //     }
                     // };
                     // cd.startTimer(2, unfreeze);
-                    if(m.monster.HP <= 0){
+                    if (m.monster.HP <= 0) {
                         MonsToRemove.add(m);
                         wave.mon_died();
                         player.setXP(m.monster.XP);
@@ -207,14 +210,14 @@ public class GamePlay implements Screen, InputProcessor {
             }
         }
 
-        for(entityAnimate m : monsters){
-            if(m.getHitbox().box.overlaps(town.dmgbox.box)){
-                    MonsToRemove.add(m);
-                    wave.mon_died();
-                    town.Health -= m.monster.DMG;
-                    System.out.println(town.Health);
-                    if(town.Health <= 0){
-                        game.setScreen(new EndGameScreen(game,false));    
+        for (entityAnimate m : monsters) {
+            if (m.getHitbox().box.overlaps(town.dmgbox.box)) {
+                MonsToRemove.add(m);
+                wave.mon_died();
+                town.Health -= m.monster.DMG;
+                System.out.println(town.Health);
+                if (town.Health <= 0) {
+                    game.setScreen(new EndGameScreen(game, false));
                 }
             }
         }
@@ -225,6 +228,17 @@ public class GamePlay implements Screen, InputProcessor {
         MonsToRemove.clear();
         BulletToRemove.clear();
         batch.end();
+
+        statusUi.drawUI(
+                shapeRenderer,
+                batch,
+                game.font,
+                town.Health,
+                town.MaxHealth,
+                player.Gate_Skill,
+                player.Max_Gate,
+                player.LV
+        );
     }
 
     @Override

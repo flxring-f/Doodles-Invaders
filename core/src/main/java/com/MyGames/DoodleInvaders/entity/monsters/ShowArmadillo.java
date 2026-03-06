@@ -31,7 +31,7 @@ public class ShowArmadillo extends Monster {
         Def_Speed = 20;
         Weakness = 0;
         burn = 0;
-        speed = Def_Speed*5f;
+        speed = Def_Speed * 5f;
         XP = 75;
 
         walkAnimation = new Animation<>(0.12f, frames, Animation.PlayMode.LOOP);
@@ -57,8 +57,8 @@ public class ShowArmadillo extends Monster {
         } else {
             position.x -= speed * delta * freeze;
         }
-        monBox.update(position.x,position.y);
-}
+        monBox.update(position.x, position.y);
+    }
 
     @Override
     public void draw(SpriteBatch batch) {
@@ -85,7 +85,7 @@ public class ShowArmadillo extends Monster {
         return monBox;
     }
 
-    public int getHP(){
+    public int getHP() {
         return HP;
     }
 }
