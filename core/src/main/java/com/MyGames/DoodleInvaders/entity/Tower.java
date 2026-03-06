@@ -9,7 +9,7 @@ public class Tower {
 
     public int Health;
     public int MaxHealth = 100;
-    boolean ShieldEnable;
+    public boolean ShieldEnable;
     TextureRegion base;
     public Hitbox dmgbox;
     private float scale = 0.6f;

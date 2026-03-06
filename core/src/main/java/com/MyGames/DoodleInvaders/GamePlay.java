@@ -40,7 +40,6 @@ public class GamePlay implements Screen, InputProcessor {
 
     private Array<Object> renderOrder;
     private Tower town;
-    private boolean shootActive = true;
     private boolean showHitbox = false;
     private ShapeRenderer shapeRenderer;
 
@@ -222,7 +221,9 @@ public class GamePlay implements Screen, InputProcessor {
                 }
             }
         }
-
+        if (player.isLevelUp){
+            game.setScreen(new SelectSkill(game,this));
+        }
         bulletArray.removeAll(BulletToRemove, true);
         monsters.removeAll(MonsToRemove, true);
 
@@ -230,7 +231,7 @@ public class GamePlay implements Screen, InputProcessor {
         BulletToRemove.clear();
         batch.end();
 
-        statusUi.drawUI(
+        statusUi.drawUIPlayer(
                 shapeRenderer,
                 batch,
                 game.font,

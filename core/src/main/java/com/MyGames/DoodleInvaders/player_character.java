@@ -23,18 +23,21 @@ public class player_character {
     private boolean isMoving = false;
     private boolean isAutofire = true;
     private boolean isGateActive = false;
+    private Cooldown cd = new Cooldown();
 
     //status variable
     int LV, Speed, Base_DMG, XP, Max_XP, Gate_Skill, Max_Gate, Boost_XP, Boost_Gate;
     float FireRate;
 
-    int Boost_Damage, Weakness, StunChance, Burn, Knockback, Slow, Boost_Firerate;
+    int Boost_Damage, Weakness, StunChance, Burn, Knockback, Slow, Boost_Firerate, Boost_Speed;
     String BulletType;
     String Name_Gate;
     String[] SkillData;
-    boolean ActivatedPoison, ActivatedFrost, ActivatedFlame, ActivatedWind, ActivatedElectric;
+    boolean ActivatedPoison, ActivatedFrost, ActivatedFlame, ActivatedWind, ActivatedElectric, isLevelUp;
     float shootTimer = 0f;
     Tower town;
+    public boolean gate_hitbox_made = false;
+    public SkillHitbox Ult_Hitbox;
 
     public player_character(Tower town) {
         for (int i = 0; i < 3; i++) {
@@ -169,7 +172,7 @@ public class player_character {
         return new Bullet(275, position.y + 25, Damage());
     }
 
-    public float Damage() {
+    public int Damage() {
         return Base_DMG * ((100 + Boost_Damage) / 100);
     }
 
@@ -190,6 +193,7 @@ public class player_character {
         if (XP >= Max_XP) {
             XP -= Max_XP;
             LV += 1;
+            isLevelUp = true;
             Max_XP += 10;
         }
     }
@@ -210,12 +214,7 @@ public class player_character {
     }
 
     public void setMaxHP() {
-        if (town.MaxHealth+10 > 100){
-            town.MaxHealth = 100;
-        }
-        else{
-            town.MaxHealth += 10;
-        }
+        town.MaxHealth += 10;
     }
         
 
@@ -304,91 +303,77 @@ public class player_character {
             isGateActive = true;
             if(Name_Gate.equals("EnchantedMagic")){
                 Boost_Damage += 100;
+                Runnable onEnd = new Runnable() {
+                    public void run(){
+                        Boost_Damage -= 100;
+                    }
+                };
+                cd.startTimer(5, onEnd);
             }
             if(Name_Gate.equals("MinigunSpell")){
-                
+                Boost_Firerate += 50;
+                Runnable onEnd = new Runnable() {
+                    public void run(){
+                        Boost_Firerate -= 50;
+                    }
+                };
+                cd.startTimer(5, onEnd);
             }
             if(Name_Gate.equals("BaseRegen")){
-                
+                town.Health += (int)(town.MaxHealth/4);
             }
             if(Name_Gate.equals("ShockWave")){
-                
+                gate_hitbox_made = true;
+                Ult_Hitbox = new SkillHitbox(275, position.y, 1280, 60, (Base_DMG * ((100 + Boost_Damage) / 100))/5, 0, 0, 0, 0,100);
             }
             if(Name_Gate.equals("AdrenalineRush")){
-                
+                Boost_Damage += 20;
+                Boost_Speed += 20;
+                Boost_Firerate += 20;
+                Runnable onEnd = new Runnable() {
+                    public void run(){
+                        Boost_Damage -= 20;
+                        Boost_Speed -= 20;
+                        Boost_Firerate -= 20;
+                    }
+                };
+                cd.startTimer(5, onEnd);
             }
             if(Name_Gate.equals("BaseShield")){
-                
+                town.ShieldEnable = true;
             }
             if(Name_Gate.equals("PoisonGas")){
-                
+                gate_hitbox_made = true;
+                Ult_Hitbox = new SkillHitbox(275, 0, 1280, 450, 0, 25, 0, 0, 10,0);
             }
             if(Name_Gate.equals("Blizzard")){
-                
+                gate_hitbox_made = true;
+                Ult_Hitbox = new SkillHitbox(275, 0, 1280, 450, 0, 10, 25, 0, 0,0);
             }
             if(Name_Gate.equals("RingofFire")){
-                
+                gate_hitbox_made = true;
+                Ult_Hitbox = new SkillHitbox(275, 0, 1280, 450, (Base_DMG * ((100 + Boost_Damage) / 100))/2, 25, 0, 0, 20,0);
             }
             if(Name_Gate.equals("Tornado")){
-                
+                gate_hitbox_made = true;
+                Ult_Hitbox = new SkillHitbox(275, 0, 1280, 450, 0, 0, 0, 0, 0,250);
             }
             if(Name_Gate.equals("ThunderStorm")){
-                
+                gate_hitbox_made = true;
+                Ult_Hitbox = new SkillHitbox(275, 0, 1280, 450, (Base_DMG * ((100 + Boost_Damage) / 100))/4, 0, 0, 25, 0,0);
             }
             if(Name_Gate.equals("AcornNuke")){
-                
+                gate_hitbox_made = true;
+                Ult_Hitbox = new SkillHitbox(275, 0, 1280, 450, (Base_DMG * ((100 + Boost_Damage) / 100))*5, 0, 0, 0, 0,0);
             }
             if(Name_Gate.equals("Hyperbeam")){
-                
+                gate_hitbox_made = true;
+                Ult_Hitbox = new SkillHitbox(275, 0, 1280, 450, (Base_DMG * ((100 + Boost_Damage) / 100)) + (Base_DMG * ((100 + Boost_Damage) / 100))/2, 0, 0, 0, 0,150);
             }
             if(Name_Gate.equals("LightningBeam")){
-                
+                gate_hitbox_made = true;
+                Ult_Hitbox = new SkillHitbox(275, 0, 1280, 450, (Base_DMG * ((100 + Boost_Damage) / 100))*3, 0, 0, 100, 0,0);
             }
-        }
-    }
-
-    public void EndSkill(){
-        if(Name_Gate.equals("EnchantedMagic")){
-            Boost_Damage -= 100;
-        }
-        if(Name_Gate.equals("MinigunSpell")){
-            
-        }
-        if(Name_Gate.equals("BaseRegen")){
-                
-        }
-        if(Name_Gate.equals("ShockWave")){
-                
-        }
-        if(Name_Gate.equals("AdrenalineRush")){
-                
-        }
-        if(Name_Gate.equals("BaseShield")){
-                
-        }
-        if(Name_Gate.equals("PoisonGas")){
-                
-        }
-        if(Name_Gate.equals("Blizzard")){
-            
-        }
-        if(Name_Gate.equals("RingofFire")){       
-
-        }
-        if(Name_Gate.equals("Tornado")){
-                
-        }
-        if(Name_Gate.equals("ThunderStorm")){
-            
-        }
-        if(Name_Gate.equals("AcornNuke")){
-            
-        }
-        if(Name_Gate.equals("Hyperbeam")){
-            
-        }
-        if(Name_Gate.equals("LightningBeam")){
-            
         }
     }
 }
