@@ -32,7 +32,7 @@ public class player_character {
     String BulletType;
     String Name_Gate;
     String[] SkillData;
-    boolean ActivatedPoison, ActivatedFrost, ActivatedFlame, ActivatedWind, ActivatedElectric;
+    boolean ActivatedPoison, ActivatedFrost, ActivatedFlame, ActivatedWind, ActivatedElectric, isLevelUp;
     float shootTimer = 0f;
     Tower town;
 
@@ -190,6 +190,7 @@ public class player_character {
         if (XP >= Max_XP) {
             XP -= Max_XP;
             LV += 1;
+            isLevelUp = true;
             Max_XP += 10;
         }
     }
