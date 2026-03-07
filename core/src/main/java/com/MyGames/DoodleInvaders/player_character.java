@@ -22,7 +22,7 @@ public class player_character {
     private final float SCALE = 0.15f;
     private boolean isMoving = false;
     private boolean isAutofire = true;
-    private boolean isGateActive = false;
+    public boolean isGateActive = false;
     private Cooldown cd = new Cooldown();
 
     //status variable
