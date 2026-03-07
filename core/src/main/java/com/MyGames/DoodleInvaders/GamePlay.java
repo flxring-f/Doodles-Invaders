@@ -108,7 +108,7 @@ public class GamePlay implements Screen, InputProcessor {
 
         player.draw(batch);
 
-        if (bullettimer >= 1f) {
+        if (bullettimer >= player.FireRate * ((100f-(float)player.Boost_Firerate)/100f)) {
             bulletArray.add(player.shoot());
             bullettimer = 0;
         }
@@ -123,7 +123,7 @@ public class GamePlay implements Screen, InputProcessor {
             newwavetimer = 0;
             wave.WaveRun = true;
             if (currentWave == 1) {
-                wave.startWave(1, 1, 1, 0, 1, 1);
+                wave.startWave(20, 0, 0, 0, 0, 0);
             } else if (currentWave == 2) {
                 wave.startWave(0, 0, 0, 0, 1, 0);
             } else {
