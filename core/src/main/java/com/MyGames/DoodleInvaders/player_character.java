@@ -30,7 +30,7 @@ public class player_character {
     float FireRate;
 
     int Boost_Damage, Weakness, StunChance, Burn, Knockback, Slow, Boost_Firerate, Boost_Speed;
-    String BulletType;
+    String BulletType = "MagicNormal";
     String Name_Gate = "EnchantedMagic";
     String[] SkillData;
     boolean ActivatedPoison, ActivatedFrost, ActivatedFlame, ActivatedWind, ActivatedElectric, isLevelUp;
@@ -50,7 +50,7 @@ public class player_character {
         LV = 1;
         Speed = 10;
         Base_DMG = 20;
-        FireRate = 1.0f;
+        FireRate = 1f;
         XP = 0;
         Max_XP = 100;
         Gate_Skill = 0;
@@ -169,7 +169,7 @@ public class player_character {
     }
 
     public Bullet shoot() {
-        return new Bullet(275, position.y + 25, Damage());
+        return new Bullet(275, position.y + 25, Damage(),BulletType);
     }
 
     public int Damage() {
@@ -215,6 +215,7 @@ public class player_character {
 
     public void setMaxHP() {
         town.MaxHealth += 10;
+        town.Health += 10;
     }
         
 
@@ -281,6 +282,9 @@ public class player_character {
             }
             if(Name_Gate.equals("Base_Regen")){
                 town.Health += (int)(town.MaxHealth/4);
+                if(town.Health >= town.MaxHealth){
+                    town.Health = town.MaxHealth;
+                }
                 Gate_Skill = 0;
                 isGateActive = false;
             }
@@ -403,15 +407,18 @@ public class player_character {
             Electric();
         }
         else if (x.equals("ThunderBall")) {
-            Base_DMG = 15;
+            Base_DMG = 25;
+            BulletType = "ThunderBall";
         } 
         else if (x.equals("PiercingLaser")) {
-            Base_DMG = 5;
+            Base_DMG = 10;
             FireRate = 0.5f;
+            BulletType = "PiercingLaser";
         } 
         else if(x.equals("ExplosionMagic")){
-            Base_DMG = 30;
+            Base_DMG = 40;
             FireRate = 1.5f;
+            BulletType = "ExplosionMagic";
         }
         else{
             changeGate(x);
