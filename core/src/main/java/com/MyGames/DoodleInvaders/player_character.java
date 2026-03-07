@@ -31,7 +31,7 @@ public class player_character {
 
     int Boost_Damage, Weakness, StunChance, Burn, Knockback, Slow, Boost_Firerate, Boost_Speed;
     String BulletType;
-    String Name_Gate = "Minigun_Spell";
+    String Name_Gate = "AcornNuke";
     String[] SkillData;
     boolean ActivatedPoison, ActivatedFrost, ActivatedFlame, ActivatedWind, ActivatedElectric, isLevelUp;
     float shootTimer = 0f;

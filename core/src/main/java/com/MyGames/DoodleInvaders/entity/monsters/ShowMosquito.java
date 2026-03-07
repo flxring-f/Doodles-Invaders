@@ -32,7 +32,7 @@ public class ShowMosquito extends Monster {
         Def_Speed = 50;
         Weakness = 0;
         burn = 0;
-        speed = Def_Speed*5f;
+        speed = Def_Speed*10f;
         XP = 50;
 
         walkAnimation = new Animation<>(0.12f, frames, Animation.PlayMode.LOOP);
@@ -57,7 +57,7 @@ public class ShowMosquito extends Monster {
         if (position.x < -width) {
             isMoving = false;
         } else {
-            position.x -= speed * ((100-slowness)/100) * delta * freeze;
+            position.x -= speed * (float)((100-slowness)/100) * delta * freeze;
         }
         monBox.update(position.x,position.y);
 
