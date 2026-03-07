@@ -123,7 +123,7 @@ public class GamePlay implements Screen, InputProcessor {
             newwavetimer = 0;
             wave.WaveRun = true;
             if (currentWave == 1) {
-                wave.startWave(20, 0, 0, 0, 0, 0);
+                wave.startWave(1, 1, 1, 0, 1, 1);
             } else if (currentWave == 2) {
                 wave.startWave(0, 0, 0, 0, 1, 0);
             } else {
@@ -223,10 +223,10 @@ public class GamePlay implements Screen, InputProcessor {
             }
         }
 
-        if(player.gate_hitbox_made){
+        if (player.gate_hitbox_made) {
             Ult_Hitbox = player.Ult_Hitbox;
-            for(entityAnimate m: monsters){
-                if(Ult_Hitbox.box.overlaps(m.getHitbox().box)){
+            for (entityAnimate m : monsters) {
+                if (Ult_Hitbox.box.overlaps(m.getHitbox().box)) {
                     m.monster.HP -= Ult_Hitbox.dmg;
                     m.monster.Weakness += Ult_Hitbox.weakness;
                     m.monster.slowness += Ult_Hitbox.slowness;
@@ -270,8 +270,8 @@ public class GamePlay implements Screen, InputProcessor {
             }
         }
 
-        if (player.isLevelUp){
-            game.setScreen(new SelectSkill(game,this));
+        if (player.isLevelUp) {
+            game.setScreen(new SelectSkill(game, this));
         }
         bulletArray.removeAll(BulletToRemove, true);
         monsters.removeAll(MonsToRemove, true);

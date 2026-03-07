@@ -32,10 +32,10 @@ public class ShowBigSlime extends Monster {
         Def_Speed = 5;
         Weakness = 0;
         burn = 0;
-        speed = Def_Speed*5f;
+        speed = Def_Speed * 5f;
         XP = 50;
 
-        walkAnimation = new Animation<>(0.12f, frames, Animation.PlayMode.LOOP);
+        walkAnimation = new Animation<>(0.3f, frames, Animation.PlayMode.LOOP);
 
         position = new Vector2(1280, lane);
         data = new Slime();
@@ -59,7 +59,7 @@ public class ShowBigSlime extends Monster {
         } else {
             position.x -= speed * delta;
         }
-        monBox.update(position.x,position.y);
+        monBox.update(position.x, position.y);
 
     }
 
@@ -90,4 +90,3 @@ public class ShowBigSlime extends Monster {
     }
 
 }
-

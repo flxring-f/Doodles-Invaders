@@ -34,7 +34,7 @@ public class ShowArmadillo extends Monster {
         speed = Def_Speed * 5f;
         XP = 75;
 
-        walkAnimation = new Animation<>(0.12f, frames, Animation.PlayMode.LOOP);
+        walkAnimation = new Animation<>(0.1f, frames, Animation.PlayMode.LOOP);
         position = new Vector2(1280, lane);
         monBox = new Hitbox(position.x, position.y, frames.get(0).getRegionWidth() * SCALE, frames.get(0).getRegionHeight() * SCALE);
     }

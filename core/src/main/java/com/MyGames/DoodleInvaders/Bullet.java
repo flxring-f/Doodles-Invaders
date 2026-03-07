@@ -24,19 +24,21 @@ public class Bullet {
     }
 
     public void draw(SpriteBatch batch) {
-        batch.draw(ammo, position.x, position.y, 50, 50);
+        batch.draw(ammo, position.x, position.y, 30, 30);
     }
 
     public void update(float delta) {
         position.x += speed * delta;
-        ammobox.update(position.x,position.y);
+        ammobox.update(position.x, position.y);
         if (position.x > Gdx.graphics.getWidth()) {
             active = false;
         }
     }
-    public Hitbox getHitbox(){
+
+    public Hitbox getHitbox() {
         return ammobox;
     }
+
     public boolean checkActive() {
         return active;
     }
