@@ -12,9 +12,7 @@ import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
-import com.badlogic.gdx.scenes.scene2d.Group;
 import com.badlogic.gdx.scenes.scene2d.Stage;
-import com.badlogic.gdx.scenes.scene2d.ui.Table;
 import com.badlogic.gdx.utils.Array;
 import com.badlogic.gdx.utils.viewport.FitViewport;
 
@@ -98,7 +96,6 @@ public class GamePlay implements Screen, InputProcessor {
         skillOverlay.setVisible(false);
         uiStage.addActor(skillOverlay);
 
-
         player.update(delta, checkWave);
         for (entityAnimate m : monsters) {
             m.update(delta);
@@ -111,14 +108,11 @@ public class GamePlay implements Screen, InputProcessor {
 
         batch.draw(mainTexture, 0, 0, viewport.getWorldWidth(), viewport.getWorldHeight());
 
-        for (entityAnimate m : monsters) {
-            m.draw(batch);
-            m.update(delta);
-        }
-
-        player.draw(batch);
-
-        if (bullettimer >= player.FireRate * ((100f-(float)player.Boost_Firerate)/100f)) {
+        // for (entityAnimate m : monsters) {
+        //     m.draw(batch);
+        //     m.update(delta);
+        // }
+        if (bullettimer >= player.FireRate * ((100f - (float) player.Boost_Firerate) / 100f)) {
             bulletArray.add(player.shoot());
             bullettimer = 0;
         }
@@ -140,15 +134,11 @@ public class GamePlay implements Screen, InputProcessor {
                 game.setScreen(new EndGameScreen(game, true));
             }
         }
-        
 
         if (wave.CheckRun()) {
             bullettimer += delta;
             spawntimer += delta;
         }
-        
-
-        
 
         if (spawntimer >= 3f && MonsName.equals("STOP") == false) {
             MonsName = wave.summon();
@@ -186,7 +176,6 @@ public class GamePlay implements Screen, InputProcessor {
             }
         }
 
-        
         batch.end();
         Array<Bullet> BulletToRemove = new Array<>();
         Array<entityAnimate> MonsToRemove = new Array<>();
@@ -195,7 +184,7 @@ public class GamePlay implements Screen, InputProcessor {
                 if (b.ammobox.box.overlaps(m.getHitbox().box)) {
                     BulletToRemove.add(b);
                     player.setMP();
-                    m.monster.HP -= b.damage * ((100+m.monster.Weakness)/100);
+                    m.monster.HP -= b.damage * ((100 + m.monster.Weakness) / 100);
                     // m.monster.getPosition().x += 80;
                     // m.monster.isMoving = false;
                     // m.monster.freeze = 0;
@@ -235,21 +224,21 @@ public class GamePlay implements Screen, InputProcessor {
                     m.monster.Weakness += Ult_Hitbox.weakness;
                     m.monster.slowness += Ult_Hitbox.slowness;
                     m.monster.burn += Ult_Hitbox.burn_damage;
-                    if(rng.rand.nextFloat(100) <= Ult_Hitbox.stun_chance){
+                    if (rng.rand.nextFloat(100) <= Ult_Hitbox.stun_chance) {
                         m.monster.isMoving = false;
                         m.monster.freeze = 0;
                     }
                     m.monster.getPosition().x += Ult_Hitbox.knockback_pixel;
 
                     Runnable onEnd = new Runnable() {
-                        public void run(){
+                        public void run() {
                             m.monster.Weakness -= Ult_Hitbox.weakness;
                             m.monster.slowness -= Ult_Hitbox.slowness;
                             m.monster.burn -= Ult_Hitbox.burn_damage;
                         }
                     };
                     Runnable onEndStun = new Runnable() {
-                        public void run(){
+                        public void run() {
                             m.monster.isMoving = true;
                             m.monster.freeze = 1;
                         }
@@ -261,20 +250,19 @@ public class GamePlay implements Screen, InputProcessor {
             player.gate_hitbox_made = false;
         }
 
-        for(entityAnimate m:monsters){
-            if(m.monster.burn != 0){
+        for (entityAnimate m : monsters) {
+            if (m.monster.burn != 0) {
                 m.monster.burnTimer += delta;
-                if(m.monster.burnTimer >= 1f){
+                if (m.monster.burnTimer >= 1f) {
                     m.monster.burnTimer = 0;
                     m.monster.HP -= m.monster.burn;
-                    if(m.monster.HP <= 0){
+                    if (m.monster.HP <= 0) {
                         MonsToRemove.add(m);
                     }
                 }
             }
         }
 
-        
         bulletArray.removeAll(BulletToRemove, true);
         monsters.removeAll(MonsToRemove, true);
 
@@ -282,10 +270,10 @@ public class GamePlay implements Screen, InputProcessor {
         BulletToRemove.clear();
         uiStage.act(delta);
         uiStage.draw();
-        if (player.isLevelUp){
+        if (player.isLevelUp) {
             skillOverlay.setVisible(true);
         }
-        if (skillOverlay.isVisible()){
+        if (skillOverlay.isVisible()) {
             return;
         }
         statusUi.drawUIPlayer(
@@ -349,7 +337,7 @@ public class GamePlay implements Screen, InputProcessor {
         if (keycode == Input.Keys.D) {
             showHitbox = !showHitbox;
         }
-        if (keycode == Input.Keys.Z){
+        if (keycode == Input.Keys.Z) {
             player.UseSkill();
         }
         return true;
