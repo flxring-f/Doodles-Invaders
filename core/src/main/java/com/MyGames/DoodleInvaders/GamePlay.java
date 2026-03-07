@@ -27,13 +27,13 @@ public class GamePlay implements Screen, InputProcessor {
     private OrthographicCamera camera;
     private Music backgroundMusic;
 
-    private player_character player;
+    private Player_character player;
     private Array<Bullet> bulletArray;
     private boolean checkWave;
     private RNG rng = new RNG();
     private Cooldown cd = new Cooldown();
 
-    private Array<entityAnimate> monsters;
+    private Array<EntityAnimate> monsters;
     private float spawntimer = 3f;
     private float bullettimer = 0f;
     private float newwavetimer = 5f;
@@ -76,7 +76,7 @@ public class GamePlay implements Screen, InputProcessor {
 
         bulletArray = new Array<>();
         town = new Tower();
-        player = new player_character(town);
+        player = new Player_character(town);
 
         monsters = new Array<>();
         uiStage = new Stage(new ScreenViewport());
@@ -117,7 +117,7 @@ public class GamePlay implements Screen, InputProcessor {
             
         }
         player.update(delta, checkWave);
-        for (entityAnimate m : monsters) {
+        for (EntityAnimate m : monsters) {
             m.update(delta);
         }
         
@@ -163,7 +163,7 @@ public class GamePlay implements Screen, InputProcessor {
         if (spawntimer >= 3f && MonsName.equals("STOP") == false) {
             MonsName = wave.summon();
             if (MonsName != "STOP") {
-                entityAnimate spwn = new entityAnimate(game.atlas, MonsName, rng.LaneRNG());
+                EntityAnimate spwn = new EntityAnimate(game.atlas, MonsName, rng.LaneRNG());
                 monsters.add(spwn);
                 spwn.draw(batch);
                 spawntimer = 0;
@@ -178,29 +178,29 @@ public class GamePlay implements Screen, InputProcessor {
 // รวมทุกอย่างที่จะต้อง sort
         renderOrder.clear();
         renderOrder.add(player);
-        for (entityAnimate m : monsters) {
+        for (EntityAnimate m : monsters) {
             renderOrder.add(m);
         }
 // sort ตาม Y (ใคร Y มาก วาดก่อน)
         renderOrder.sort((a, b) -> {
-            float y1 = (a instanceof player_character) ? ((player_character) a).getPosition().y : ((entityAnimate) a).getPosition().y;
-            float y2 = (b instanceof player_character) ? ((player_character) b).getPosition().y : ((entityAnimate) b).getPosition().y;
+            float y1 = (a instanceof Player_character) ? ((Player_character) a).getPosition().y : ((EntityAnimate) a).getPosition().y;
+            float y2 = (b instanceof Player_character) ? ((Player_character) b).getPosition().y : ((EntityAnimate) b).getPosition().y;
             return Float.compare(y2, y1);
         });
 // วาดตามลำดับใหม่
         for (Object obj : renderOrder) {
-            if (obj instanceof player_character) {
-                ((player_character) obj).draw(batch);
+            if (obj instanceof Player_character) {
+                ((Player_character) obj).draw(batch);
             } else {
-                ((entityAnimate) obj).draw(batch);
+                ((EntityAnimate) obj).draw(batch);
             }
         }
 
         batch.end();
         Array<Bullet> BulletToRemove = new Array<>();
-        Array<entityAnimate> MonsToRemove = new Array<>();
+        Array<EntityAnimate> MonsToRemove = new Array<>();
         for (Bullet b : bulletArray) {
-            for (entityAnimate m : monsters) {
+            for (EntityAnimate m : monsters) {
                 if (b.ammobox.box.overlaps(m.getHitbox().box)) {
                     BulletToRemove.add(b);
                     player.setMP();
@@ -219,7 +219,7 @@ public class GamePlay implements Screen, InputProcessor {
             }
         }
 
-        for (entityAnimate m : monsters) {
+        for (EntityAnimate m : monsters) {
             if (m.getHitbox().box.overlaps(town.dmgbox.box)) {
                 MonsToRemove.add(m);
                 wave.mon_died();
@@ -239,7 +239,7 @@ public class GamePlay implements Screen, InputProcessor {
 
         if (player.gate_hitbox_made) {
             Ult_Hitbox = player.Ult_Hitbox;
-            for (entityAnimate m : monsters) {
+            for (EntityAnimate m : monsters) {
                 if (Ult_Hitbox.box.overlaps(m.getHitbox().box)) {
                     m.monster.HP -= Ult_Hitbox.dmg;
                     m.monster.Weakness += Ult_Hitbox.weakness;
@@ -271,7 +271,7 @@ public class GamePlay implements Screen, InputProcessor {
             player.gate_hitbox_made = false;
         }
 
-        for (entityAnimate m : monsters) {
+        for (EntityAnimate m : monsters) {
             if (m.monster.burn != 0) {
                 m.monster.burnTimer += delta;
                 if (m.monster.burnTimer >= 1f) {
@@ -281,7 +281,7 @@ public class GamePlay implements Screen, InputProcessor {
             }
         }
 
-        for(entityAnimate m: monsters){
+        for(EntityAnimate m: monsters){
             if (m.monster.HP <= 0) {
                 MonsToRemove.add(m);
                 wave.mon_died();
@@ -316,7 +316,7 @@ public class GamePlay implements Screen, InputProcessor {
             for (Bullet b : bulletArray) {
                 b.getHitbox().draw(shapeRenderer);
             }
-            for (entityAnimate m : monsters) {
+            for (EntityAnimate m : monsters) {
                 m.getHitbox().draw(shapeRenderer);
             }
             shapeRenderer.end();
@@ -346,7 +346,7 @@ public class GamePlay implements Screen, InputProcessor {
     @Override
     public void dispose() {
         if (monsters != null) {
-            for (entityAnimate m : monsters) {
+            for (EntityAnimate m : monsters) {
                 m.dispose();
             }
         }

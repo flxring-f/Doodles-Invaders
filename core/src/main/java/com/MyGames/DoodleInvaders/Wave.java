@@ -1,7 +1,7 @@
 package com.MyGames.DoodleInvaders;
 
 import static com.MyGames.DoodleInvaders.Main.atlas;
-import com.MyGames.DoodleInvaders.entityAnimate;
+import com.MyGames.DoodleInvaders.EntityAnimate;
 import com.badlogic.gdx.Game;
 
 public class Wave {
