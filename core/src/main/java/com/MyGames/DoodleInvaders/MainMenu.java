@@ -27,10 +27,8 @@ public class MainMenu implements Screen {
     private FitViewport viewport;
     private OrthographicCamera camera;
     private Music backgroundMusic;
-    private Music bottoMusic;
     private Stage stage;
-    private Texture play, setting, exit;
-    private float bottomUp = 1.2f;
+    private float buttonUp = 1.2f;
 
     public MainMenu(Main game) {
         this.game = game;
@@ -59,13 +57,13 @@ public class MainMenu implements Screen {
         table.setDebug(false);
 
         ImageButton play = create("ui/F_play_bottom.png");
-        addBottomEffect(play);
+        addButtonEffect(play);
 
         ImageButton setting = create("ui/F_setting_bottom.png");
-        addBottomEffect(setting);
+        addButtonEffect(setting);
 
         ImageButton exit = create("ui/F_exit_bottom.png");
-        addBottomEffect(exit);
+        addButtonEffect(exit);
         play.addListener(new ChangeListener() {
             @Override
             public void changed(ChangeEvent event, Actor actor) {
@@ -85,11 +83,11 @@ public class MainMenu implements Screen {
             }
         });
 
-        table.add(play).size(450 * bottomUp, 140 * bottomUp).left().padTop(-5).padLeft(-140);
+        table.add(play).size(450 * buttonUp, 140 * buttonUp).left().padTop(-5).padLeft(-140);
         table.row();
-        table.add(setting).size(450 * bottomUp, 120 * bottomUp).left().padTop(0).padLeft(-180);
+        table.add(setting).size(450 * buttonUp, 120 * buttonUp).left().padTop(0).padLeft(-180);
         table.row();
-        table.add(exit).size(380 * bottomUp, 110 * bottomUp).left().padTop(5).padLeft(-140);
+        table.add(exit).size(380 * buttonUp, 110 * buttonUp).left().padTop(5).padLeft(-140);
         // table.setDebug(true);
         stage.addActor(table);
 
@@ -120,7 +118,7 @@ public class MainMenu implements Screen {
         Gdx.app.exit();
     }
 
-    private void addBottomEffect(final ImageButton button) {
+    private void addButtonEffect(final ImageButton button) {
         final Music hoverSound = Gdx.audio.newMusic(Gdx.files.internal("sound/bottom_pass.mp3"));
         hoverSound.setVolume(0.4f);
         button.addListener(new InputListener() {

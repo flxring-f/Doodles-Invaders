@@ -47,7 +47,6 @@ public class GamePlay implements Screen, InputProcessor {
     private ShapeRenderer shapeRenderer;
 
     private StatusUi statusUi;
-    private BitmapFont font;
     public SkillHitbox Ult_Hitbox;
     private SelectSkill skillOverlay;
     protected Stage uiStage;
