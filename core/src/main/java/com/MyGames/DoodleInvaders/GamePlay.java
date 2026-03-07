@@ -31,7 +31,6 @@ public class GamePlay implements Screen, InputProcessor {
     private OrthographicCamera camera;
     private Music backgroundMusic;
 
-    private player_character player;
     private Player_character player;
     private Array<Bullet> bulletArray;
     private Array<SkillHitbox> kaboomArray;
@@ -39,7 +38,6 @@ public class GamePlay implements Screen, InputProcessor {
     private RNG rng = new RNG();
     private Cooldown cd = new Cooldown();
 
-    private Array<entityAnimate> monsters;
     private Array<EntityAnimate> monsters;
     private float spawntimer = 3f;
     private float bullettimer = 0f;
@@ -88,7 +86,6 @@ public class GamePlay implements Screen, InputProcessor {
         bulletArray = new Array<>();
         kaboomArray = new Array<>();
         town = new Tower();
-        player = new player_character(town);
         player = new Player_character(town);
 
         monsters = new Array<>();
@@ -130,7 +127,6 @@ public class GamePlay implements Screen, InputProcessor {
             
         }
         player.update(delta, checkWave);
-        for (entityAnimate m : monsters) {
         for (EntityAnimate m : monsters) {
             if(m.monster.type == "Boss"){
                 if(bossattack){
@@ -174,7 +170,6 @@ public class GamePlay implements Screen, InputProcessor {
                 wave.startWave(10, 10, 10, 5, 5, 5);
             } else if (currentWave == 3){
                 wave.startBossWave();
-                entityAnimate boss = new entityAnimate(atlas, "Boss", 0);
                 EntityAnimate boss = new EntityAnimate(atlas, "Boss", 0);
                 boss.draw(batch);
                 monsters.add(boss);
@@ -190,7 +185,6 @@ public class GamePlay implements Screen, InputProcessor {
             }
             if(bosstimer >= 3f){
                 if(spawncount != 5){
-                    entityAnimate m = new entityAnimate(atlas, rng.monRNG(), rng.LaneRNG());
                     EntityAnimate m = new EntityAnimate(atlas, rng.monRNG(), rng.LaneRNG());
                     monsters.add(m);
                     m.draw(batch);
@@ -198,7 +192,6 @@ public class GamePlay implements Screen, InputProcessor {
                     spawncount++;
                 }
                 else{
-                    entityAnimate m = new entityAnimate(atlas, "Tongue", 0);
                     EntityAnimate m = new EntityAnimate(atlas, "Tongue", 0);
                     monsters.add(m);
                     m.draw(batch);
@@ -222,7 +215,6 @@ public class GamePlay implements Screen, InputProcessor {
         if (spawntimer >= 3f && MonsName.equals("STOP") == false) {
             MonsName = wave.summon();
             if (MonsName != "STOP") {
-                entityAnimate spwn = new entityAnimate(game.atlas, MonsName, rng.LaneRNG());
                 EntityAnimate spwn = new EntityAnimate(game.atlas, MonsName, rng.LaneRNG());
                 monsters.add(spwn);
                 spwn.draw(batch);
@@ -238,14 +230,11 @@ public class GamePlay implements Screen, InputProcessor {
 // รวมทุกอย่างที่จะต้อง sort
         renderOrder.clear();
         renderOrder.add(player);
-        for (entityAnimate m : monsters) {
         for (EntityAnimate m : monsters) {
             renderOrder.add(m);
         }
 // sort ตาม Y (ใคร Y มาก วาดก่อน)
         renderOrder.sort((a, b) -> {
-            float y1 = (a instanceof player_character) ? ((player_character) a).getPosition().y : ((entityAnimate) a).getPosition().y;
-            float y2 = (b instanceof player_character) ? ((player_character) b).getPosition().y : ((entityAnimate) b).getPosition().y;
             float y1 = (a instanceof Player_character) ? ((Player_character) a).getPosition().y : ((EntityAnimate) a).getPosition().y;
             float y2 = (b instanceof Player_character) ? ((Player_character) b).getPosition().y : ((EntityAnimate) b).getPosition().y;
             return Float.compare(y2, y1);
@@ -262,7 +251,6 @@ public class GamePlay implements Screen, InputProcessor {
         batch.end();
 
         Array<Bullet> BulletToRemove = new Array<>();
-        Array<entityAnimate> MonsToRemove = new Array<>();
         Array<EntityAnimate> MonsToRemove = new Array<>();
         for (Bullet b : bulletArray) {
             if(player.BulletType.equals("PiercingLaser")){
