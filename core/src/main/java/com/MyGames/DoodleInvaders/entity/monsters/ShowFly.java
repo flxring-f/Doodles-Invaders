@@ -1,7 +1,6 @@
 package com.MyGames.DoodleInvaders.entity.monsters;
 
 import com.MyGames.DoodleInvaders.Hitbox;
-import com.MyGames.DoodleInvaders.entity.data.Fly;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.g2d.Animation;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
@@ -20,8 +19,6 @@ public class ShowFly extends Monster {
     private Vector2 position;
     public Hitbox monBox;
 
-    public boolean isAlive = true;
-    public Fly data;
 
     public ShowFly(TextureAtlas atlas, float lane) {
         Array<TextureAtlas.AtlasRegion> frames = atlas.findRegions("Fly_walk");
@@ -55,7 +52,7 @@ public class ShowFly extends Monster {
         if (position.x < -width) {
             isMoving = false;
         } else {
-            position.x -= speed * (float)((100-slowness)/100) * delta * freeze;
+            position.x -= speed * ((100f-(float)slowness)/100f) * delta * freeze;
         }
         monBox.update(position.x,position.y);
     }

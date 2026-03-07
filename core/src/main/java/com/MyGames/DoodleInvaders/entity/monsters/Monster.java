@@ -9,6 +9,9 @@ public abstract class Monster {
     public int HP, DMG, Def_Speed, Weakness, burn = 0, XP,freeze = 1,slowness = 0;
     public float burnTimer = 0;
     public boolean isMoving = true;
+    public String type = "monster";
+    public boolean isAttack = false;
+    public boolean isAlive = true;
 
     public abstract void update(float delta);
 

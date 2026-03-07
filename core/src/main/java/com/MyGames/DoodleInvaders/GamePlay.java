@@ -1,5 +1,7 @@
 package com.MyGames.DoodleInvaders;
 
+import static com.MyGames.DoodleInvaders.Main.atlas;
+
 import com.MyGames.DoodleInvaders.entity.Tower;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Input;
@@ -37,9 +39,12 @@ public class GamePlay implements Screen, InputProcessor {
     private float spawntimer = 3f;
     private float bullettimer = 0f;
     private float newwavetimer = 5f;
+    private float bosstimer = 0f;
     private Wave wave = new Wave();
     private int currentWave = 0;
     private String MonsName = "";
+    private int spawncount = 0;
+    private boolean bossattack = false;
 
     private Array<Object> renderOrder;
     private Tower town;
@@ -119,6 +124,14 @@ public class GamePlay implements Screen, InputProcessor {
         }
         player.update(delta, checkWave);
         for (entityAnimate m : monsters) {
+            if(m.monster.type == "Boss"){
+                if(bossattack){
+                    m.monster.isAttack = true;
+                }
+                else{
+                    m.monster.isAttack = false;
+                }
+            }
             m.update(delta);
         }
         
@@ -148,17 +161,48 @@ public class GamePlay implements Screen, InputProcessor {
             newwavetimer = 0;
             wave.WaveRun = true;
             if (currentWave == 1) {
-                wave.startWave(0, 0, 0, 0, 0, 100);
+                wave.startWave(10, 10, 10, 0, 0, 0);
             } else if (currentWave == 2) {
                 wave.startWave(10, 10, 10, 5, 5, 5);
-            } else {
+            } else if (currentWave == 3){
+                wave.startBossWave();
+                entityAnimate boss = new entityAnimate(atlas, "Boss", 0);
+                boss.draw(batch);
+                monsters.add(boss);
+            }
+            else {
                 game.setScreen(new EndGameScreen(game, true));
+            }
+        }
+
+        if(wave.CheckBoss()){
+            if(!bossattack){
+                bosstimer += delta;    
+            }
+            if(bosstimer >= 3f){
+                if(spawncount != 5){
+                    entityAnimate m = new entityAnimate(atlas, rng.monRNG(), rng.LaneRNG());
+                    monsters.add(m);
+                    m.draw(batch);
+                    bosstimer = 0;
+                    spawncount++;
+                }
+                else{
+                    entityAnimate m = new entityAnimate(atlas, "Tongue", 0);
+                    monsters.add(m);
+                    m.draw(batch);
+                    bosstimer = 0;
+                    bossattack = true;
+                    spawncount = 0;
+                }
             }
         }
 
         if (wave.CheckRun()) {
             bullettimer += delta;
-            spawntimer += delta;
+            if(!wave.CheckBoss()){
+                spawntimer += delta;
+            }
         }
 
         if (spawntimer >= 3f && MonsName.equals("STOP") == false) {
@@ -198,6 +242,7 @@ public class GamePlay implements Screen, InputProcessor {
         }
 
         batch.end();
+
         Array<Bullet> BulletToRemove = new Array<>();
         Array<entityAnimate> MonsToRemove = new Array<>();
         for (Bullet b : bulletArray) {
@@ -206,16 +251,49 @@ public class GamePlay implements Screen, InputProcessor {
                     BulletToRemove.add(b);
                     player.setMP();
                     m.monster.HP -= b.damage * ((100 + m.monster.Weakness) / 100);
-                    // m.monster.getPosition().x += 80;
-                    // m.monster.isMoving = false;
-                    // m.monster.freeze = 0;
-                    // Runnable unfreeze = new Runnable() {
-                    //     public void run(){
-                    //         m.monster.freeze = 1;
-                    //         m.monster.isMoving = true;
-                    //     }
-                    // };
-                    // cd.startTimer(2, unfreeze);
+                    if(player.ActivatedElectric){
+                        if (rng.rand.nextFloat(100) <= 25) {
+                            m.monster.isMoving = false;
+                            m.monster.freeze = 0;
+                            Runnable unfreeze = new Runnable() {
+                                public void run(){
+                                    m.monster.freeze = 1;
+                                    m.monster.isMoving = true;
+                                }
+                            };
+                            cd.startTimer(2, unfreeze);
+                        }
+                    }
+                    if(player.ActivatedFlame){
+                        m.monster.burn += 10;
+                        Runnable onEnd = new Runnable() {
+                            public void run() {
+                                m.monster.burn -= 10;
+                            }
+                        };
+                        cd.startTimer(2, onEnd);
+                    }
+                    if(player.ActivatedFrost && m.monster.type != "Boss"){
+                        m.monster.slowness += 10;
+                        Runnable onEnd = new Runnable() {
+                            public void run() {
+                                m.monster.slowness -= 10;
+                            }
+                        };
+                        cd.startTimer(2, onEnd);
+                    }
+                    if(player.ActivatedPoison){
+                        m.monster.Weakness += 10;
+                        Runnable onEnd = new Runnable() {
+                            public void run() {
+                                m.monster.Weakness -= 10;
+                            }
+                        };
+                        cd.startTimer(2, onEnd);
+                    }
+                    if(player.ActivatedWind && m.monster.type != "Boss"){
+                        m.monster.getPosition().x += 80;
+                    }
                 }
             }
         }
@@ -223,7 +301,9 @@ public class GamePlay implements Screen, InputProcessor {
         for (entityAnimate m : monsters) {
             if (m.getHitbox().box.overlaps(town.dmgbox.box)) {
                 MonsToRemove.add(m);
-                wave.mon_died();
+                if(!wave.CheckBoss()){
+                    wave.mon_died();    
+                }
                 if(town.ShieldEnable){
                     town.ShieldEnable = false;
                     player.isGateActive = false;
@@ -284,9 +364,25 @@ public class GamePlay implements Screen, InputProcessor {
 
         for(entityAnimate m: monsters){
             if (m.monster.HP <= 0) {
-                MonsToRemove.add(m);
-                wave.mon_died();
-                player.setXP(m.monster.XP);
+                if(m.monster.type == "Boss"){
+                    wave.WaveBoss = false;
+                    wave.mon_died();
+                    MonsToRemove.add(m);
+                }
+                else if(m.monster.type == "Tongue"){
+                    m.monster.isAlive = false;
+                    if(m.monster.getPosition().x >= 1280){
+                        bossattack = false;
+                        MonsToRemove.add(m);
+                    }
+                }
+                else{
+                    MonsToRemove.add(m);
+                    if(!wave.CheckBoss()){
+                        wave.mon_died();
+                        player.setXP(m.monster.XP);
+                    }        
+                }
             }
         }
 
