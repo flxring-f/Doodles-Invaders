@@ -15,7 +15,7 @@ public class StatusUi {
         float mpWidth = (mp / (float) maxMp) * 300;
 
         float textX = 20;
-        float barX = 220;   // จุดเริ่มหลอดหลังตัวหนังสือ
+        float barX = 160;   // จุดเริ่มหลอดหลังตัวหนังสือ
 
         // TEXT
         batch.begin();
@@ -27,11 +27,11 @@ public class StatusUi {
         // HP BAR
         shapeRenderer.begin(ShapeRenderer.ShapeType.Filled);
         shapeRenderer.setColor(1, 0, 0, 1);
-        shapeRenderer.rect(barX, 1380, hpWidth, 20);
+        shapeRenderer.rect(barX, 1125, hpWidth, 20);
 
         // MP BAR
         shapeRenderer.setColor(0, 0, 1, 1);
-        shapeRenderer.rect(barX, 1320, mpWidth, 20);
+        shapeRenderer.rect(barX, 1075, mpWidth, 20);
         shapeRenderer.end();
 
         // กรอบ
