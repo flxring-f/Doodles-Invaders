@@ -276,12 +276,8 @@ public class GamePlay implements Screen, InputProcessor {
             
             
         }
-<<<<<<< HEAD
-        if (skillOverlay.isVisible()) {
-=======
         if (skillOverlay.isVisible()){
             skillOverlay.open();
->>>>>>> ea781515400c45efb8275f5d77b803f2724d907a
             return;
         }
         statusUi.drawUIPlayer(
