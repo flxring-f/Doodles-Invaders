@@ -199,7 +199,7 @@ public class player_character {
     }
 
     public void setMP() {
-        Gate_Skill += 50 * ((100 + Boost_Gate) / 100);
+        Gate_Skill += 10 * ((100 + Boost_Gate) / 100);
         if (Gate_Skill > 100) {
             Gate_Skill = 100;
         }

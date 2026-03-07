@@ -33,7 +33,7 @@ public class SelectSkill extends Table {
             cards[i].setTransform(true); // สำคัญ: เพื่อให้หมุนหรือขยาย (Scale) ได้
             cards[i].setOrigin(cards[i].getWidth() / 2, cards[i].getHeight() / 2); // ให้เด้งออกจากจุดศูนย์กลางการ์ด
             
-            this.add(cards[i]).size(200*scale,420*scale).pad(30).uniform(); 
+            this.add(cards[i]).pad(0).uniform(); 
         }
 
         random = new RNG();
