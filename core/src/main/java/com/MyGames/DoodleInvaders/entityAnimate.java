@@ -15,13 +15,11 @@ import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.graphics.g2d.TextureAtlas;
 import com.badlogic.gdx.math.Vector2;
 
-public class entityAnimate {
 public class EntityAnimate {
 
     Monster monster;
     boolean stop = false;
 
-    public entityAnimate(TextureAtlas atlas, String monsterName, float lane) {
     public EntityAnimate(TextureAtlas atlas, String monsterName, float lane) {
 
         switch (monsterName) {
