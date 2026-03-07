@@ -2,6 +2,7 @@ package com.MyGames.DoodleInvaders.entity.monsters;
 
 import com.MyGames.DoodleInvaders.Hitbox;
 import com.MyGames.DoodleInvaders.entity.data.Slime;
+import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.g2d.Animation;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.graphics.g2d.TextureAtlas;
@@ -65,7 +66,7 @@ public class ShowBigSlime extends Monster {
 
     @Override
     public void draw(SpriteBatch batch) {
-
+    batch.setColor(Color.WHITE);
         TextureRegion currentFrame
                 = walkAnimation.getKeyFrame(stateTime);
 

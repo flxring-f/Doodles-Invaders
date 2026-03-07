@@ -2,6 +2,7 @@ package com.MyGames.DoodleInvaders.entity.monsters;
 
 import com.MyGames.DoodleInvaders.Hitbox;
 import com.MyGames.DoodleInvaders.entity.data.Armadillo;
+import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.g2d.Animation;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.graphics.g2d.TextureAtlas;
@@ -62,13 +63,14 @@ public class ShowArmadillo extends Monster {
 
     @Override
     public void draw(SpriteBatch batch) {
-
+    batch.setColor(Color.WHITE);
         TextureRegion currentFrame = walkAnimation.getKeyFrame(stateTime);
 
         float width = currentFrame.getRegionWidth() * SCALE;
         float height = currentFrame.getRegionHeight() * SCALE;
 
         batch.draw(currentFrame, position.x, position.y, width, height);
+        
     }
 
     @Override

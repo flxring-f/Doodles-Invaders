@@ -12,6 +12,9 @@ import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
+import com.badlogic.gdx.scenes.scene2d.Group;
+import com.badlogic.gdx.scenes.scene2d.Stage;
+import com.badlogic.gdx.scenes.scene2d.ui.Table;
 import com.badlogic.gdx.utils.Array;
 import com.badlogic.gdx.utils.viewport.FitViewport;
 
@@ -46,6 +49,8 @@ public class GamePlay implements Screen, InputProcessor {
     private StatusUi statusUi;
     private BitmapFont font;
     public SkillHitbox Ult_Hitbox;
+    private SelectSkill skillOverlay;
+    protected Stage uiStage;
 
     public GamePlay(Main game) {
         this.game = game;
@@ -73,6 +78,7 @@ public class GamePlay implements Screen, InputProcessor {
         player = new player_character(town);
 
         monsters = new Array<>();
+        uiStage = new Stage();
 //==============================wave==============================================================
 
 //============================================================================================
@@ -88,6 +94,10 @@ public class GamePlay implements Screen, InputProcessor {
     public void render(float delta) {
         Gdx.gl.glClearColor(1, 1, 1, 1);
         Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT);
+        skillOverlay = new SelectSkill(skillId -> player.getCard(skillId));
+        skillOverlay.setVisible(false);
+        uiStage.addActor(skillOverlay);
+
 
         player.update(delta, checkWave);
         for (entityAnimate m : monsters) {
@@ -123,30 +133,22 @@ public class GamePlay implements Screen, InputProcessor {
             newwavetimer = 0;
             wave.WaveRun = true;
             if (currentWave == 1) {
-                wave.startWave(1, 1, 1, 0, 1, 1);
+                wave.startWave(10, 0, 0, 0, 0, 0);
             } else if (currentWave == 2) {
                 wave.startWave(0, 0, 0, 0, 1, 0);
             } else {
                 game.setScreen(new EndGameScreen(game, true));
             }
         }
-        if (showHitbox) {
-            shapeRenderer.setProjectionMatrix(camera.combined);
-            shapeRenderer.begin(ShapeRenderer.ShapeType.Line);
-            player.getHitbox().draw(shapeRenderer);
-            for (Bullet b : bulletArray) {
-                b.getHitbox().draw(shapeRenderer);
-            }
-            for (entityAnimate m : monsters) {
-                m.getHitbox().draw(shapeRenderer);
-            }
-            shapeRenderer.end();
-        }
+        
 
         if (wave.CheckRun()) {
             bullettimer += delta;
             spawntimer += delta;
         }
+        
+
+        
 
         if (spawntimer >= 3f && MonsName.equals("STOP") == false) {
             MonsName = wave.summon();
@@ -184,6 +186,8 @@ public class GamePlay implements Screen, InputProcessor {
             }
         }
 
+        
+        batch.end();
         Array<Bullet> BulletToRemove = new Array<>();
         Array<entityAnimate> MonsToRemove = new Array<>();
         for (Bullet b : bulletArray) {
@@ -270,16 +274,20 @@ public class GamePlay implements Screen, InputProcessor {
             }
         }
 
-        if (player.isLevelUp) {
-            game.setScreen(new SelectSkill(game, this));
-        }
+        
         bulletArray.removeAll(BulletToRemove, true);
         monsters.removeAll(MonsToRemove, true);
 
         MonsToRemove.clear();
         BulletToRemove.clear();
-        batch.end();
-
+        uiStage.act(delta);
+        uiStage.draw();
+        if (player.isLevelUp){
+            skillOverlay.setVisible(true);
+        }
+        if (skillOverlay.isVisible()){
+            return;
+        }
         statusUi.drawUIPlayer(
                 shapeRenderer,
                 batch,
@@ -290,6 +298,18 @@ public class GamePlay implements Screen, InputProcessor {
                 player.Max_Gate,
                 player.LV
         );
+        if (showHitbox) {
+            shapeRenderer.setProjectionMatrix(camera.combined);
+            shapeRenderer.begin(ShapeRenderer.ShapeType.Line);
+            player.getHitbox().draw(shapeRenderer);
+            for (Bullet b : bulletArray) {
+                b.getHitbox().draw(shapeRenderer);
+            }
+            for (entityAnimate m : monsters) {
+                m.getHitbox().draw(shapeRenderer);
+            }
+            shapeRenderer.end();
+        }
     }
 
     @Override

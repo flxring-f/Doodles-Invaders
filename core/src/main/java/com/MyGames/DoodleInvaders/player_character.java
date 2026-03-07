@@ -386,4 +386,7 @@ public class player_character {
             }
         }
     }
+    public void getCard(String name){
+
+    }
 }

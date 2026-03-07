@@ -2,6 +2,7 @@ package com.MyGames.DoodleInvaders.entity.monsters;
 
 import com.MyGames.DoodleInvaders.Hitbox;
 import com.MyGames.DoodleInvaders.entity.data.Snail;
+import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.g2d.Animation;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.graphics.g2d.TextureAtlas;
@@ -63,7 +64,7 @@ public class ShowSnail extends Monster {
 
     @Override
     public void draw(SpriteBatch batch) {
-
+        batch.setColor(Color.WHITE);
         TextureRegion currentFrame
                 = walkAnimation.getKeyFrame(stateTime);
 
@@ -71,6 +72,7 @@ public class ShowSnail extends Monster {
         float height = currentFrame.getRegionHeight() * SCALE;
 
         batch.draw(currentFrame, position.x, position.y, width, height);
+
     }
 
     @Override
