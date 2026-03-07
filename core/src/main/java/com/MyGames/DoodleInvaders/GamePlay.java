@@ -147,9 +147,9 @@ public class GamePlay implements Screen, InputProcessor {
             newwavetimer = 0;
             wave.WaveRun = true;
             if (currentWave == 1) {
-                wave.startWave(20, 0, 0, 0, 0, 0);
+                wave.startWave(0, 0, 0, 0, 0, 100);
             } else if (currentWave == 2) {
-                wave.startWave(0, 0, 0, 0, 1, 0);
+                wave.startWave(10, 10, 10, 5, 5, 5);
             } else {
                 game.setScreen(new EndGameScreen(game, true));
             }
@@ -215,11 +215,6 @@ public class GamePlay implements Screen, InputProcessor {
                     //     }
                     // };
                     // cd.startTimer(2, unfreeze);
-                    if (m.monster.HP <= 0) {
-                        MonsToRemove.add(m);
-                        wave.mon_died();
-                        player.setXP(m.monster.XP);
-                    }
                 }
             }
         }
@@ -282,11 +277,15 @@ public class GamePlay implements Screen, InputProcessor {
                 if (m.monster.burnTimer >= 1f) {
                     m.monster.burnTimer = 0;
                     m.monster.HP -= m.monster.burn;
-                    if (m.monster.HP <= 0) {
-                        MonsToRemove.add(m);
-                        wave.mon_died();
-                    }
                 }
+            }
+        }
+
+        for(entityAnimate m: monsters){
+            if (m.monster.HP <= 0) {
+                MonsToRemove.add(m);
+                wave.mon_died();
+                player.setXP(m.monster.XP);
             }
         }
 

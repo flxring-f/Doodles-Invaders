@@ -31,7 +31,7 @@ public class player_character {
 
     int Boost_Damage, Weakness, StunChance, Burn, Knockback, Slow, Boost_Firerate, Boost_Speed;
     String BulletType;
-    String Name_Gate = "Minigun_Spell";
+    String Name_Gate = "AcornNuke";
     String[] SkillData;
     boolean ActivatedPoison, ActivatedFrost, ActivatedFlame, ActivatedWind, ActivatedElectric, isLevelUp;
     float shootTimer = 0f;
@@ -248,52 +248,6 @@ public class player_character {
         }
     }
 
-    public void Common(String x) {
-        if (x.equals("SpeedBoost")) {
-            setSpeed();
-        } else if (x.equals("Firerate_Boost")) {
-            setFirerate();
-        } else {
-            setDamage();
-        }
-    }
-
-    public void Rare(String x) {
-        if (x.equals("Base_HP_Up")) {
-            setMaxHP();
-        } else if (x.equals("EXP_Boost")) {
-            setBoostXP();
-        } else {
-            setBoostGate();
-        }
-    }
-
-    public void Epic(String x) {
-        if (x.equals("Poison_Magic")) {
-            Poison();
-        } else if (x.equals("Frost_Magic")) {
-            Frost();
-        } else if (x.equals("Flame_Magic")) {
-            Burn();
-        } else if (x.equals("Wind_Magic")) {
-            Wind();
-        } else {
-            Electric();
-        }
-    }
-
-    public void Legendary(String x) {
-        if (x.equals("ThunderBall")) {
-            Base_DMG = 15;
-        } else if (x.equals("PiercingLaser")) {
-            Base_DMG = 5;
-            FireRate = 0.5f;
-        } else {
-            Base_DMG = 30;
-            FireRate = 1.5f;
-        }
-    }
-
     public void changeGate(String gate) {
         this.Name_Gate = gate;
         isGateActive = false;
@@ -414,7 +368,53 @@ public class player_character {
             }
         }
     }
-    public void getCard(String name){
-
+    public void getCard(String x){
+        if (x.equals("Speed_Boost")) {
+            setSpeed();
+        } 
+        else if (x.equals("Firerate_Boost")) {
+            setFirerate();
+        } 
+        else if(x.equals("Damage_Boost")){
+            setDamage();
+        }
+        else if (x.equals("Base_HP_Up")) {
+            setMaxHP();
+        } 
+        else if (x.equals("EXP_Boost")) {
+            setBoostXP();
+        } 
+        else if(x.equals("GateSkill_Boost")){
+            setBoostGate();
+        }
+        else if (x.equals("Poison_Magic")) {
+            Poison();
+        } 
+        else if (x.equals("Frost_Magic")) {
+            Frost();
+        } 
+        else if (x.equals("Flame_Magic")) {
+            Burn();
+        } 
+        else if (x.equals("Wind_Magic")) {
+            Wind();
+        } 
+        else if(x.equals("Electric_Magic")){
+            Electric();
+        }
+        else if (x.equals("ThunderBall")) {
+            Base_DMG = 15;
+        } 
+        else if (x.equals("PiercingLaser")) {
+            Base_DMG = 5;
+            FireRate = 0.5f;
+        } 
+        else if(x.equals("ExplosionMagic")){
+            Base_DMG = 30;
+            FireRate = 1.5f;
+        }
+        else{
+            changeGate(x);
+        }
     }
 }
