@@ -8,7 +8,7 @@ import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.utils.Array;
 
-public class player_character {
+public class Player_character {
 
     private Texture[] frames_walk_atk = new Texture[3];
     private Texture[] frames_walk = new Texture[3];
@@ -39,7 +39,7 @@ public class player_character {
     public boolean gate_hitbox_made = false;
     public SkillHitbox Ult_Hitbox;
 
-    public player_character(Tower town) {
+    public Player_character(Tower town) {
         for (int i = 0; i < 3; i++) {
             frames_walk[i] = new Texture("player/OC_walk" + (i + 1) + ".png");
             frames_walk_atk[i] = new Texture("player/OC_walk-atk" + (i + 1) + ".png");
