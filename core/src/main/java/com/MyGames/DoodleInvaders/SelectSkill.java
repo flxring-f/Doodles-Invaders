@@ -2,9 +2,11 @@
 
 package com.MyGames.DoodleInvaders;
 
+import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import com.badlogic.gdx.math.Interpolation;
+import com.badlogic.gdx.scenes.scene2d.Action;
 import com.badlogic.gdx.scenes.scene2d.actions.Actions;
 import com.badlogic.gdx.scenes.scene2d.ui.Table;
 import com.badlogic.gdx.scenes.scene2d.utils.TextureRegionDrawable;
@@ -24,10 +26,7 @@ public class SelectSkill extends Table {
         this.listener = listener;
         this.setFillParent(true);
         this.setVisible(false);
-        this.center(); // จัดทุกอย่างให้อยู่กลางหน้าจอ
-
-        // 2. สร้างการ์ดและจัดวางให้ตรงกับตำแหน่งดอกไม้
-        // ใช้ pad เพื่อเว้นระยะให้ตรงกับสัญลักษณ์ในภาพ (ปรับตัวเลข pad ได้ตามความเหมาะสมของขนาดจอ)
+        this.center();
         for (int i = 0; i < 3; i++) {
             cards[i] = new CardUI();
             cards[i].setTransform(true); // สำคัญ: เพื่อให้หมุนหรือขยาย (Scale) ได้
@@ -53,6 +52,8 @@ public class SelectSkill extends Table {
 
             // อัปเดตข้อมูลการ์ด
             cards[i].updateData(skill[i], () -> {
+                GamePlay.isGamePaused = false;
+                this.setVisible(false);
                 this.close();
                 listener.onSkillPicked(skill[index]);
             });
@@ -66,10 +67,11 @@ public class SelectSkill extends Table {
     }
 
     private void close() {
-        // ก่อนปิด ให้ย่อตัวลงแล้วค่อยหายไป
         this.addAction(Actions.sequence(
-            Actions.fadeOut(0.2f),
-            Actions.run(() -> this.setVisible(false))
-        ));
-    }
+        Actions.fadeOut(0.2f),
+        Actions.run(() -> {
+            this.setVisible(false);
+        })
+    ));
+}
 }

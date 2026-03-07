@@ -7,6 +7,8 @@ import com.MyGames.DoodleInvaders.entity.monsters.ShowFly;
 import com.MyGames.DoodleInvaders.entity.monsters.ShowMosquito;
 import com.MyGames.DoodleInvaders.entity.monsters.ShowSlime;
 import com.MyGames.DoodleInvaders.entity.monsters.ShowSnail;
+import com.badlogic.gdx.Gdx;
+import com.badlogic.gdx.graphics.GL20;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.graphics.g2d.TextureAtlas;
 import com.badlogic.gdx.math.Vector2;
@@ -14,6 +16,7 @@ import com.badlogic.gdx.math.Vector2;
 public class entityAnimate {
 
     Monster monster;
+    boolean stop = false;
 
     public entityAnimate(TextureAtlas atlas, String monsterName, float lane) {
 
@@ -49,6 +52,9 @@ public class entityAnimate {
     }
 
     public void update(float delta) {
+        if (GamePlay.isGamePaused){
+            return;
+        }
         monster.update(delta);
     }
 
@@ -62,5 +68,4 @@ public class entityAnimate {
 
     public void dispose() {
     }
-
 }

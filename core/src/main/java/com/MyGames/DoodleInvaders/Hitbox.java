@@ -11,6 +11,9 @@ public class Hitbox {
         box = new Rectangle(x,y,w,h);
     }
     public void update(float x,float y){
+        if (GamePlay.isGamePaused){
+            return;
+        }
         box.setPosition(x,y);
     }
     public void draw(ShapeRenderer shapeRenderer) {

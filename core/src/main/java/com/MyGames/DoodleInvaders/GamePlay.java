@@ -3,6 +3,7 @@ package com.MyGames.DoodleInvaders;
 import com.MyGames.DoodleInvaders.entity.Tower;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Input;
+import com.badlogic.gdx.InputMultiplexer;
 import com.badlogic.gdx.InputProcessor;
 import com.badlogic.gdx.Screen;
 import com.badlogic.gdx.audio.Music;
@@ -15,6 +16,7 @@ import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
 import com.badlogic.gdx.scenes.scene2d.Stage;
 import com.badlogic.gdx.utils.Array;
 import com.badlogic.gdx.utils.viewport.FitViewport;
+import com.badlogic.gdx.utils.viewport.ScreenViewport;
 
 public class GamePlay implements Screen, InputProcessor {
 
@@ -49,6 +51,7 @@ public class GamePlay implements Screen, InputProcessor {
     public SkillHitbox Ult_Hitbox;
     private SelectSkill skillOverlay;
     protected Stage uiStage;
+    public static boolean isGamePaused = false;
 
     public GamePlay(Main game) {
         this.game = game;
@@ -56,7 +59,9 @@ public class GamePlay implements Screen, InputProcessor {
 
     @Override
     public void show() {
-        Gdx.input.setInputProcessor(this);
+        InputMultiplexer multiplexer = new InputMultiplexer();
+        
+        
 //Atlas Debug
 //==========================================================================
         // for (TextureAtlas.AtlasRegion r : game.atlas.getRegions()) {
@@ -65,7 +70,6 @@ public class GamePlay implements Screen, InputProcessor {
 //==========================================================================
         renderOrder = new Array<>();
         statusUi = new StatusUi();
-
         backgroundMusic = Gdx.audio.newMusic(Gdx.files.internal("sound/Main_Theme.mp3"));
         backgroundMusic.setLooping(true);
         backgroundMusic.setVolume(0.6f);
@@ -76,38 +80,55 @@ public class GamePlay implements Screen, InputProcessor {
         player = new player_character(town);
 
         monsters = new Array<>();
-        uiStage = new Stage();
+        uiStage = new Stage(new ScreenViewport());
 //==============================wave==============================================================
-
+        skillOverlay = new SelectSkill(skillId ->{
+        player.getCard(skillId);
+        isGamePaused = false;
+        });
+        skillOverlay.setVisible(false);
+        uiStage.addActor(skillOverlay);
 //============================================================================================
+        mainTexture = new Texture("maps/battle_area.JPG");
         batch = game.batch;
         shapeRenderer = new ShapeRenderer();
         camera = new OrthographicCamera();
         viewport = new FitViewport(1280, 720, camera);
-
-        mainTexture = new Texture("maps/battle_area.JPG");
+        multiplexer.addProcessor(uiStage);
+        multiplexer.addProcessor(this);
+        Gdx.input.setInputProcessor(multiplexer);
+        
     }
 
     @Override
     public void render(float delta) {
         Gdx.gl.glClearColor(1, 1, 1, 1);
         Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT);
-        skillOverlay = new SelectSkill(skillId -> player.getCard(skillId));
-        skillOverlay.setVisible(false);
-        uiStage.addActor(skillOverlay);
 
+        if (GamePlay.isGamePaused){
+            uiStage.act(delta);
+            uiStage.draw();
+            System.out.println("Rendering Game...");
+            return;
+        }
+        if (player.isLevelUp) {
+            skillOverlay.open();
+            GamePlay.isGamePaused = true;
+            player.isLevelUp = false;
+            
+        }
         player.update(delta, checkWave);
         for (entityAnimate m : monsters) {
             m.update(delta);
         }
-
+        
         camera.update();
         batch.setProjectionMatrix(camera.combined);
 
         batch.begin();
 
         batch.draw(mainTexture, 0, 0, viewport.getWorldWidth(), viewport.getWorldHeight());
-
+        
         // for (entityAnimate m : monsters) {
         //     m.draw(batch);
         //     m.update(delta);
@@ -277,16 +298,9 @@ public class GamePlay implements Screen, InputProcessor {
         BulletToRemove.clear();
         uiStage.act(delta);
         uiStage.draw();
-        if (player.isLevelUp) {
-            skillOverlay.setVisible(true);
-            player.isLevelUp = false;
-            
-            
-        }
-        if (skillOverlay.isVisible()){
-            skillOverlay.open();
-            return;
-        }
+        
+        
+        
         statusUi.drawUIPlayer(
                 shapeRenderer,
                 batch,
