@@ -208,8 +208,14 @@ public class GamePlay implements Screen, InputProcessor {
             if (m.getHitbox().box.overlaps(town.dmgbox.box)) {
                 MonsToRemove.add(m);
                 wave.mon_died();
-                town.Health -= m.monster.DMG;
-                System.out.println(town.Health);
+                if(town.ShieldEnable){
+                    town.ShieldEnable = false;
+                    player.isGateActive = false;
+                }
+                else{
+                    town.Health -= m.monster.DMG;    
+                }
+                
                 if (town.Health <= 0) {
                     game.setScreen(new EndGameScreen(game, false));
                 }
@@ -258,6 +264,7 @@ public class GamePlay implements Screen, InputProcessor {
                     m.monster.HP -= m.monster.burn;
                     if (m.monster.HP <= 0) {
                         MonsToRemove.add(m);
+                        wave.mon_died();
                     }
                 }
             }
