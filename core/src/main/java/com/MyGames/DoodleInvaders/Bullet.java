@@ -14,6 +14,7 @@ public class Bullet {
     public TextureAtlas.AtlasRegion ammo;
     public Hitbox ammobox;
     public boolean active = true;
+    private boolean stop;
 
     public Bullet(float x, float y, float dmg) {
         ammo = Main.atlas.findRegion("MagicNormal");
@@ -28,6 +29,9 @@ public class Bullet {
     }
 
     public void update(float delta) {
+        if (GamePlay.isGamePaused){
+            return;
+        }
         position.x += speed * delta;
         ammobox.update(position.x, position.y);
         if (position.x > Gdx.graphics.getWidth()) {

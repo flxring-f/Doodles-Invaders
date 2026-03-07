@@ -11,7 +11,7 @@ public class CardUI extends Table {
     private Image iconImage;
     public CardUI() {
         iconImage = new Image();
-        this.add(iconImage).size(435).pad(-30).padBottom(75).row();
+        this.add(iconImage).size(550).pad(-30).padBottom(75).row();
         
     }
     public void updateData(String nameSkill,Runnable onClick) {
