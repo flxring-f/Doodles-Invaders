@@ -1,60 +1,75 @@
+
+
 package com.MyGames.DoodleInvaders;
 
-import com.badlogic.gdx.Screen; 
-import com.badlogic.gdx.Game;
-import com.badlogic.gdx.Gdx; 
-import com.badlogic.gdx.graphics.GL20; 
-import com.badlogic.gdx.graphics.OrthographicCamera;
 import com.badlogic.gdx.graphics.Texture;
-import com.badlogic.gdx.graphics.g2d.SpriteBatch; 
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
-import com.badlogic.gdx.scenes.scene2d.Actor;
-import com.badlogic.gdx.scenes.scene2d.Stage;
+import com.badlogic.gdx.math.Interpolation;
 import com.badlogic.gdx.scenes.scene2d.actions.Actions;
-import com.badlogic.gdx.scenes.scene2d.ui.ImageButton;
 import com.badlogic.gdx.scenes.scene2d.ui.Table;
-import com.badlogic.gdx.scenes.scene2d.utils.ChangeListener;
 import com.badlogic.gdx.scenes.scene2d.utils.TextureRegionDrawable;
-import com.badlogic.gdx.utils.ScreenUtils;
-import com.badlogic.gdx.utils.viewport.FitViewport;
 
-public class SelectSkill extends Table{ //เรียกใช้objตัวนี้เมื่อxpเต็ม
-    //classนี้จะเป็นหน้าจอที่ให้เราเลือกสกิลที่จะใช้ในเกมเราจะสร้างobjectนี้ขึ้นมาเพื่อแสดงผลว่าเราเลือกสกิลอะไรและเมื่อเลือกแล้วจะกลับไปที่GamePlayเพื่อใช้สกิลที่เราเลือก
+public class SelectSkill extends Table {
     private CardUI[] cards = new CardUI[3];
     private RNG random;
     private SkillSelectionListener listener;
-    private String skill[];
+    private String[] skill;
+    private float scale = 3.0f;
 
-    public SelectSkill(SkillSelectionListener listener){
+    public SelectSkill(SkillSelectionListener listener) {
+        // 1. ตั้งค่าพื้นหลัง
         Texture backgroundTexture = new Texture("ui/chooseskillbackground.png");
         this.setBackground(new TextureRegionDrawable(new TextureRegion(backgroundTexture)));
+        
         this.listener = listener;
-        this.setFillParent(true); // ให้เต็มหน้าจอ
+        this.setFillParent(true);
         this.setVisible(false);
+        this.center(); // จัดทุกอย่างให้อยู่กลางหน้าจอ
 
+        // 2. สร้างการ์ดและจัดวางให้ตรงกับตำแหน่งดอกไม้
+        // ใช้ pad เพื่อเว้นระยะให้ตรงกับสัญลักษณ์ในภาพ (ปรับตัวเลข pad ได้ตามความเหมาะสมของขนาดจอ)
         for (int i = 0; i < 3; i++) {
             cards[i] = new CardUI();
-            this.add(cards[i]).pad(20); // ใส่ระยะห่างระหว่างการ์ด
+            cards[i].setTransform(true); // สำคัญ: เพื่อให้หมุนหรือขยาย (Scale) ได้
+            cards[i].setOrigin(cards[i].getWidth() / 2, cards[i].getHeight() / 2); // ให้เด้งออกจากจุดศูนย์กลางการ์ด
+            
+            this.add(cards[i]).size(200*scale,420*scale).pad(30).uniform(); 
         }
+
         random = new RNG();
         skill = new String[3];
     }
+
     public void open() {
-        for (int i = 0;i<3;i++){
-            skill[i] = random.CardRNG();
-        }
-        for(int j = 0;j<3;j++){
-            int k = j;
-        cards[0].updateData(skill[k], () -> {
-                this.close(); // ปิดหน้าต่างตัวเองเมื่อเลือกเสร็จ
-                listener.onSkillPicked(skill[k]); // ส่งข้อมูลกลับไปหาเกมหลัก
-            });
-        }
         this.setVisible(true);
-        this.addAction(Actions.fadeIn(0.3f));
+        this.getColor().a = 0;
+        
+        // Fade in พื้นหลัง
+        this.addAction(Actions.fadeIn(0.2f));
+
+        for (int i = 0; i < 3; i++) {
+            skill[i] = random.CardRNG();
+            final int index = i;
+
+            // อัปเดตข้อมูลการ์ด
+            cards[i].updateData(skill[i], () -> {
+                this.close();
+                listener.onSkillPicked(skill[index]);
+            });
+
+            // --- ส่วนของ Animation การ "เด้ง" ขึ้นมา ---
+            cards[i].setScale(0); // เริ่มต้นจากขนาด 0 (มองไม่เห็น)
+            cards[i].addAction(Actions.delay(0.1f * i, // ให้การ์ดเด้งขึ้นมาทีละใบ (เรียงกัน)
+                Actions.scaleTo(1f, 1f, 0.5f, Interpolation.swingOut) // Effect เด้งแบบ Swing
+            ));
+        }
     }
+
     private void close() {
-        this.setVisible(false);
+        // ก่อนปิด ให้ย่อตัวลงแล้วค่อยหายไป
+        this.addAction(Actions.sequence(
+            Actions.fadeOut(0.2f),
+            Actions.run(() -> this.setVisible(false))
+        ));
     }
 }
-

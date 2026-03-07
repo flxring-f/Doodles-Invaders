@@ -209,7 +209,7 @@ public class GamePlay implements Screen, InputProcessor {
                     if (m.monster.HP <= 0) {
                         MonsToRemove.add(m);
                         wave.mon_died();
-                        // player.setXP(m.monster.XP);
+                        player.setXP(m.monster.XP);
                     }
                 }
             }
@@ -284,8 +284,12 @@ public class GamePlay implements Screen, InputProcessor {
         uiStage.draw();
         if (player.isLevelUp){
             skillOverlay.setVisible(true);
+            player.isLevelUp = false;
+            
+            
         }
         if (skillOverlay.isVisible()){
+            skillOverlay.open();
             return;
         }
         statusUi.drawUIPlayer(

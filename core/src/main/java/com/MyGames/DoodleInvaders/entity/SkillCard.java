@@ -1,7 +1,7 @@
 package com.MyGames.DoodleInvaders.entity;
 
 public class SkillCard {
-    public final String[]Common = {"SpeedBoost","Firerate_Boost","Damage_Boost"};
+    public final String[]Common = {"Speed_Boost","Firerate_Boost","Damage_Boost"};
     public final String[]CommonGate = {"EnchantedMagic","Minigun_Spell","Base_Regen"};
     public final String[]Rare = {"Base_HP_Up","EXP_Boost","GateSkill_Boost"};
     public final String[]RareGate = {"Shock_Wave","Adrenaline_Rush","Base_Shield"};
