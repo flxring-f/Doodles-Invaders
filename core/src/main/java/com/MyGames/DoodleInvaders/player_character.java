@@ -31,7 +31,7 @@ public class player_character {
 
     int Boost_Damage, Weakness, StunChance, Burn, Knockback, Slow, Boost_Firerate, Boost_Speed;
     String BulletType;
-    String Name_Gate;
+    String Name_Gate = "AdminPower";
     String[] SkillData;
     boolean ActivatedPoison, ActivatedFrost, ActivatedFlame, ActivatedWind, ActivatedElectric, isLevelUp;
     float shootTimer = 0f;
@@ -199,7 +199,7 @@ public class player_character {
     }
 
     public void setMP() {
-        Gate_Skill += 10 * ((100 + Boost_Gate) / 100);
+        Gate_Skill += 50 * ((100 + Boost_Gate) / 100);
         if (Gate_Skill > 100) {
             Gate_Skill = 100;
         }
@@ -306,6 +306,8 @@ public class player_character {
                 Runnable onEnd = new Runnable() {
                     public void run(){
                         Boost_Damage -= 100;
+                        Gate_Skill -= 100;
+                        isGateActive = false;
                     }
                 };
                 cd.startTimer(5, onEnd);
@@ -357,6 +359,8 @@ public class player_character {
             if(Name_Gate.equals("Tornado")){
                 gate_hitbox_made = true;
                 Ult_Hitbox = new SkillHitbox(275, 0, 1280, 450, 0, 0, 0, 0, 0,250);
+                Gate_Skill -= 100;
+                isGateActive = false;
             }
             if(Name_Gate.equals("ThunderStorm")){
                 gate_hitbox_made = true;
@@ -373,6 +377,12 @@ public class player_character {
             if(Name_Gate.equals("LightningBeam")){
                 gate_hitbox_made = true;
                 Ult_Hitbox = new SkillHitbox(275, 0, 1280, 450, (Base_DMG * ((100 + Boost_Damage) / 100))*3, 0, 0, 100, 0,0);
+            }
+            if(Name_Gate.equals("AdminPower")){
+                gate_hitbox_made = true;
+                Ult_Hitbox = new SkillHitbox(275, 0, 1280, 450, 0, 0, 0, 50, 0,0);
+                Gate_Skill -= 100;
+                isGateActive = false;
             }
         }
     }

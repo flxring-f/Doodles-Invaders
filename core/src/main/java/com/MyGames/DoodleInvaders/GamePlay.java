@@ -123,7 +123,7 @@ public class GamePlay implements Screen, InputProcessor {
             newwavetimer = 0;
             wave.WaveRun = true;
             if (currentWave == 1) {
-                wave.startWave(0, 0, 0, 0, 0, 5);
+                wave.startWave(20, 0, 0, 0, 0, 0);
             } else if (currentWave == 2) {
                 wave.startWave(0, 0, 0, 0, 1, 0);
             } else {
@@ -191,7 +191,7 @@ public class GamePlay implements Screen, InputProcessor {
                 if (b.ammobox.box.overlaps(m.getHitbox().box)) {
                     BulletToRemove.add(b);
                     player.setMP();
-                    m.monster.HP -= b.damage;
+                    m.monster.HP -= b.damage * ((100+m.monster.Weakness)/100);
                     // m.monster.getPosition().x += 80;
                     // m.monster.isMoving = false;
                     // m.monster.freeze = 0;
@@ -205,7 +205,7 @@ public class GamePlay implements Screen, InputProcessor {
                     if (m.monster.HP <= 0) {
                         MonsToRemove.add(m);
                         wave.mon_died();
-                        player.setXP(m.monster.XP);
+                        // player.setXP(m.monster.XP);
                     }
                 }
             }
@@ -229,7 +229,43 @@ public class GamePlay implements Screen, InputProcessor {
                 if(Ult_Hitbox.box.overlaps(m.getHitbox().box)){
                     m.monster.HP -= Ult_Hitbox.dmg;
                     m.monster.Weakness += Ult_Hitbox.weakness;
+                    m.monster.slowness += Ult_Hitbox.slowness;
+                    m.monster.burn += Ult_Hitbox.burn_damage;
+                    if(rng.rand.nextFloat(100) <= Ult_Hitbox.stun_chance){
+                        m.monster.isMoving = false;
+                        m.monster.freeze = 0;
+                    }
                     m.monster.getPosition().x += Ult_Hitbox.knockback_pixel;
+
+                    Runnable onEnd = new Runnable() {
+                        public void run(){
+                            m.monster.Weakness -= Ult_Hitbox.weakness;
+                            m.monster.slowness -= Ult_Hitbox.slowness;
+                            m.monster.burn -= Ult_Hitbox.burn_damage;
+                        }
+                    };
+                    Runnable onEndStun = new Runnable() {
+                        public void run(){
+                            m.monster.isMoving = true;
+                            m.monster.freeze = 1;
+                        }
+                    };
+                    cd.startTimer(5, onEnd);
+                    cd.startTimer(2, onEndStun);
+                }
+            }
+            player.gate_hitbox_made = false;
+        }
+
+        for(entityAnimate m:monsters){
+            if(m.monster.burn != 0){
+                m.monster.burnTimer += delta;
+                if(m.monster.burnTimer >= 1f){
+                    m.monster.burnTimer = 0;
+                    m.monster.HP -= m.monster.burn;
+                    if(m.monster.HP <= 0){
+                        MonsToRemove.add(m);
+                    }
                 }
             }
         }
@@ -292,6 +328,9 @@ public class GamePlay implements Screen, InputProcessor {
         }
         if (keycode == Input.Keys.D) {
             showHitbox = !showHitbox;
+        }
+        if (keycode == Input.Keys.Z){
+            player.UseSkill();
         }
         return true;
     }

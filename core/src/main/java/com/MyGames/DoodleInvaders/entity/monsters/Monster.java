@@ -6,7 +6,8 @@ import com.badlogic.gdx.math.Vector2;
 
 public abstract class Monster {
 
-    public int HP, DMG, Def_Speed, Weakness, burn, XP,freeze = 1;
+    public int HP, DMG, Def_Speed, Weakness, burn = 0, XP,freeze = 1,slowness = 0;
+    public float burnTimer = 0;
     public boolean isMoving = true;
 
     public abstract void update(float delta);
