@@ -56,7 +56,7 @@ public class ShowSnail extends Monster {
         if (position.x < -width) {
             isMoving = false;
         } else {
-            position.x -= speed * delta;
+            position.x -= speed * ((100-slowness)/100) * delta * freeze;
         }
         monBox.update(position.x,position.y);
 
