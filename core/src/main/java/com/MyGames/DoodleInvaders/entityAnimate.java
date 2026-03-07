@@ -3,10 +3,12 @@ package com.MyGames.DoodleInvaders;
 import com.MyGames.DoodleInvaders.entity.monsters.Monster;
 import com.MyGames.DoodleInvaders.entity.monsters.ShowArmadillo;
 import com.MyGames.DoodleInvaders.entity.monsters.ShowBigSlime;
+import com.MyGames.DoodleInvaders.entity.monsters.ShowBoss;
 import com.MyGames.DoodleInvaders.entity.monsters.ShowFly;
 import com.MyGames.DoodleInvaders.entity.monsters.ShowMosquito;
 import com.MyGames.DoodleInvaders.entity.monsters.ShowSlime;
 import com.MyGames.DoodleInvaders.entity.monsters.ShowSnail;
+import com.MyGames.DoodleInvaders.entity.monsters.ShowTongue;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.GL20;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
@@ -40,7 +42,12 @@ public class EntityAnimate {
             case "Snail":
                 monster = new ShowSnail(atlas, lane);
                 break;
-
+            case "Boss":
+                monster = new ShowBoss(atlas, 0);
+                break;
+            case "Tongue":
+                monster = new ShowTongue(atlas, 0);
+                break;
             default:
                 monster = new ShowBigSlime(atlas, lane);
                 break;

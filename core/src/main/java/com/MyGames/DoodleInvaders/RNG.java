@@ -109,4 +109,26 @@ public class RNG {
     public float numRNG(){
         return rand.nextFloat(450);
     }
+
+    public String monRNG(){
+        int num = rand.nextInt(6);
+        if(num == 0){
+            return "Slime";
+        }
+        else if(num == 1){
+            return "Fly";
+        }
+        else if(num == 2){
+            return "Snail";
+        }
+        else if(num == 3){
+            return "Mosquito";
+        }
+        else if(num == 4){
+            return "Armadillo";
+        }
+        else{
+            return "BigSlime";
+        }
+    }
 }

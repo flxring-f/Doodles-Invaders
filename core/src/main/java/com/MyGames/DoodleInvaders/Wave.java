@@ -11,8 +11,9 @@ public class Wave {
     private String[] MonsterList;
     private int Slime_n, Fly_n, Snail_n, Mosq_n, Big_Slime_n, Arma_n;
     private int mon_n;
-    private int mon_left;
+    private int mon_left = 0;
     private int current;
+    public boolean WaveBoss = false;
 
     public void startWave(int sl, int fl, int sn, int mq, int bsl, int ar) {
         Slime_n = sl;
@@ -47,7 +48,12 @@ public class Wave {
     }
 
     public void startBossWave() {
+        mon_left += 1;
+        WaveBoss = true;
+    }
 
+    public boolean CheckBoss(){
+        return WaveBoss;
     }
 
     public boolean CheckRun(){

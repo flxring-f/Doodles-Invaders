@@ -1,7 +1,6 @@
 package com.MyGames.DoodleInvaders.entity.monsters;
 
 import com.MyGames.DoodleInvaders.Hitbox;
-import com.MyGames.DoodleInvaders.entity.data.Slime;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.g2d.Animation;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
@@ -20,8 +19,6 @@ public class ShowSlime extends Monster {
 
     private Vector2 position;
 
-    public boolean isAlive = true;
-    public Slime data;
 
     public Hitbox monBox;
 
@@ -39,7 +36,6 @@ public class ShowSlime extends Monster {
         walkAnimation = new Animation<>(0.3f, frames, Animation.PlayMode.LOOP);
 
         position = new Vector2(1280, lane);
-        data = new Slime();
 
         monBox = new Hitbox(position.x, position.y, frames.get(0).getRegionWidth() * SCALE, frames.get(0).getRegionHeight() * SCALE);
     }
@@ -58,7 +54,7 @@ public class ShowSlime extends Monster {
         if (position.x < -width) {
             isMoving = false;
         } else {
-            position.x -= speed * (float)((100-slowness)/100) * delta * freeze;
+            position.x -= speed * ((100f-(float)slowness)/100f) * delta * freeze;
         }
         monBox.update(position.x, position.y);
     }

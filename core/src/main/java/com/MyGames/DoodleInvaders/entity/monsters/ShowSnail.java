@@ -1,7 +1,6 @@
 package com.MyGames.DoodleInvaders.entity.monsters;
 
 import com.MyGames.DoodleInvaders.Hitbox;
-import com.MyGames.DoodleInvaders.entity.data.Snail;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.g2d.Animation;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
@@ -20,8 +19,6 @@ public class ShowSnail extends Monster {
 
     private Vector2 position;
 
-    public boolean isAlive = true;
-    public Snail data;
     public Hitbox monBox;
 
     public ShowSnail(TextureAtlas atlas, float lane) {
@@ -56,7 +53,7 @@ public class ShowSnail extends Monster {
         if (position.x < -width) {
             isMoving = false;
         } else {
-            position.x -= speed * (float)((100-slowness)/100) * delta * freeze;
+            position.x -= speed * ((100f-(float)slowness)/100f) * delta * freeze;
         }
         monBox.update(position.x,position.y);
 
