@@ -13,7 +13,7 @@ public class ShowSlime extends Monster {
 
     private Animation<TextureRegion> walkAnimation;
 
-    private float stateTime = 5f;
+    private float stateTime = 0f;
     private final float SCALE = 0.05f;
     private float speed = 200f;
 
@@ -35,7 +35,7 @@ public class ShowSlime extends Monster {
         speed = Def_Speed * 5f;
         XP = 25;
 
-        walkAnimation = new Animation<>(0.12f, frames, Animation.PlayMode.LOOP);
+        walkAnimation = new Animation<>(0.3f, frames, Animation.PlayMode.LOOP);
 
         position = new Vector2(1280, lane);
         data = new Slime();
