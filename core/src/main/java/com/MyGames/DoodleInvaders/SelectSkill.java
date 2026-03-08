@@ -1,17 +1,14 @@
-
-
 package com.MyGames.DoodleInvaders;
 
-import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import com.badlogic.gdx.math.Interpolation;
-import com.badlogic.gdx.scenes.scene2d.Action;
 import com.badlogic.gdx.scenes.scene2d.actions.Actions;
 import com.badlogic.gdx.scenes.scene2d.ui.Table;
 import com.badlogic.gdx.scenes.scene2d.utils.TextureRegionDrawable;
 
 public class SelectSkill extends Table {
+
     private CardUI[] cards = new CardUI[3];
     private RNG random;
     private SkillSelectionListener listener;
@@ -22,7 +19,7 @@ public class SelectSkill extends Table {
         // 1. ตั้งค่าพื้นหลัง
         Texture backgroundTexture = new Texture("ui/chooseskillbackground.png");
         this.setBackground(new TextureRegionDrawable(new TextureRegion(backgroundTexture)));
-        
+
         this.listener = listener;
         this.setFillParent(true);
         this.setVisible(false);
@@ -31,8 +28,8 @@ public class SelectSkill extends Table {
             cards[i] = new CardUI();
             cards[i].setTransform(true); // สำคัญ: เพื่อให้หมุนหรือขยาย (Scale) ได้
             cards[i].setOrigin(cards[i].getWidth() / 2, cards[i].getHeight() / 2); // ให้เด้งออกจากจุดศูนย์กลางการ์ด
-            
-            this.add(cards[i]).pad(0).uniform(); 
+
+            this.add(cards[i]).pad(0).uniform();
         }
 
         random = new RNG();
@@ -42,7 +39,7 @@ public class SelectSkill extends Table {
     public void open() {
         this.setVisible(true);
         this.getColor().a = 0;
-        
+
         // Fade in พื้นหลัง
         this.addAction(Actions.fadeIn(0.2f));
 
@@ -61,17 +58,17 @@ public class SelectSkill extends Table {
             // --- ส่วนของ Animation การ "เด้ง" ขึ้นมา ---
             cards[i].setScale(0); // เริ่มต้นจากขนาด 0 (มองไม่เห็น)
             cards[i].addAction(Actions.delay(0.1f * i, // ให้การ์ดเด้งขึ้นมาทีละใบ (เรียงกัน)
-                Actions.scaleTo(1f, 1f, 0.5f, Interpolation.swingOut) // Effect เด้งแบบ Swing
+                    Actions.scaleTo(1f, 1f, 0.5f, Interpolation.swingOut) // Effect เด้งแบบ Swing
             ));
         }
     }
 
     private void close() {
         this.addAction(Actions.sequence(
-        Actions.fadeOut(0.2f),
-        Actions.run(() -> {
-            this.setVisible(false);
-        })
-    ));
-}
+                Actions.fadeOut(0.2f),
+                Actions.run(() -> {
+                    this.setVisible(false);
+                })
+        ));
+    }
 }
