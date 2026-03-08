@@ -63,8 +63,4 @@ public class ShowTongue extends Monster {
     public Hitbox getHitbox() {
         return monBox;
     }
-
-    public int getHP() {
-        return HP;
-    }
 }

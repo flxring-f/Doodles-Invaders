@@ -74,8 +74,4 @@ public class ShowBoss extends Monster {
     public Hitbox getHitbox() {
         return monBox;
     }
-
-    public int getHP() {
-        return HP;
-    }
 }

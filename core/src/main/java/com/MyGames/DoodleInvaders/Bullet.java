@@ -20,8 +20,6 @@ public class Bullet {
 
     public Hitbox ammobox;
     public boolean active = true;
-
-    private boolean stop;
     private String name = "";
 
     public Bullet(float x, float y, float dmg, String name) {
@@ -123,7 +121,5 @@ public class Bullet {
     }
 
     public void dispose() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'dispose'");
     }
 }
