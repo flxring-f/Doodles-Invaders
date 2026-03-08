@@ -29,6 +29,8 @@ public class GamePlay implements Screen, InputProcessor {
     private final Main game;
     private SpriteBatch batch;
     private Texture mainTexture;
+    private Texture mainTexture2;
+    private Texture background;
     private FitViewport viewport;
     private OrthographicCamera camera;
     private Music backgroundMusic;
@@ -48,6 +50,8 @@ public class GamePlay implements Screen, InputProcessor {
     private float bosstimer = 0f;
     private float lasertimer = 0f;
     private float skilltimer = 0f;
+    private float freezetimer = 0f;
+    private boolean freezeNow = false;
     private Wave wave = new Wave();
     private int currentWave = 0;
     private String MonsName = "";
@@ -106,6 +110,9 @@ public class GamePlay implements Screen, InputProcessor {
         uiStage.addActor(skillOverlay);
 //============================================================================================
         mainTexture = new Texture("maps/battle_area.JPG");
+        mainTexture2 = new Texture("maps/Blizzard_area.png");
+        background = mainTexture;
+        
         batch = game.batch;
         shapeRenderer = new ShapeRenderer();
         camera = new OrthographicCamera();
@@ -151,7 +158,16 @@ public class GamePlay implements Screen, InputProcessor {
 
         batch.begin();
 
-        batch.draw(mainTexture, 0, 0, viewport.getWorldWidth(), viewport.getWorldHeight());
+        if(freezeNow){
+            freezetimer += delta;
+            if(freezetimer >= 3f){
+                background = mainTexture;
+                freezetimer = 0;
+                freezeNow = false;
+            }
+        }
+
+        batch.draw(background, 0, 0, viewport.getWorldWidth(), viewport.getWorldHeight());
         
         // for (entityAnimate m : monsters) {
         //     m.draw(batch);
@@ -180,6 +196,11 @@ public class GamePlay implements Screen, InputProcessor {
                 EntityAnimate boss = new EntityAnimate(atlas, "Boss", 0);
                 boss.draw(batch);
                 monsters.add(boss);
+                backgroundMusic.stop();
+                backgroundMusic = Gdx.audio.newMusic(Gdx.files.internal("sound/Boss_Theme.mp3"));
+                backgroundMusic.setLooping(true);
+                backgroundMusic.setVolume(0.6f);
+                backgroundMusic.play();
             }
             else {
                 game.setScreen(new EndGameScreen(game, true));
@@ -372,7 +393,7 @@ public class GamePlay implements Screen, InputProcessor {
         
         if (player.gate_hitbox_made) {
             Ult_Hitbox = player.Ult_Hitbox;
-            if(!Ult_Hitbox.name.equals("ThunderStorm") && !Ult_Hitbox.name.equals("Blizzard")){
+            if(!Ult_Hitbox.name.equals("Blizzard")){
                 EffectAnimate tmp = new EffectAnimate(atlas,Ult_Hitbox.name,275, player.getPosition().y);
                 skillArray.add(tmp);
                 skillstart = true;
@@ -386,12 +407,19 @@ public class GamePlay implements Screen, InputProcessor {
                     skillstop = 0.5f;
                     player.getPosition().y = 225;
                 }
+                else if(Ult_Hitbox.name.equals("ThunderStorm")){
+                    skillstop = 1f;
+                }
                 else if(Ult_Hitbox.name.equals("RingOfFire") || Ult_Hitbox.name.equals("PoisonGas")){
                     skillstop = 3f;
                 }
                 else{
                     skillstop = 0.5f; 
                 }
+            }
+            else{
+                freezeNow = true;
+                background = mainTexture2;
             }
             for (EntityAnimate m : monsters) {
                 if (Ult_Hitbox.box.overlaps(m.getHitbox().box)) {
