@@ -19,6 +19,7 @@ public class StatusUi {
         viewport = new ScreenViewport(camera);
 
         viewport.update(Gdx.graphics.getWidth(), Gdx.graphics.getHeight(), true);
+        // System.out.print(Gdx.graphics.getWidth() + " " + Gdx.graphics.getHeight());
     }
 
     public void resize(int width, int height) {
@@ -41,8 +42,8 @@ public class StatusUi {
         float textX = 20;
         float barX = 160;
 
-        float hpY = 700;
-        float mpY = 660;
+        float hpY = Gdx.graphics.getHeight()*0.97f;
+        float mpY = hpY-40;
 
         // TEXT
         batch.begin();
