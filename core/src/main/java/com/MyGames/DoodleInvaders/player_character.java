@@ -30,7 +30,7 @@ public class Player_character {
 
     int Boost_Damage, Weakness, StunChance, Burn, Knockback, Slow, Boost_Firerate, Boost_Speed;
     String BulletType = "MagicNormal";
-    String Name_Gate = "RingOfFire";
+    String Name_Gate = "EnchantedMagic";
     String[] SkillData;
     boolean ActivatedPoison, ActivatedFrost, ActivatedFlame, ActivatedWind, ActivatedElectric, isLevelUp;
     float shootTimer = 0f;
