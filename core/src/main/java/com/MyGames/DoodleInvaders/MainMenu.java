@@ -67,19 +67,21 @@ public class MainMenu implements Screen {
         play.addListener(new ChangeListener() {
             @Override
             public void changed(ChangeEvent event, Actor actor) {
-                Play(event, actor);
+                System.out.println("PlayGame");
+                back();
             }
         });
         setting.addListener(new ChangeListener() {
             @Override
             public void changed(ChangeEvent event, Actor actor) {
-                Settings(event, actor);
+                
             }
         });
         exit.addListener(new ChangeListener() {
             @Override
             public void changed(ChangeEvent event, Actor actor) {
-                Exit(event, actor);
+                System.out.println("ExitGame");
+        Gdx.app.exit();
             }
         });
 
@@ -102,20 +104,6 @@ public class MainMenu implements Screen {
         button.setOrigin(450 / 2f, 140 / 2f);
 
         return button;
-    }
-
-    private void Play(ChangeListener.ChangeEvent event, Actor actor) {
-        System.out.println("PlayGame");
-        back();
-    }
-
-    private void Settings(ChangeListener.ChangeEvent event, Actor actor) {
-
-    }
-
-    private void Exit(ChangeListener.ChangeEvent event, Actor actor) {
-        System.out.println("ExitGame");
-        Gdx.app.exit();
     }
 
     private void addButtonEffect(final ImageButton button) {

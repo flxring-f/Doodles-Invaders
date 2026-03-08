@@ -7,21 +7,13 @@ import com.badlogic.gdx.Game;
 public class Wave {
     public boolean WaveRun = false;
     private RNG rng = new RNG();
-    private Cooldown cd = new Cooldown();
     private String[] MonsterList;
-    private int Slime_n, Fly_n, Snail_n, Mosq_n, Big_Slime_n, Arma_n;
     private int mon_n;
     private int mon_left = 0;
     private int current;
     public boolean WaveBoss = false;
 
     public void startWave(int sl, int fl, int sn, int mq, int bsl, int ar) {
-        Slime_n = sl;
-        Fly_n = fl;
-        Snail_n = sn;
-        Mosq_n = mq;
-        Big_Slime_n = bsl;
-        Arma_n = ar;
         mon_n = sl + fl + sn + mq + bsl + ar;
         mon_left = mon_n;
         MonsterList = rng.MonsterRNG(sl, fl, sn, mq, bsl, ar);

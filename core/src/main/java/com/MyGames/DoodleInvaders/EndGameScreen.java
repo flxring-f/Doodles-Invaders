@@ -26,7 +26,7 @@ public class EndGameScreen implements Screen { // classนี้จะเรี�
     private OrthographicCamera camera;
     private FitViewport viewport;
     private Stage stage;
-    private float bottomUp = 1.2f;
+    private float buttonUp = 1.2f;
     private final Main game;
     private Music backgroundMusic;
 
@@ -88,8 +88,8 @@ public class EndGameScreen implements Screen { // classนี้จะเรี�
         table.setFillParent(true);
         table.center().padBottom(-50);
         table.setDebug(false);
-        table.add(Restart).size(300 * bottomUp, 120 * bottomUp).padRight(200);
-        table.add(Menu).size(300 * bottomUp, 120 * bottomUp);
+        table.add(Restart).size(300 * buttonUp, 120 * buttonUp).padRight(200);
+        table.add(Menu).size(300 * buttonUp, 120 * buttonUp);
         stage.addActor(table);
     }
     @Override public void resize(int width, int height) {

@@ -46,4 +46,9 @@ public class Bullet {
     public boolean checkActive() {
         return active;
     }
+
+    public void dispose() {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'dispose'");
+    }
 }

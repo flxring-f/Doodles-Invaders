@@ -387,24 +387,12 @@ public class GamePlay implements Screen, InputProcessor {
 
         bulletArray.removeAll(BulletToRemove, true);
         monsters.removeAll(MonsToRemove, true);
-
+        
         MonsToRemove.clear();
         BulletToRemove.clear();
         uiStage.act(delta);
         uiStage.draw();
         
-        
-        
-        statusUi.drawUIPlayer(
-                shapeRenderer,
-                batch,
-                game.font,
-                town.Health,
-                town.MaxHealth,
-                player.Gate_Skill,
-                player.Max_Gate,
-                player.LV
-        );
         if (showHitbox) {
             shapeRenderer.setProjectionMatrix(camera.combined);
             shapeRenderer.begin(ShapeRenderer.ShapeType.Line);
@@ -417,6 +405,18 @@ public class GamePlay implements Screen, InputProcessor {
             }
             shapeRenderer.end();
         }
+        
+        statusUi.drawUIPlayer(
+                shapeRenderer,
+                batch,
+                game.font,
+                town.Health,
+                town.MaxHealth,
+                player.Gate_Skill,
+                player.Max_Gate,
+                player.LV
+        );
+        
     }
 
     @Override
@@ -444,6 +444,14 @@ public class GamePlay implements Screen, InputProcessor {
         if (monsters != null) {
             for (EntityAnimate m : monsters) {
                 m.dispose();
+            }
+        }
+        if (uiStage != null) {
+                uiStage.dispose();
+    }
+        if (bulletArray != null){
+        for (Bullet b : bulletArray) {
+                b.dispose();
             }
         }
     }
