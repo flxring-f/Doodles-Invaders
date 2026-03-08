@@ -11,8 +11,6 @@ public class ShowTongue extends Monster {
 
     public Texture frames;
 
-    private float stateTime = 0f;
-    private final float SCALE = 0.15f;
     private float speed = 200f;
 
     private Vector2 position;

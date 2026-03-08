@@ -45,8 +45,6 @@ public class ShowLightningBeam extends Skill {
 
         stateTime += delta;
 
-        position.x += speed * delta;
-
         if (position.x > Gdx.graphics.getWidth()) {
             active = false;
         }

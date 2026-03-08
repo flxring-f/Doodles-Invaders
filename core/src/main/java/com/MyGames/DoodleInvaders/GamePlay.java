@@ -17,6 +17,7 @@ import com.badlogic.gdx.graphics.OrthographicCamera;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
+import com.badlogic.gdx.graphics.g2d.TextureAtlas;
 import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
 import com.badlogic.gdx.scenes.scene2d.Stage;
 import com.badlogic.gdx.utils.Array;
@@ -267,6 +268,8 @@ public class GamePlay implements Screen, InputProcessor {
                     }
                     else if(player.BulletType.equals("ExplosionMagic")){
                         SkillHitbox kaboom = new SkillHitbox("Boom",b.position.x-100, b.position.y - 100, 300, 300,(int)b.damage,0,0,0,0,70);
+                        TextureAtlas.AtlasRegion kaboomEffect = Main.atlas.findRegion("ExplosionEffect");
+                        batch.draw(kaboomEffect,b.position.x - 100,b.position.y - 100,300,300);
                         BulletToRemove.add(b);
                         kaboomArray.add(kaboom);
                     }
@@ -369,10 +372,27 @@ public class GamePlay implements Screen, InputProcessor {
         
         if (player.gate_hitbox_made) {
             Ult_Hitbox = player.Ult_Hitbox;
-            EffectAnimate tmp = new EffectAnimate(atlas,Ult_Hitbox.name,275, player.getPosition().y);
-            skillArray.add(tmp);
-            skillstart = true;
-            skillstop = 1f;
+            if(!Ult_Hitbox.name.equals("ThunderStorm") && !Ult_Hitbox.name.equals("Blizzard")){
+                EffectAnimate tmp = new EffectAnimate(atlas,Ult_Hitbox.name,275, player.getPosition().y);
+                skillArray.add(tmp);
+                skillstart = true;
+                if(Ult_Hitbox.name.equals("AcornNuke")){
+                    skillstop = 0.25f;
+                }
+                else if(Ult_Hitbox.name.equals("Shock_Wave")){
+                    skillstop = 0.4f;
+                }
+                else if(Ult_Hitbox.name.equals("HyperBeam")){
+                    skillstop = 0.5f;
+                    player.getPosition().y = 225;
+                }
+                else if(Ult_Hitbox.name.equals("RingOfFire") || Ult_Hitbox.name.equals("PoisonGas")){
+                    skillstop = 3f;
+                }
+                else{
+                    skillstop = 0.5f; 
+                }
+            }
             for (EntityAnimate m : monsters) {
                 if (Ult_Hitbox.box.overlaps(m.getHitbox().box)) {
                     m.monster.HP -= Ult_Hitbox.dmg;
@@ -456,7 +476,7 @@ public class GamePlay implements Screen, InputProcessor {
         batch.end();
 
         if(player.BulletType.equals("PiercingLaser")){
-            if(lasertimer >= 0.48f){
+            if(lasertimer >= 0.5f){
                 bulletArray.removeAll(BulletToRemove, true);
                 lasertimer = 0;
             }

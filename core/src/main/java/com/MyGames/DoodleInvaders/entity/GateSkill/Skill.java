@@ -10,7 +10,6 @@ public abstract class Skill {
     public float speed = 500f;
     public TextureAtlas.AtlasRegion Skill;
     public boolean active = true;
-    private boolean stop;
 
     public abstract void draw(SpriteBatch batch);
 

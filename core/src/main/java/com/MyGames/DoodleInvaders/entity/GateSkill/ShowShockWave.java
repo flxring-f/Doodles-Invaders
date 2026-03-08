@@ -29,7 +29,7 @@ public class ShowShockWave extends Skill {
         TextureRegion frame = animation.getKeyFrame(stateTime, true);
 
         float width = frame.getRegionWidth() * Scale;
-        float height = frame.getRegionHeight() * Scale;
+        float height = frame.getRegionHeight() * Scale/2;
 
         batch.draw(frame, position.x, position.y, width, height);
     }
@@ -42,7 +42,7 @@ public class ShowShockWave extends Skill {
         }
 
         stateTime += delta;
-        position.x += speed * delta;
+        
         if (position.x > Gdx.graphics.getWidth()) {
             active = false;
         }

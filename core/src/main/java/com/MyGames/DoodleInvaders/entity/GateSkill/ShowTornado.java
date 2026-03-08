@@ -18,7 +18,7 @@ public class ShowTornado extends Skill {
 
     public ShowTornado(float x, float y) {
 
-        Array<TextureAtlas.AtlasRegion> frames = Main.atlas.findRegions("Strom");
+        Array<TextureAtlas.AtlasRegion> frames = Main.atlas.findRegions("Storm");
         animation = new Animation<>(0.1f, frames, Animation.PlayMode.LOOP);
         position = new Vector2(x, y);
     }
@@ -42,7 +42,7 @@ public class ShowTornado extends Skill {
         }
 
         stateTime += delta;
-        position.x += speed * delta;
+        position.x += speed * delta * 5;
         if (position.x > Gdx.graphics.getWidth()) {
             active = false;
         }
