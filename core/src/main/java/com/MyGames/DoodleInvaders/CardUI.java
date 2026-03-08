@@ -1,5 +1,6 @@
 package com.MyGames.DoodleInvaders;
 
+import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.scenes.scene2d.InputEvent;
 import com.badlogic.gdx.scenes.scene2d.ui.Image;
@@ -11,7 +12,7 @@ public class CardUI extends Table {
     private Image iconImage;
     public CardUI() {
         iconImage = new Image();
-        this.add(iconImage).size(550).pad(-30).padBottom(75).row();
+        this.add(iconImage).size(Gdx.graphics.getWidth()*0.29f).pad(-30).padBottom(75).row();
         
     }
     public void updateData(String nameSkill,Runnable onClick) {
