@@ -84,11 +84,11 @@ public class Player_character {
 
         // ตรวจสอบการกดปุ่ม
         if (Gdx.input.isKeyPressed(Input.Keys.UP)) {
-            position.y += speed * ((100+(float)Speed)/100) * delta;
+            position.y += speed * ((100 + (float) Speed) / 100) * delta;
             isMoving = true;
         }
         if (Gdx.input.isKeyPressed(Input.Keys.DOWN)) {
-            position.y -= speed * ((100+(float)Speed)/100) * delta;
+            position.y -= speed * ((100 + (float) Speed) / 100) * delta;
             isMoving = true;
         }
         // if (Gdx.input.isKeyPressed(Input.Keys.RIGHT)) {
@@ -107,7 +107,6 @@ public class Player_character {
         //         shootTimer = 0;
         //     }
         // }
-        
         // อัปเดตเวลา Animation เฉพาะตอนที่เคลื่อนที่เท่านั้น
         if (isMoving) {
             stateTime += delta;
@@ -164,12 +163,13 @@ public class Player_character {
         stop_walk_atk.dispose();
         stop_walk.dispose();
     }
-    public Hitbox getHitbox(){
+
+    public Hitbox getHitbox() {
         return town.dmgbox;
     }
 
     public Bullet shoot() {
-        return new Bullet(275, position.y + 25, Damage(),BulletType);
+        return new Bullet(275, position.y + 25, Damage(), BulletType);
     }
 
     public int Damage() {
@@ -217,7 +217,6 @@ public class Player_character {
         town.MaxHealth += 10;
         town.Health += 10;
     }
-        
 
     public void Poison() {
         if (!ActivatedPoison) {
@@ -254,13 +253,13 @@ public class Player_character {
         isGateActive = false;
     }
 
-    public void UseSkill(){
-        if(Gate_Skill == 100 && isGateActive == false){
+    public void UseSkill() {
+        if (Gate_Skill == 100 && isGateActive == false) {
             isGateActive = true;
-            if(Name_Gate.equals("EnchantedMagic")){
+            if (Name_Gate.equals("EnchantedMagic")) {
                 Boost_Damage += 100;
                 Runnable onEnd = new Runnable() {
-                    public void run(){
+                    public void run() {
                         Boost_Damage -= 100;
                         Gate_Skill = 0;
                         isGateActive = false;
@@ -268,11 +267,11 @@ public class Player_character {
                 };
                 cd.startTimer(5, onEnd);
             }
-            if(Name_Gate.equals("Minigun_Spell")){
+            if (Name_Gate.equals("Minigun_Spell")) {
                 int tmp = Boost_Firerate;
                 Boost_Firerate = 80;
                 Runnable onEnd = new Runnable() {
-                    public void run(){
+                    public void run() {
                         Boost_Firerate = tmp;
                         Gate_Skill = 0;
                         isGateActive = false;
@@ -280,26 +279,26 @@ public class Player_character {
                 };
                 cd.startTimer(3, onEnd);
             }
-            if(Name_Gate.equals("Base_Regen")){
-                town.Health += (int)(town.MaxHealth/4);
-                if(town.Health >= town.MaxHealth){
+            if (Name_Gate.equals("Base_Regen")) {
+                town.Health += (int) (town.MaxHealth / 4);
+                if (town.Health >= town.MaxHealth) {
                     town.Health = town.MaxHealth;
                 }
                 Gate_Skill = 0;
                 isGateActive = false;
             }
-            if(Name_Gate.equals("Shock_Wave")){
+            if (Name_Gate.equals("Shock_Wave")) {
                 gate_hitbox_made = true;
-                Ult_Hitbox = new SkillHitbox(275, position.y, 1280, 60, (Base_DMG * ((100 + Boost_Damage) / 100))/5, 0, 0, 0, 0,100);
+                Ult_Hitbox = new SkillHitbox(275, position.y, 1280, 60, (Base_DMG * ((100 + Boost_Damage) / 100)) / 5, 0, 0, 0, 0, 100);
                 Gate_Skill = 0;
                 isGateActive = false;
             }
-            if(Name_Gate.equals("Adrenaline_Rush")){
+            if (Name_Gate.equals("Adrenaline_Rush")) {
                 Boost_Damage += 20;
                 Boost_Speed += 20;
                 Boost_Firerate += 20;
                 Runnable onEnd = new Runnable() {
-                    public void run(){
+                    public void run() {
                         Boost_Damage -= 20;
                         Boost_Speed -= 20;
                         Boost_Firerate -= 20;
@@ -309,118 +308,105 @@ public class Player_character {
                 };
                 cd.startTimer(5, onEnd);
             }
-            if(Name_Gate.equals("Base_Shield")){
-                if(!town.ShieldEnable){
+            if (Name_Gate.equals("Base_Shield")) {
+                if (!town.ShieldEnable) {
                     town.ShieldEnable = true;
                     Gate_Skill = 0;
                     isGateActive = false;
                 }
             }
-            if(Name_Gate.equals("PoisonGas")){
+            if (Name_Gate.equals("PoisonGas")) {
                 gate_hitbox_made = true;
-                Ult_Hitbox = new SkillHitbox(275, 0, 1280, 450, 0, 25, 0, 0, 10,0);
+                Ult_Hitbox = new SkillHitbox(275, 0, 1280, 450, 0, 25, 0, 0, 10, 0);
                 Gate_Skill = 0;
                 isGateActive = false;
             }
-            if(Name_Gate.equals("Blizzard")){
+            if (Name_Gate.equals("Blizzard")) {
                 gate_hitbox_made = true;
-                Ult_Hitbox = new SkillHitbox(275, 0, 1280, 450, 0, 10, 25, 0, 0,0);
+                Ult_Hitbox = new SkillHitbox(275, 0, 1280, 450, 0, 10, 25, 0, 0, 0);
                 Gate_Skill = 0;
                 isGateActive = false;
             }
-            if(Name_Gate.equals("RingOfFire")){
+            if (Name_Gate.equals("RingOfFire")) {
                 gate_hitbox_made = true;
-                Ult_Hitbox = new SkillHitbox(275, 0, 1280, 450, (Base_DMG * ((100 + Boost_Damage) / 100))/2, 25, 0, 0, 20,0);
+                Ult_Hitbox = new SkillHitbox(275, 0, 1280, 450, (Base_DMG * ((100 + Boost_Damage) / 100)) / 2, 25, 0, 0, 20, 0);
                 Gate_Skill = 0;
                 isGateActive = false;
             }
-            if(Name_Gate.equals("Tornado")){
+            if (Name_Gate.equals("Tornado")) {
                 gate_hitbox_made = true;
-                Ult_Hitbox = new SkillHitbox(275, 0, 1280, 450, 0, 0, 0, 0, 0,250);
+                Ult_Hitbox = new SkillHitbox(275, 0, 1280, 450, 0, 0, 0, 0, 0, 250);
                 Gate_Skill = 0;
                 isGateActive = false;
             }
-            if(Name_Gate.equals("ThunderStorm")){
+            if (Name_Gate.equals("ThunderStorm")) {
                 gate_hitbox_made = true;
-                Ult_Hitbox = new SkillHitbox(275, 0, 1280, 450, (Base_DMG * ((100 + Boost_Damage) / 100))/4, 0, 0, 25, 0,0);
+                Ult_Hitbox = new SkillHitbox(275, 0, 1280, 450, (Base_DMG * ((100 + Boost_Damage) / 100)) / 4, 0, 0, 25, 0, 0);
                 Gate_Skill = 0;
                 isGateActive = false;
             }
-            if(Name_Gate.equals("AcornNuke")){
+            if (Name_Gate.equals("AcornNuke")) {
                 gate_hitbox_made = true;
-                Ult_Hitbox = new SkillHitbox(275, 0, 1280, 450, (Base_DMG * ((100 + Boost_Damage) / 100))*5, 0, 0, 0, 0,0);
+                Ult_Hitbox = new SkillHitbox(275, 0, 1280, 450, (Base_DMG * ((100 + Boost_Damage) / 100)) * 5, 0, 0, 0, 0, 0);
                 Gate_Skill = 0;
                 isGateActive = false;
             }
-            if(Name_Gate.equals("HyperBeam")){
+            if (Name_Gate.equals("HyperBeam")) {
                 gate_hitbox_made = true;
-                Ult_Hitbox = new SkillHitbox(275, 0, 1280, 450, (Base_DMG * ((100 + Boost_Damage) / 100)) + (Base_DMG * ((100 + Boost_Damage) / 100))/2, 0, 0, 0, 0,150);
+                Ult_Hitbox = new SkillHitbox(275, 0, 1280, 450, (Base_DMG * ((100 + Boost_Damage) / 100)) + (Base_DMG * ((100 + Boost_Damage) / 100)) / 2, 0, 0, 0, 0, 150);
                 Gate_Skill = 0;
                 isGateActive = false;
             }
-            if(Name_Gate.equals("LightningBeam")){
+            if (Name_Gate.equals("LightningBeam")) {
                 gate_hitbox_made = true;
-                Ult_Hitbox = new SkillHitbox(275, 0, 1280, 450, (Base_DMG * ((100 + Boost_Damage) / 100))*3, 0, 0, 100, 0,0);
+                Ult_Hitbox = new SkillHitbox(275, 0, 1280, 450, (Base_DMG * ((100 + Boost_Damage) / 100)) * 3, 0, 0, 100, 0, 0);
                 Gate_Skill = 0;
                 isGateActive = false;
             }
-            if(Name_Gate.equals("AdminPower")){
+            if (Name_Gate.equals("AdminPower")) {
                 gate_hitbox_made = true;
-                Ult_Hitbox = new SkillHitbox(275, position.y, 1280, 60, 0, 0, 0, 0, 0,150);
+                Ult_Hitbox = new SkillHitbox(275, position.y, 1280, 60, 0, 0, 0, 0, 0, 150);
                 Gate_Skill = 0;
                 isGateActive = false;
             }
         }
     }
-    public void getCard(String x){
+
+    public void getCard(String x) {
         if (x.equals("Speed_Boost")) {
             setSpeed();
-        } 
-        else if (x.equals("Firerate_Boost")) {
+        } else if (x.equals("Firerate_Boost")) {
             setFirerate();
-        } 
-        else if(x.equals("Damage_Boost")){
+        } else if (x.equals("Damage_Boost")) {
             setDamage();
-        }
-        else if (x.equals("Base_HP_Up")) {
+        } else if (x.equals("Base_HP_Up")) {
             setMaxHP();
-        } 
-        else if (x.equals("EXP_Boost")) {
+        } else if (x.equals("EXP_Boost")) {
             setBoostXP();
-        } 
-        else if(x.equals("GateSkill_Boost")){
+        } else if (x.equals("GateSkill_Boost")) {
             setBoostGate();
-        }
-        else if (x.equals("Poison_Magic")) {
+        } else if (x.equals("Poison_Magic")) {
             Poison();
-        } 
-        else if (x.equals("Frost_Magic")) {
+        } else if (x.equals("Frost_Magic")) {
             Frost();
-        } 
-        else if (x.equals("Flame_Magic")) {
+        } else if (x.equals("Flame_Magic")) {
             Burn();
-        } 
-        else if (x.equals("Wind_Magic")) {
+        } else if (x.equals("Wind_Magic")) {
             Wind();
-        } 
-        else if(x.equals("Electric_Magic")){
+        } else if (x.equals("Electric_Magic")) {
             Electric();
-        }
-        else if (x.equals("ThunderBall")) {
+        } else if (x.equals("ThunderBall")) {
             Base_DMG = 25;
             BulletType = "ThunderBall";
-        } 
-        else if (x.equals("PiercingLaser")) {
+        } else if (x.equals("PiercingLaser")) {
             Base_DMG = 10;
             FireRate = 0.5f;
             BulletType = "PiercingLaser";
-        } 
-        else if(x.equals("ExplosionMagic")){
+        } else if (x.equals("ExplosionMagic")) {
             Base_DMG = 40;
             FireRate = 1.5f;
             BulletType = "ExplosionMagic";
-        }
-        else{
+        } else {
             changeGate(x);
         }
     }

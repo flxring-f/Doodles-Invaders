@@ -9,8 +9,6 @@ import com.MyGames.DoodleInvaders.entity.monsters.ShowMosquito;
 import com.MyGames.DoodleInvaders.entity.monsters.ShowSlime;
 import com.MyGames.DoodleInvaders.entity.monsters.ShowSnail;
 import com.MyGames.DoodleInvaders.entity.monsters.ShowTongue;
-import com.badlogic.gdx.Gdx;
-import com.badlogic.gdx.graphics.GL20;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.graphics.g2d.TextureAtlas;
 import com.badlogic.gdx.math.Vector2;
@@ -59,7 +57,7 @@ public class EntityAnimate {
     }
 
     public void update(float delta) {
-        if (GamePlay.isGamePaused){
+        if (GamePlay.isGamePaused) {
             return;
         }
         monster.update(delta);
