@@ -52,7 +52,7 @@ public class Player_character {
         FireRate = 1f;
         XP = 0;
         Max_XP = 100;
-        Gate_Skill = 100;
+        Gate_Skill = 0;
         Max_Gate = 100;
         Boost_Firerate = 0;
         Boost_Damage = 0;
@@ -90,23 +90,7 @@ public class Player_character {
             position.y -= speed * ((100 + (float) Speed) / 100) * delta;
             isMoving = true;
         }
-        // if (Gdx.input.isKeyPressed(Input.Keys.RIGHT)) {
-        //     position.x += speed * delta;
-        //     isMoving = true;
-        // }
-        // if (Gdx.input.isKeyPressed(Input.Keys.LEFT)) {
-        //     position.x -= speed * delta;
-        //     isMoving = true;
-        // }
-        // if (waveActive) {
-        //     shootTimer += delta;
-
-        //     if (shootTimer >= FireRate) {
-        //         shoot();
-        //         shootTimer = 0;
-        //     }
-        // }
-        // อัปเดตเวลา Animation เฉพาะตอนที่เคลื่อนที่เท่านั้น
+        
         if (isMoving) {
             stateTime += delta;
         } else {
@@ -398,7 +382,7 @@ public class Player_character {
             Base_DMG = 25;
             BulletType = "ThunderBall";
         } else if (x.equals("PiercingLaser")) {
-            Base_DMG = 10;
+            Base_DMG = 1;
             FireRate = 0.5f;
             BulletType = "PiercingLaser";
         } else if (x.equals("ExplosionMagic")) {

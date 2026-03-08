@@ -14,7 +14,7 @@ public class ShowThunderStorm extends Skill {
 
     private Animation<TextureRegion> animation;
     private float stateTime = 0;
-    private float Scale = 1.0f;
+    private float Scale = 0.7f;
 
     public ShowThunderStorm(float x, float y) {
 
@@ -42,7 +42,7 @@ public class ShowThunderStorm extends Skill {
         }
 
         stateTime += delta;
-        position.x += speed * delta;
+
         if (position.x > Gdx.graphics.getWidth()) {
             active = false;
         }

@@ -2,6 +2,7 @@ package com.MyGames.DoodleInvaders;
 
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Screen;
+import com.badlogic.gdx.audio.Music;
 import com.badlogic.gdx.audio.Sound;
 import com.badlogic.gdx.graphics.OrthographicCamera;
 import com.badlogic.gdx.graphics.Texture;
@@ -28,6 +29,7 @@ public class EndGameScreen implements Screen {
     private FitViewport viewport;
     private Stage stage;
     private float buttonUp = 1.2f;
+    private Music backgroundMusic;
     private final Main game;
 
     private Sound hoverSound;
@@ -35,6 +37,19 @@ public class EndGameScreen implements Screen {
     public EndGameScreen(Main game, boolean isWin) {
         this.isWin = isWin;
         this.game = game;
+        if(isWin){
+            backgroundMusic = Gdx.audio.newMusic(Gdx.files.internal("sound/Victory.mp3"));
+            backgroundMusic.setLooping(true);
+            backgroundMusic.setVolume(0.6f);
+            backgroundMusic.play();    
+        }
+        else{
+            backgroundMusic = Gdx.audio.newMusic(Gdx.files.internal("sound/Game_Over.mp3"));
+            backgroundMusic.setLooping(true);
+            backgroundMusic.setVolume(0.6f);
+            backgroundMusic.play();
+        }
+        
     }
 
     @Override
@@ -65,6 +80,7 @@ public class EndGameScreen implements Screen {
         Restart.addListener(new ChangeListener() {
             @Override
             public void changed(ChangeEvent event, Actor actor) {
+                backgroundMusic.stop();
                 game.setScreen(new GamePlay(game));
             }
         });
@@ -72,6 +88,7 @@ public class EndGameScreen implements Screen {
         Menu.addListener(new ChangeListener() {
             @Override
             public void changed(ChangeEvent event, Actor actor) {
+                backgroundMusic.stop();
                 game.setScreen(new MainMenu(game));
             }
         });

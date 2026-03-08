@@ -44,6 +44,10 @@ public class EffectAnimate {
             case "PoisonGas":
                 skill = new ShowPoisonGas(0, 0);
                 break;
+
+            case "ThunderStorm":
+                skill = new ShowThunderStorm(x+150, 50);
+                break;
         }
     }
 
