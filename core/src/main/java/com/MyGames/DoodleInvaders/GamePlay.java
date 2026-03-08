@@ -2,6 +2,8 @@ package com.MyGames.DoodleInvaders;
 
 import static com.MyGames.DoodleInvaders.Main.atlas;
 
+import java.time.chrono.HijrahChronology;
+
 import com.MyGames.DoodleInvaders.entity.Tower;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Input;
@@ -31,6 +33,7 @@ public class GamePlay implements Screen, InputProcessor {
 
     private Player_character player;
     private Array<Bullet> bulletArray;
+    private Array<SkillHitbox> kaboomArray;
     private boolean checkWave;
     private RNG rng = new RNG();
     private Cooldown cd = new Cooldown();
@@ -40,6 +43,7 @@ public class GamePlay implements Screen, InputProcessor {
     private float bullettimer = 0f;
     private float newwavetimer = 5f;
     private float bosstimer = 0f;
+    private float lasertimer = 0f;
     private Wave wave = new Wave();
     private int currentWave = 0;
     private String MonsName = "";
@@ -80,6 +84,7 @@ public class GamePlay implements Screen, InputProcessor {
         backgroundMusic.play();
 
         bulletArray = new Array<>();
+        kaboomArray = new Array<>();
         town = new Tower();
         player = new Player_character(town);
 
@@ -202,6 +207,9 @@ public class GamePlay implements Screen, InputProcessor {
             if(!wave.CheckBoss()){
                 spawntimer += delta;
             }
+            if(player.BulletType.equals("PiercingLaser")){
+                lasertimer += delta;
+            }
         }
 
         if (spawntimer >= 3f && MonsName.equals("STOP") == false) {
@@ -245,9 +253,33 @@ public class GamePlay implements Screen, InputProcessor {
         Array<Bullet> BulletToRemove = new Array<>();
         Array<EntityAnimate> MonsToRemove = new Array<>();
         for (Bullet b : bulletArray) {
+            if(player.BulletType.equals("PiercingLaser")){
+                BulletToRemove.add(b);
+            }
             for (EntityAnimate m : monsters) {
                 if (b.ammobox.box.overlaps(m.getHitbox().box)) {
-                    BulletToRemove.add(b);
+                    if(player.BulletType.equals("MagicNormal")){
+                        BulletToRemove.add(b);
+                    }
+                    else if(player.BulletType.equals("ExplosionMagic")){
+                        SkillHitbox kaboom = new SkillHitbox(b.position.x-100, b.position.y - 100, 300, 300,(int)b.damage,0,0,0,0,70);
+                        BulletToRemove.add(b);
+                        kaboomArray.add(kaboom);
+                    }
+                    else if(player.BulletType.equals("ThunderBall")){
+                        BulletToRemove.add(b);
+                        if (rng.rand.nextFloat(100) <= 50) {
+                            m.monster.isMoving = false;
+                            m.monster.freeze = 0;
+                            Runnable unfreeze = new Runnable() {
+                                public void run(){
+                                    m.monster.freeze = 1;
+                                    m.monster.isMoving = true;
+                                }
+                            };
+                            cd.startTimer(2, unfreeze);
+                        }
+                    }
                     player.setMP();
                     m.monster.HP -= b.damage * ((100 + m.monster.Weakness) / 100);
                     if(player.ActivatedElectric){
@@ -297,6 +329,20 @@ public class GamePlay implements Screen, InputProcessor {
             }
         }
 
+        for (EntityAnimate m : monsters){
+            for(SkillHitbox b : kaboomArray){
+                if(b.box.overlaps(m.monster.getHitbox().box)){
+                    m.monster.HP -= b.dmg;
+                    if(m.monster.type != "Boss"){
+                        m.monster.getPosition().x += b.knockback_pixel;    
+                    }
+                    
+                }
+            }
+        }
+
+        kaboomArray.clear();
+
         for (EntityAnimate m : monsters) {
             if (m.getHitbox().box.overlaps(town.dmgbox.box)) {
                 MonsToRemove.add(m);
@@ -316,7 +362,7 @@ public class GamePlay implements Screen, InputProcessor {
                 }
             }
         }
-
+        
         if (player.gate_hitbox_made) {
             Ult_Hitbox = player.Ult_Hitbox;
             for (EntityAnimate m : monsters) {
@@ -385,7 +431,15 @@ public class GamePlay implements Screen, InputProcessor {
             }
         }
 
-        bulletArray.removeAll(BulletToRemove, true);
+        if(player.BulletType.equals("PiercingLaser")){
+            if(lasertimer >= 0.48f){
+                bulletArray.removeAll(BulletToRemove, true);
+                lasertimer = 0;
+            }
+        }
+        else{
+            bulletArray.removeAll(BulletToRemove, true);    
+        }
         monsters.removeAll(MonsToRemove, true);
         
         MonsToRemove.clear();

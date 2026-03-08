@@ -2,13 +2,10 @@ package com.MyGames.DoodleInvaders.entity.monsters;
 
 import com.MyGames.DoodleInvaders.Hitbox;
 import com.badlogic.gdx.graphics.Color;
-import com.badlogic.gdx.graphics.g2d.Animation;
+import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.graphics.g2d.TextureAtlas;
-import com.badlogic.gdx.graphics.g2d.TextureRegion;
-import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.math.Vector2;
-import com.badlogic.gdx.utils.Array;
 
 public class ShowTongue extends Monster {
 
@@ -40,19 +37,18 @@ public class ShowTongue extends Monster {
 
     @Override
     public void update(float delta) {
-        if(isAlive){
-            position.x -= speed * ((100f-(float)slowness)/100f) * delta * freeze;   
-        }
-        else{
+        if (isAlive) {
+            position.x -= speed * ((100f - (float) slowness) / 100f) * delta * freeze;
+        } else {
             position.x += speed * delta * 10;
         }
-        
+
         monBox.update(position.x, position.y);
     }
 
     @Override
     public void draw(SpriteBatch batch) {
-    batch.setColor(Color.WHITE);
+        batch.setColor(Color.WHITE);
         batch.draw(frames, position.x, position.y, frames.getWidth(), frames.getHeight());
     }
 
