@@ -18,7 +18,7 @@ public class ShowThunderStorm extends Skill {
 
     public ShowThunderStorm(float x, float y) {
 
-        Array<TextureAtlas.AtlasRegion> frames = Main.atlas.findRegions("ThunderStorm");//ยังไม่ได้วาดนะจ๊ะถ้าเรียกเเตกแน่นอน
+        Array<TextureAtlas.AtlasRegion> frames = Main.atlas.findRegions("ThunderStorm");
         animation = new Animation<>(0.1f, frames, Animation.PlayMode.LOOP);
         position = new Vector2(x, y);
     }
