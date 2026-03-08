@@ -27,7 +27,7 @@ public class EndGameScreen implements Screen {
     private OrthographicCamera camera;
     private FitViewport viewport;
     private Stage stage;
-    private float bottomUp = 1.2f;
+    private float buttonUp = 1.2f;
     private final Main game;
 
     private Sound hoverSound;
