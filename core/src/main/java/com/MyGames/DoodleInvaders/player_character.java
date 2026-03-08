@@ -31,7 +31,7 @@ public class Player_character {
 
     int Boost_Damage, Weakness, StunChance, Burn, Knockback, Slow, Boost_Firerate, Boost_Speed;
     String BulletType = "MagicNormal";
-    String Name_Gate = "EnchantedMagic";
+    String Name_Gate = "RingOfFire";
     String[] SkillData;
     boolean ActivatedPoison, ActivatedFrost, ActivatedFlame, ActivatedWind, ActivatedElectric, isLevelUp;
     float shootTimer = 0f;
@@ -189,7 +189,7 @@ public class Player_character {
     }
 
     public void setXP(int xp) {
-        XP += xp;
+        XP += xp * (float)((100 + (float)Boost_XP) / 100);
         if (XP >= Max_XP) {
             XP -= Max_XP;
             LV += 1;
@@ -199,7 +199,7 @@ public class Player_character {
     }
 
     public void setMP() {
-        Gate_Skill += 10 * ((100 + Boost_Gate) / 100);
+        Gate_Skill += 10 * (float)((100 + (float)Boost_Gate) / 100);
         if (Gate_Skill > 100) {
             Gate_Skill = 100;
         }
@@ -289,7 +289,7 @@ public class Player_character {
             }
             if (Name_Gate.equals("Shock_Wave")) {
                 gate_hitbox_made = true;
-                Ult_Hitbox = new SkillHitbox(275, position.y, 1280, 60, (Base_DMG * ((100 + Boost_Damage) / 100)) / 5, 0, 0, 0, 0, 100);
+                Ult_Hitbox = new SkillHitbox(Name_Gate,275, position.y, 1280, 60, (Base_DMG * ((100 + Boost_Damage) / 100)) / 5, 0, 0, 0, 0, 100);
                 Gate_Skill = 0;
                 isGateActive = false;
             }
@@ -317,55 +317,55 @@ public class Player_character {
             }
             if (Name_Gate.equals("PoisonGas")) {
                 gate_hitbox_made = true;
-                Ult_Hitbox = new SkillHitbox(275, 0, 1280, 450, 0, 25, 0, 0, 10, 0);
+                Ult_Hitbox = new SkillHitbox(Name_Gate,275, 0, 1280, 450, 0, 25, 0, 0, 10, 0);
                 Gate_Skill = 0;
                 isGateActive = false;
             }
             if (Name_Gate.equals("Blizzard")) {
                 gate_hitbox_made = true;
-                Ult_Hitbox = new SkillHitbox(275, 0, 1280, 450, 0, 10, 25, 0, 0, 0);
+                Ult_Hitbox = new SkillHitbox(Name_Gate,275, 0, 1280, 450, 0, 10, 25, 0, 0, 0);
                 Gate_Skill = 0;
                 isGateActive = false;
             }
             if (Name_Gate.equals("RingOfFire")) {
                 gate_hitbox_made = true;
-                Ult_Hitbox = new SkillHitbox(275, 0, 1280, 450, (Base_DMG * ((100 + Boost_Damage) / 100)) / 2, 25, 0, 0, 20, 0);
+                Ult_Hitbox = new SkillHitbox(Name_Gate,275, 0, 1280, 450, (Base_DMG * ((100 + Boost_Damage) / 100)) / 2, 25, 0, 0, 20, 0);
                 Gate_Skill = 0;
                 isGateActive = false;
             }
             if (Name_Gate.equals("Tornado")) {
                 gate_hitbox_made = true;
-                Ult_Hitbox = new SkillHitbox(275, 0, 1280, 450, 0, 0, 0, 0, 0, 250);
+                Ult_Hitbox = new SkillHitbox(Name_Gate,275, 0, 1280, 450, 0, 0, 0, 0, 0, 250);
                 Gate_Skill = 0;
                 isGateActive = false;
             }
             if (Name_Gate.equals("ThunderStorm")) {
                 gate_hitbox_made = true;
-                Ult_Hitbox = new SkillHitbox(275, 0, 1280, 450, (Base_DMG * ((100 + Boost_Damage) / 100)) / 4, 0, 0, 25, 0, 0);
+                Ult_Hitbox = new SkillHitbox(Name_Gate,275, 0, 1280, 450, (Base_DMG * ((100 + Boost_Damage) / 100)) / 4, 0, 0, 25, 0, 0);
                 Gate_Skill = 0;
                 isGateActive = false;
             }
             if (Name_Gate.equals("AcornNuke")) {
                 gate_hitbox_made = true;
-                Ult_Hitbox = new SkillHitbox(275, 0, 1280, 450, (Base_DMG * ((100 + Boost_Damage) / 100)) * 5, 0, 0, 0, 0, 0);
+                Ult_Hitbox = new SkillHitbox(Name_Gate,275, 0, 1280, 450, (Base_DMG * ((100 + Boost_Damage) / 100)) * 5, 0, 0, 0, 0, 0);
                 Gate_Skill = 0;
                 isGateActive = false;
             }
             if (Name_Gate.equals("HyperBeam")) {
                 gate_hitbox_made = true;
-                Ult_Hitbox = new SkillHitbox(275, 0, 1280, 450, (Base_DMG * ((100 + Boost_Damage) / 100)) + (Base_DMG * ((100 + Boost_Damage) / 100)) / 2, 0, 0, 0, 0, 150);
+                Ult_Hitbox = new SkillHitbox(Name_Gate,275, 0, 1280, 450, (Base_DMG * ((100 + Boost_Damage) / 100)) + (Base_DMG * ((100 + Boost_Damage) / 100)) / 2, 0, 0, 0, 0, 150);
                 Gate_Skill = 0;
                 isGateActive = false;
             }
             if (Name_Gate.equals("LightningBeam")) {
                 gate_hitbox_made = true;
-                Ult_Hitbox = new SkillHitbox(275, 0, 1280, 450, (Base_DMG * ((100 + Boost_Damage) / 100)) * 3, 0, 0, 100, 0, 0);
+                Ult_Hitbox = new SkillHitbox(Name_Gate,275, 0, 1280, 450, (Base_DMG * ((100 + Boost_Damage) / 100)) * 3, 0, 0, 100, 0, 0);
                 Gate_Skill = 0;
                 isGateActive = false;
             }
             if (Name_Gate.equals("AdminPower")) {
                 gate_hitbox_made = true;
-                Ult_Hitbox = new SkillHitbox(275, position.y, 1280, 60, 0, 0, 0, 0, 0, 150);
+                Ult_Hitbox = new SkillHitbox(Name_Gate,275, position.y, 1280, 60, 0, 0, 0, 0, 0, 150);
                 Gate_Skill = 0;
                 isGateActive = false;
             }

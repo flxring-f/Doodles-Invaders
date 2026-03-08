@@ -1,14 +1,6 @@
 package com.MyGames.DoodleInvaders;
 
-import com.MyGames.DoodleInvaders.entity.monsters.Monster;
-import com.MyGames.DoodleInvaders.entity.monsters.ShowArmadillo;
-import com.MyGames.DoodleInvaders.entity.monsters.ShowBigSlime;
-import com.MyGames.DoodleInvaders.entity.monsters.ShowBoss;
-import com.MyGames.DoodleInvaders.entity.monsters.ShowFly;
-import com.MyGames.DoodleInvaders.entity.monsters.ShowMosquito;
-import com.MyGames.DoodleInvaders.entity.monsters.ShowSlime;
-import com.MyGames.DoodleInvaders.entity.monsters.ShowSnail;
-import com.MyGames.DoodleInvaders.entity.monsters.ShowTongue;
+import com.MyGames.DoodleInvaders.entity.monsters.*;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.graphics.g2d.TextureAtlas;
 import com.badlogic.gdx.math.Vector2;
