@@ -1,108 +1,68 @@
 package com.MyGames.DoodleInvaders;
 
-import com.badlogic.gdx.Gdx;
-import com.badlogic.gdx.graphics.OrthographicCamera;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
-import com.badlogic.gdx.utils.viewport.ScreenViewport;
-import com.badlogic.gdx.utils.viewport.Viewport;
 
 public class StatusUi {
-
-    private OrthographicCamera camera;
-    private Viewport viewport;
-
-    public StatusUi() {
-
-        camera = new OrthographicCamera();
-        viewport = new ScreenViewport(camera);
-
-        viewport.update(Gdx.graphics.getWidth(), Gdx.graphics.getHeight(), true);
-        // System.out.print(Gdx.graphics.getWidth() + " " + Gdx.graphics.getHeight());
-    }
-
-    public void resize(int width, int height) {
-        viewport.update(width, height, true);
-    }
 
     public void drawUIPlayer(ShapeRenderer shapeRenderer, SpriteBatch batch, BitmapFont font,
             int hp, int maxHp,
             int mp, int maxMp,
             int level) {
 
-        viewport.apply();
-
-        batch.setProjectionMatrix(camera.combined);
-        shapeRenderer.setProjectionMatrix(camera.combined);
-
         float hpWidth = (hp / (float) maxHp) * 300;
         float mpWidth = (mp / (float) maxMp) * 300;
 
         float textX = 20;
-        float barX = 160;
-
-        float hpY = Gdx.graphics.getHeight()*0.97f;
-        float mpY = hpY-40;
+        float barX = 160;   // จุดเริ่มหลอดหลังตัวหนังสือ
 
         // TEXT
         batch.begin();
-        font.draw(batch, "HP: " + hp + "/" + maxHp, textX, hpY);
-        font.draw(batch, "MP: " + mp + "/" + maxMp, textX, mpY);
-        font.draw(batch, "LV: " + level, textX, mpY - 40);
+        font.draw(batch, "HP: " + hp + "/" + maxHp, textX, 700);
+        font.draw(batch, "MP: " + mp + "/" + maxMp, textX, 670);
+        font.draw(batch, "LV: " + level, textX, 640);
         batch.end();
 
-        // BAR
+        // HP BAR
         shapeRenderer.begin(ShapeRenderer.ShapeType.Filled);
-
         shapeRenderer.setColor(1, 0, 0, 1);
-        shapeRenderer.rect(barX, hpY - 15, hpWidth, 20);
+        shapeRenderer.rect(barX, 1125, hpWidth, 20);
 
+        // MP BAR
         shapeRenderer.setColor(0, 0, 1, 1);
-        shapeRenderer.rect(barX, mpY - 15, mpWidth, 20);
-
+        shapeRenderer.rect(barX, 1075, mpWidth, 20);
         shapeRenderer.end();
 
-        // FRAME
+        // กรอบ
         shapeRenderer.begin(ShapeRenderer.ShapeType.Line);
-
-        shapeRenderer.rect(barX, hpY - 15, 300, 20);
-        shapeRenderer.rect(barX, mpY - 15, 300, 20);
-
+        shapeRenderer.rect(barX, 1380, 300, 20);
+        shapeRenderer.rect(barX, 1320, 300, 20);
         shapeRenderer.end();
     }
 
     public void drawUIBoss(ShapeRenderer shapeRenderer, SpriteBatch batch, BitmapFont font,
-            int hp, int maxHp) {
-
-        viewport.apply();
-
-        batch.setProjectionMatrix(camera.combined);
-        shapeRenderer.setProjectionMatrix(camera.combined);
-
+            int hp, int maxHp) {  
+          
         float hpWidth = (hp / (float) maxHp) * 600;
 
-        float barX = 400;
-        float barY = 720;
+        float barX = 500;
+        float barY = 700;
 
         // TEXT
         batch.begin();
-        font.draw(batch, "BOSS: " + hp + "/" + maxHp, barX, barY + 40);
+        font.draw(batch, "BOSS: " + hp + "/" + maxHp, barX - 150, barY + 25);
         batch.end();
 
         // BAR
         shapeRenderer.begin(ShapeRenderer.ShapeType.Filled);
-
         shapeRenderer.setColor(1, 0, 0, 1);
-        shapeRenderer.rect(barX, barY, hpWidth, 25);
-
+        shapeRenderer.rect(barX, barY, hpWidth, 20);
         shapeRenderer.end();
 
         // FRAME
         shapeRenderer.begin(ShapeRenderer.ShapeType.Line);
-
-        shapeRenderer.rect(barX, barY, 600, 25);
-
+        shapeRenderer.rect(barX, barY, 600, 20);
         shapeRenderer.end();
     }
 }
