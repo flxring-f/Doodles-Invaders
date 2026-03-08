@@ -30,7 +30,10 @@ public class ShowLightningBeam extends Skill {
 
         TextureRegion frame = animation.getKeyFrame(stateTime, true);
 
-        batch.draw(frame, position.x, position.y);
+        float width = frame.getRegionWidth() * Scale;
+        float height = frame.getRegionHeight() * Scale;
+
+        batch.draw(frame, position.x, position.y, width, height);
     }
 
     @Override

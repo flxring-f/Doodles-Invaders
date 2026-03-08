@@ -28,7 +28,10 @@ public class ShowTornado extends Skill {
 
         TextureRegion frame = animation.getKeyFrame(stateTime, true);
 
-        batch.draw(frame, position.x, position.y, 30, 30);
+        float width = frame.getRegionWidth() * Scale;
+        float height = frame.getRegionHeight() * Scale;
+
+        batch.draw(frame, position.x, position.y, width, height);
     }
 
     @Override

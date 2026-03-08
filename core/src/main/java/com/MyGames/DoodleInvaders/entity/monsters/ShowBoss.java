@@ -2,13 +2,10 @@ package com.MyGames.DoodleInvaders.entity.monsters;
 
 import com.MyGames.DoodleInvaders.Hitbox;
 import com.badlogic.gdx.graphics.Color;
-import com.badlogic.gdx.graphics.g2d.Animation;
+import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.graphics.g2d.TextureAtlas;
-import com.badlogic.gdx.graphics.g2d.TextureRegion;
-import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.math.Vector2;
-import com.badlogic.gdx.utils.Array;
 
 public class ShowBoss extends Monster {
 
@@ -43,28 +40,27 @@ public class ShowBoss extends Monster {
     @Override
     public void update(float delta) {
 
-        if(isAttack){
+        if (isAttack) {
             frames = bossattack;
-        }
-        else{
+        } else {
             frames = bossidle;
         }
 
-        if(position.x <= 800){
+        if (position.x <= 800) {
             isMoving = false;
         }
-        if(isMoving){
-            position.x -= speed * ((100f-(float)slowness)/100f) * delta * freeze;
+        if (isMoving) {
+            position.x -= speed * ((100f - (float) slowness) / 100f) * delta * freeze;
         }
         monBox.update(position.x, position.y);
     }
 
     @Override
     public void draw(SpriteBatch batch) {
-    batch.setColor(Color.WHITE);
+        batch.setColor(Color.WHITE);
 
         batch.draw(frames, position.x, position.y, frames.getWidth(), frames.getHeight());
-        
+
     }
 
     @Override
@@ -85,4 +81,3 @@ public class ShowBoss extends Monster {
         return HP;
     }
 }
-

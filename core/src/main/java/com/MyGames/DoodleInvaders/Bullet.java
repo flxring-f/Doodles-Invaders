@@ -48,13 +48,23 @@ public class Bullet {
         } else if (name.equals("Poison_Magic")) {
 
             ammo = Main.atlas.findRegion("PoisonMagic");
-            ammobox = new Hitbox(x, y, 20, 20);
+            ammobox = new Hitbox(x, y, 20, 0);
 
         } else if (name.equals("ThunderBall")) {
 
             animation = new Animation<>(
                     0.07f,
                     Main.atlas.findRegions("ThunderBall"),
+                    Animation.PlayMode.LOOP
+            );
+
+            ammobox = new Hitbox(x, y, 80, 80);
+
+        } else if (name.equals("Wind_Magic")) {
+
+            animation = new Animation<>(
+                    0.07f,
+                    Main.atlas.findRegions("WindMagic"),
                     Animation.PlayMode.LOOP
             );
 

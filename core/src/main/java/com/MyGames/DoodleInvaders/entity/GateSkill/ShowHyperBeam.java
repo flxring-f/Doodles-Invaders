@@ -7,20 +7,20 @@ import com.badlogic.gdx.graphics.g2d.Animation;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.graphics.g2d.TextureAtlas;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
-import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.utils.Array;
 
 public class ShowHyperBeam extends Skill {
 
     private Animation<TextureRegion> animation;
-    private float stateTime = 0;
-    private float Scale = 1.0f;
+    private float stateTime = 0f;
+    private float scale = 1.0f;
 
     public ShowHyperBeam(float x, float y) {
 
         Array<TextureAtlas.AtlasRegion> frames = Main.atlas.findRegions("HyperBeam");
         animation = new Animation<>(0.1f, frames, Animation.PlayMode.LOOP);
-        position = new Vector2(x, y);
+
+        position.set(x, y);
     }
 
     @Override
@@ -28,7 +28,10 @@ public class ShowHyperBeam extends Skill {
 
         TextureRegion frame = animation.getKeyFrame(stateTime, true);
 
-        batch.draw(frame, position.x, position.y, 30, 30);
+        float width = frame.getRegionWidth() * scale;
+        float height = frame.getRegionHeight() * scale;
+
+        batch.draw(frame, position.x, position.y, width, height);
     }
 
     @Override
@@ -39,7 +42,9 @@ public class ShowHyperBeam extends Skill {
         }
 
         stateTime += delta;
+
         position.x += speed * delta;
+
         if (position.x > Gdx.graphics.getWidth()) {
             active = false;
         }

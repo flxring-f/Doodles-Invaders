@@ -3,14 +3,10 @@ package com.MyGames.DoodleInvaders.entity.GateSkill;
 import com.MyGames.DoodleInvaders.GamePlay;
 import com.MyGames.DoodleInvaders.Main;
 import com.badlogic.gdx.Gdx;
-import com.badlogic.gdx.graphics.g2d.Animation;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
-import com.badlogic.gdx.graphics.g2d.TextureRegion;
 
 public class ShowAcornNuke extends Skill {
 
-    private Animation<TextureRegion> animation;
-    private float stateTime = 0;
     private float Scale = 1.0f;
 
     public ShowAcornNuke(float x, float y) {
@@ -22,9 +18,10 @@ public class ShowAcornNuke extends Skill {
     @Override
     public void draw(SpriteBatch batch) {
 
-        TextureRegion frame = animation.getKeyFrame(stateTime, true);
+        float width = Skill.getRegionWidth();
+        float height = Skill.getRegionHeight();
 
-        batch.draw(frame, position.x, position.y, 30, 30);
+        batch.draw(Skill, position.x, position.y, width * Scale, height * Scale);
     }
 
     @Override
@@ -34,8 +31,8 @@ public class ShowAcornNuke extends Skill {
             return;
         }
 
-        stateTime += delta;
-        position.x += speed * delta;
+        position.y -= speed * delta;
+
         if (position.x > Gdx.graphics.getWidth()) {
             active = false;
         }
