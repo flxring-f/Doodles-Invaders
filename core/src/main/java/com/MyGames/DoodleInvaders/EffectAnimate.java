@@ -22,7 +22,7 @@ public class EffectAnimate {
                 break;
 
             case "AcornNuke":
-                skill = new ShowAcornNuke(x, 0);
+                skill = new ShowAcornNuke(x+300, 720);
                 break;
 
             case "HyperBeam":
@@ -30,11 +30,19 @@ public class EffectAnimate {
                 break;
 
             case "LightningBeam":
-                skill = new ShowLightningBeam(x, 0);
+                skill = new ShowLightningBeam(x, -75);
                 break;
 
             case "RingOfFire":
-                skill = new ShowRingOfFire(x, -240);
+                skill = new ShowRingOfFire(x+200, -150);
+                break;
+
+            case "Tornado":
+                skill = new ShowTornado(x, 0);
+                break;
+
+            case "PoisonGas":
+                skill = new ShowPoisonGas(0, 0);
                 break;
         }
     }

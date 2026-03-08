@@ -14,7 +14,7 @@ public class ShowRingOfFire extends Skill {
 
     private Animation<TextureRegion> animation;
     private float stateTime = 0;
-    private float Scale = 1.0f;
+    private float Scale = 0.75f;
 
     public ShowRingOfFire(float x, float y) {
 

@@ -13,8 +13,6 @@ public class ShowBoss extends Monster {
     private Texture bossidle = new Texture("boss/Boss_1.png");
     private Texture bossattack = new Texture("boss/Boss_2.png");
 
-    private float stateTime = 0f;
-    private final float SCALE = 0.15f;
     private float speed = 200f;
 
     private Vector2 position;

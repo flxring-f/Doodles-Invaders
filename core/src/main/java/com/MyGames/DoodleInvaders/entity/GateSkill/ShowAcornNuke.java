@@ -31,7 +31,12 @@ public class ShowAcornNuke extends Skill {
             return;
         }
 
-        position.y -= speed * delta;
+        position.y -= speed * delta *10;
+        if(position.y <= 450){
+            Skill = Main.atlas.findRegion("NukeEffect");
+            position.x = 0;
+            position.y = 0;
+        }
 
         if (position.x > Gdx.graphics.getWidth()) {
             active = false;

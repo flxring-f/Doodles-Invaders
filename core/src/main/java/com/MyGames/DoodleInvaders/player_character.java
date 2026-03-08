@@ -52,7 +52,7 @@ public class Player_character {
         FireRate = 1f;
         XP = 0;
         Max_XP = 100;
-        Gate_Skill = 0;
+        Gate_Skill = 100;
         Max_Gate = 100;
         Boost_Firerate = 0;
         Boost_Damage = 0;
