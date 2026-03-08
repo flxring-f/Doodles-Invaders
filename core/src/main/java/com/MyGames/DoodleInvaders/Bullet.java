@@ -35,21 +35,6 @@ public class Bullet {
             ammo = Main.atlas.findRegion("MagicNormal");
             ammobox = new Hitbox(x, y, 20, 20);
 
-        } else if (name.equals("Frost_Magic")) {
-
-            ammo = Main.atlas.findRegion("Magic_frost");
-            ammobox = new Hitbox(x, y, 19.2f, 10.8f);
-
-        } else if (name.equals("Flame_Magic")) {
-
-            ammo = Main.atlas.findRegion("Magic_fire");
-            ammobox = new Hitbox(x, y, 19.2f, 10.8f);
-
-        } else if (name.equals("Poison_Magic")) {
-
-            ammo = Main.atlas.findRegion("PoisonMagic");
-            ammobox = new Hitbox(x, y, 20, 0);
-
         } else if (name.equals("ThunderBall")) {
 
             animation = new Animation<>(
