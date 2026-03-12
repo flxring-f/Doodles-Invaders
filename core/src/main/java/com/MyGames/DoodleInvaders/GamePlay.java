@@ -73,6 +73,7 @@ public class GamePlay implements Screen, InputProcessor {
 
     public GamePlay(Main game) {
         this.game = game;
+        System.out.println(Gdx.graphics.getWidth() + " " + Gdx.graphics.getHeight());
     }
 
     @Override
@@ -592,6 +593,12 @@ public class GamePlay implements Screen, InputProcessor {
         }
         if (keycode == Input.Keys.Z) {
             player.UseSkill();
+        }
+        if (keycode == Input.Keys.N) {
+            game.setScreen(new EndGameScreen(game, false));
+        }
+        if (keycode == Input.Keys.T) {
+            game.setScreen(new EndGameScreen(game, true));
         }
         return true;
     }
