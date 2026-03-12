@@ -69,7 +69,7 @@ public class EndGameScreen implements Screen {
             Restart = create("ui/Restart_Win.png");
             Menu = create("ui/Menu_Win.png");
         } else {
-            background = new Texture("ui/EndScreenLoseWT.png");
+            background = new Texture("ui/EndScreenLose.png");
             Restart = create("ui/Restart_Lose.png");
             Menu = create("ui/Menu_Lose.png");
         }
