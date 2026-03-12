@@ -65,7 +65,7 @@ public class EndGameScreen implements Screen {
         ImageButton Menu;
 
         if (isWin) {
-            background = new Texture("ui/EndScreenWinWT.png");
+            background = new Texture("ui/EndScreenWin.png");
             Restart = create("ui/Restart_Win.png");
             Menu = create("ui/Menu_Win.png");
         } else {
