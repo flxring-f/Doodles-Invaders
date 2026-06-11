@@ -189,9 +189,9 @@ public class GamePlay implements Screen, InputProcessor {
             newwavetimer = 0;
             wave.WaveRun = true;
             if (currentWave == 1) {
-                wave.startWave(10, 10, 10, 0, 0, 0);
+                wave.startWave(5, 5, 5, 0, 0, 0);
             } else if (currentWave == 2) {
-                wave.startWave(10, 10, 10, 5, 5, 5);
+                wave.startWave(3, 3, 3, 3, 3, 3);
             } else if (currentWave == 3){
                 wave.startBossWave();
                 EntityAnimate boss = new EntityAnimate(atlas, "Boss", 0);
